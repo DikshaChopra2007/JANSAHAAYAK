@@ -1,21 +1,24 @@
 # SCHEME / SERVICE DOCUMENTATION TEMPLATE
 
-> **Template status:** DRAFT — PENDING APPROVAL
-> **Template version:** 0.1.0
+> **Template status:** APPROVED — the documentation template for all catalogue records
+> **Template version:** 1.0.0
 > **Drafted:** 2026-12-13
-> **Approved by:** _(pending)_
-> **Approval date:** _(pending)_
+> **Approved by:** Project owner
+> **Approval date:** 2026-12-13
+> **Changes since 0.1.0:** T-1 to T-6 (see `docs/02-government-scheme-catalogue/RESEARCH_METHODOLOGY.md` §17)
 >
-> Do not use this template for catalogue files until the status above reads **APPROVED**.
+> Any further change to this template needs the project owner's approval and a new version number.
 
 ---
 
 ## How to use this template
 
-1. Copy this file to the right domain folder, for example
-   `docs/02-government-scheme-catalogue/education/services/EDU-CENT-001_<short-slug>.md`.
+1. Copy this file to `docs/02-government-scheme-catalogue/<domain>/<central|rajasthan>/<ID>.md`, for example
+   `docs/02-government-scheme-catalogue/education/central/EDU-CENT-001.md` (Central) or
+   `docs/02-government-scheme-catalogue/education/rajasthan/EDU-RAJ-001.md` (Rajasthan).
+   The domain folders are `education`, `healthcare`, `social-welfare` and `identity-civil-documentation`. The file name is the record ID only.
 2. Delete this "How to use" block and the `<!-- guidance -->` comments from the copy.
-3. Fill in all 15 sections. Keep every heading, even if the section has no verified content.
+3. Fill in all 15 sections. Keep every heading, even if the section has no sourced content.
 4. **Never guess.** If a value has no evidence, use one of these markers:
 
 | Marker | Meaning |
@@ -29,11 +32,21 @@
 6. **Keep Central and Rajasthan rules separate.** If a central scheme has a distinct Rajasthan implementation, record the Rajasthan differences in the "Rajasthan variation" fields. Do not merge them into the central rules.
 7. Any conflict between official sources is recorded in Section 13.3. Do not silently pick one.
 
+### Three separate stages
+
+A record goes through three stages, and finishing one does not imply the next:
+
+1. **Research** — done by Claude or a research contributor. Recorded as Research Status (§1 and §13.5) and as the fact-status tags below.
+2. **Independent verification** — done **only by the project owner**, who checks the record against official government websites and documents (§13.5).
+3. **Approval for the JANSAHAYAK knowledge base** — given **only by the project owner** (§13.5).
+
+A record is **not** independently verified just because Claude found and cited an official government source. Claude never fills in the owner-only fields in §13.5.
+
 ### Fact-status tags
 
-Use these tags in the **Status** column of any table:
+Use these tags in the **Status** column of any table. They describe the researcher's source check only. They are **not** independent verification.
 
-- `VERIFIED` — confirmed from a current official source (cited).
+- `SOURCED` — supported by a current official source, which the researcher opened and cited. This is **not** independent verification by the project owner.
 - `PARTIAL` — partly confirmed; the gap is explained in Notes.
 - `UNVERIFIED` — from an unofficial or outdated source; must not be shown to citizens as fact.
 - `CONFLICT` — official sources disagree; see Section 13.3.
@@ -66,7 +79,7 @@ Use these tags in the **Status** column of any table:
 | Supersedes / Replaces | _(ID or name, if applicable)_ | | |
 | Priority | P0 / P1 / P2 / P3 | — | — |
 | Priority Reasoning | | — | — |
-| Research Status | Discovered / Partially Verified / Verified | — | — |
+| Research Status | Not Started / In Progress / Research Completed / Requires Further Research _(same value as §13.5; verification and approval are recorded separately in §13.5)_ | — | — |
 
 ---
 
@@ -287,12 +300,12 @@ _Differences in the Rajasthan process, channels or timelines._
 
 <!-- guidance: Every source listed here must also be in SOURCE_REGISTRY.md with the same Source ID. -->
 
-| Source ID | Official Title | Publishing Authority | URL | Document Type | Publication Date | Effective Date | Last Verified | Sections Supported |
+| Source ID | Official Title | Publishing Authority | URL | Document Type | Publication Date | Effective Date | Last Checked | Sections Supported |
 |---|---|---|---|---|---|---|---|---|
 | SRC-0000 | | | | Guideline / Notification / Gazette / Circular / Manual / FAQ / Portal page / Act / Rules / Annual report | YYYY-MM-DD or UNKNOWN | | YYYY-MM-DD | _e.g. 4, 5, 6_ |
 
 ### 12.1 Unofficial sources used for discovery only
-| Description | URL | Used for | Verified by official source? |
+| Description | URL | Used for | Confirmed by an official source? |
 |---|---|---|---|
 | | | Discovery only | Yes (SRC-xxxx) / No |
 
@@ -300,17 +313,17 @@ _Differences in the Rajasthan process, channels or timelines._
 
 ## 13. Verification and Maintenance
 
-### 13.1 Verification record
+### 13.1 Research and review record
 | Field | Value |
 |---|---|
 | Researched by | |
 | First documented | YYYY-MM-DD |
-| Last verified | YYYY-MM-DD |
+| Last source-checked (research) | YYYY-MM-DD |
 | Next review due | YYYY-MM-DD _(suggested: ≤ 6 months; ≤ 3 months for annual-cycle schemes)_ |
 | Review trigger events | _(e.g. new academic year, state budget, new guidelines)_ |
 
-### 13.2 Section-level verification
-| Section | Status (VERIFIED / PARTIAL / UNVERIFIED / UNKNOWN) | Notes |
+### 13.2 Section-level source check (research)
+| Section | Status (SOURCED / PARTIAL / UNVERIFIED / UNKNOWN) | Notes |
 |---|---|---|
 | 1. Basic Information | | |
 | 2. Responsible Authority | | |
@@ -331,6 +344,22 @@ _Differences in the Rajasthan process, channels or timelines._
 |---|---|---|---|
 | YYYY-MM-DD | Record created | | |
 
+### 13.5 Research, independent verification and approval status
+
+> **Claude must never fill in, change or tick the fields marked "Project owner only".** Claude may set Research Status, and may set Independent Verification Status = `Pending` and Approval Status = `Draft` or `Awaiting Approval` only. Keep these values identical to the domain's `reports/VERIFICATION_TRACKER.md` and the `MASTER_SERVICE_INDEX.md`.
+
+| Field | Value | Allowed values | Set by |
+|---|---|---|---|
+| Research Status | | Not Started / In Progress / Research Completed / Requires Further Research | Researcher (Claude) |
+| Independent Verification Status | Pending | Pending / In Progress / Verified / Rejected / Requires Re-verification | `Pending`: researcher. All other values: **Project owner only** |
+| Verified By | | Name | **Project owner only** |
+| Verification Date | | YYYY-MM-DD | **Project owner only** |
+| Discrepancies Found | | Differences from official sources, with Source IDs; or `None` | **Project owner only** (the researcher may add correction notes below the table) |
+| Approval Status | Draft | Draft / Awaiting Approval / Approved / Rejected | `Draft` / `Awaiting Approval`: researcher. `Approved` / `Rejected`: **Project owner only** |
+| Approved By | | Name | **Project owner only** |
+| Approval Date | | YYYY-MM-DD | **Project owner only** |
+| Approved for Knowledge Base | No | Yes / No. `Yes` only when Independent Verification Status = `Verified` **and** Approval Status = `Approved` | **Project owner only** |
+
 ---
 
 ## 14. Limitations and Important Notes
@@ -347,22 +376,24 @@ _Differences in the Rajasthan process, channels or timelines._
 | Criterion | Met? (Yes / Partial / No) | Notes |
 |---|---|---|
 | Current status confirmed as Active from an official source | | |
-| Responsible authority verified | | |
+| Responsible authority confirmed from an official source | | |
 | Eligibility written as structured rules with sources | | |
-| Benefits verified with sources | | |
-| Document list verified with sources | | |
-| Application process verified with sources | | |
+| Benefits sourced from official sources | | |
+| Document list sourced from official sources | | |
+| Application process sourced from official sources | | |
 | At least one current official guideline / notification in the Source Registry | | |
 | Rajasthan variation checked (or confirmed not applicable) | | |
 | No open conflicts that affect eligibility or documents | | |
-| Last verified within the review period | | |
+| Last source-checked within the review period | | |
 
-**Readiness level:**
+**Readiness level** (describes research and documentation readiness only):
 
 - `R0 — Catalogued` — name, authority and official portal identified only.
 - `R1 — Researched` — most sections filled in; important gaps remain.
-- `R2 — Verified` — all criteria above met except integration.
+- `R2 — Research-complete` — all criteria above met except integration.
 - `R3 — Journey-ready` — R2 plus the citizen journey and outputs reviewed.
+
+No readiness level means independent verification or approval. Before a record at any level is used in the production knowledge base, §13.5 must show Independent Verification Status = `Verified`, Approval Status = `Approved` and Approved for Knowledge Base = `Yes`, all set by the project owner.
 
 **Current readiness level:** `R0` _(change only when the criteria are met; a name and a portal alone never go above R0)_
 
