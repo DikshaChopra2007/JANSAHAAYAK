@@ -1,7 +1,7 @@
 # EDU-CENT-017 — Post-Matric Scholarship for OBC, EBC and DNT Students (PM YASASVI)
 
 > Catalogue record created from the approved template v1.0.0 (`docs/00-templates/SCHEME_SERVICE_TEMPLATE.md`).
-> **Research Status:** Requires Further Research · **Independent Verification:** Pending · **Approval:** Draft · **Approved for Knowledge Base:** No
+> **Research Status:** Research Completed · **Independent Verification:** Pending · **Approval:** Draft · **Approved for Knowledge Base:** No
 > Status tags (`SOURCED`, `PARTIAL`, `UNVERIFIED`, `CONFLICT`) record the researcher's source check only. They are **not** independent verification.
 
 ---
@@ -32,7 +32,7 @@
 | Supersedes / Replaces | `NOT FOUND` | — | — |
 | Priority | P0 | — | — |
 | Priority Reasoning | Main post-matric support for OBC/EBC/DNT students; large OBC population in Rajasthan | — | — |
-| Research Status | Requires Further Research | — | — |
+| Research Status | Research Completed | — | — |
 
 ---
 
@@ -120,7 +120,10 @@ None identified.
 
 | Benefit ID | Benefit | Type | Amount / Extent | Frequency | Paid / Delivered How | Status | Source |
 |---|---|---|---|---|---|---|---|
-| B-01 | Tuition fee and academic allowance, by course group (Group 1–4) | Cash / fee | `REQUIRES VERIFICATION` | Annual | DBT | PARTIAL | SRC-0022 Part B §7.1 (rate table garbled in extraction) |
+| B-01 | Academic allowance + tuition fee, Group 1 (degree/PG professional courses) | Cash / fee | ₹10,000 + ₹10,000 = ₹20,000 per year | Annual | DBT | SOURCED | SRC-0022 Part B §7.1 |
+| B-01a | Academic allowance + tuition fee, Group 2 (other professional courses: degree, diploma, certificate) | Cash / fee | ₹8,000 + ₹5,000 = ₹13,000 per year | Annual | DBT | SOURCED | SRC-0022 Part B §7.1 |
+| B-01b | Academic allowance + tuition fee, Group 3 (graduate/PG courses not in Groups 1–2) | Cash / fee | ₹6,000 + ₹2,000 = ₹8,000 per year | Annual | DBT | SOURCED | SRC-0022 Part B §7.1 |
+| B-01c | Academic allowance, Group 4 (post-Class X non-degree courses) | Cash | ₹5,000 per year (tuition fee component ₹0) | Annual | DBT | SOURCED | SRC-0022 Part B §7.1; correspondence/online students get tuition fee but no academic allowance (Note 1–2) |
 | B-02 | Freeship Card (admission without pre-paying tuition and hostel fees) | Card | Digitally signed; valid one year for admission | One-time | State portal | SOURCED | SRC-0022 Part B §8 |
 | B-03 | State top-up of academic allowance | Cash | At State's discretion | — | — | SOURCED | SRC-0022 Part B §7.2 |
 
@@ -303,7 +306,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | 2. Responsible Authority | PARTIAL |  |
 | 3. Overview | SOURCED |  |
 | 4. Eligibility | SOURCED |  |
-| 5. Benefits | PARTIAL | Rate table unreadable |
+| 5. Benefits | SOURCED | Rate table read by raw-mode extraction |
 | 6. Documents | SOURCED |  |
 | 8. Application Process | PARTIAL |  |
 | 11. Digital Integration | UNKNOWN |  |
@@ -319,6 +322,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
 | 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0022 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: §7.1 rate table read by raw-mode extraction; status set to Research Completed (readiness R1: application-process and current-guideline criteria Partial) | SRC-0022 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -326,7 +330,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Field | Value | Allowed values | Set by |
 |---|---|---|---|
-| Research Status | Requires Further Research | Not Started / In Progress / Research Completed / Requires Further Research | Researcher (Claude) |
+| Research Status | Research Completed | Not Started / In Progress / Research Completed / Requires Further Research | Researcher (Claude) |
 | Independent Verification Status | Pending | Pending / In Progress / Verified / Rejected / Requires Re-verification | `Pending`: researcher. All other values: **Project owner only** |
 | Verified By |  | Name | **Project owner only** |
 | Verification Date |  | YYYY-MM-DD | **Project owner only** |
@@ -340,8 +344,8 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 ## 14. Limitations and Important Notes
 
-- The component-rate table (§7.1) could not be read reliably from the text extraction.
-- The guideline covers 2021-22 to 2025-26.
+- The §7.1 rate table was read with raw-mode text extraction (layout mode was garbled); column order taken from the header as extracted.
+- The guideline covers 2021-22 to 2025-26; Rajasthan SJED operates OBC post-matric for AY 2026-27 (EDU-RAJ-001).
 
 ---
 
@@ -349,14 +353,14 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Criterion | Met? (Yes / Partial / No) | Notes |
 |---|---|---|
-| Current status confirmed as Active from an official source | Partial |  |
+| Current status confirmed as Active from an official source | Yes | SRC-0001; EDU-RAJ-001 order for 2026-27 |
 | Responsible authority confirmed from an official source | Yes |  |
 | Eligibility written as structured rules with sources | Yes |  |
 | Benefits sourced from official sources | Yes |  |
-| Document list sourced from official sources | No | Rates unreadable |
+| Document list sourced from official sources | Yes |  |
 | Application process sourced from official sources | Partial |  |
 | At least one current official guideline / notification in the Source Registry | Partial |  |
-| Rajasthan variation checked (or confirmed not applicable) | No | Rajasthan route not fully established |
+| Rajasthan variation checked (or confirmed not applicable) | Yes | EDU-RAJ-001 |
 | No open conflicts that affect eligibility or documents | Yes |  |
 | Last source-checked within the review period | Yes |  |
 
@@ -372,5 +376,5 @@ No readiness level means independent verification or approval. Before a record a
 **Current readiness level:** `R1`
 
 **Blocking issues:**
-- Read the §7.1 rate table from the original PDF (owner may check visually).
-- Rajasthan implementation route not fully established.
+- Owner independent verification pending.
+- Owner may check the §7.1 rate table column order (Academic Allowance, Tuition Fee, Total) against the PDF.

@@ -1,8 +1,8 @@
 # Education & Scholarships — Domain Guide
 
 > **Domain ID prefix:** `EDU`
-> **Research status:** Not Started (Phase 1 created this structure only)
-> **Records:** 0
+> **Research status:** Requires Further Research (Phase 2, Phase 2 extension and final gap research, 2026-12-13). Comprehensive research based on the official sources investigated; residual coverage limitations documented. See the [research report](reports/RESEARCH_REPORT.md).
+> **Records:** 39 (29 Central, 10 Rajasthan; 11 Research Completed; final gap research 2026-12-13). All Pending independent verification and Draft; none approved for the knowledge base.
 
 Part of the [Government Scheme & Service Catalogue](../README.md). Records use the [approved template](../../00-templates/SCHEME_SERVICE_TEMPLATE.md).
 

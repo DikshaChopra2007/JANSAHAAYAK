@@ -26,8 +26,8 @@
 | Governing Policy / Act | `NOT FOUND` | — | — |
 | Launch / Notification Date | Implemented since 2008 | SOURCED | SRC-0004 letter para 1 |
 | Effective Date | Revised guidelines effective from FY 2022-23 | SOURCED | SRC-0004 letter para 2 |
-| Current Status | Active | PARTIAL | SRC-0001 |
-| Status Detail | Listed on NSP for AY 2026-27 (open 01-06-2026; student application till 31-12-2026). The 2022 guidelines approve the scheme for 2021-22 to 2025-26 only; no document approving continuation beyond 2025-26 was found, although NSP still lists it | PARTIAL | SRC-0001; SRC-0004 para 2, §7.0 |
+| Current Status | Active | SOURCED | SRC-0001; SRC-0030 |
+| Status Detail | Operated for AY 2026-27: NSP open from 01-06-2026; PIB release of 01-10-2026 extended the last date to 31-10-2026 (L1 verification 15-11-2026, L2 30-11-2026) [SRC-0030]; NSP showed student application till 31-12-2026 when seen on 2026-12-13 [SRC-0001]. The 2022 guidelines approve the scheme for 2021-22 to 2025-26 only; no document approving continuation beyond 2025-26 was found, although NSP still lists it | PARTIAL | SRC-0001; SRC-0004 para 2, §7.0 |
 | Superseded By / Merged Into | `NOT APPLICABLE` | — | — |
 | Supersedes / Replaces | `NOT FOUND` | — | — |
 | Priority | P1 | — | — |
@@ -274,6 +274,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | SRC-0001 | NSP : National Scholarship Portal — Schemes On NSP (Central Sector Schemes / Centrally Sponsored Schemes / State Schemes listing) | National Scholarship Portal (site header: Government of India, Ministry of Electronics & Information Technology) | https://scholarships.gov.in/All-Scholarships | Official Portal | NOT APPLICABLE | NOT APPLICABLE | 2026-12-13 | 1, 8.4 |
 | SRC-0004 | Revised guidelines of Central Sector National Means-cum-Merit Scholarship (NMMSS) of the Department of School Education and Literacy (letter F. No. 1-6/2020-SS with Annexure-I state quota and Annexure-II revised guidelines) | Ministry of Education, Department of School Education & Literacy | https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf | Guideline | 2022-03 (day unreadable in scan) | FY 2022-23 | 2026-12-13 | 1–8 |
 | SRC-0005 | NMMSS FAQ (file NMSSS_FAQ.pdf linked from NSP) | Ministry of Education, Department of School Education & Literacy (as linked from NSP) | https://scholarships.gov.in/public/FAQ/NMSSS_FAQ.pdf | FAQ | UNKNOWN | UNKNOWN | 2026-12-13 | 6 (unreadable) |
+| SRC-0030 | NMMSS Scholarship Application Deadline Extended to October 31, 2026 (Press release, Release ID 2317657) | Press Information Bureau — Ministry of Education | https://pib.gov.in/PressReleasePage.aspx?PRID=2317657 | Press Release | 2026-10-01 | AY 2026-27 | 2026-12-13 | 1, 4, 8 |
 
 ### 12.1 Unofficial sources used for discovery only
 
@@ -299,7 +300,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Section | Status (SOURCED / PARTIAL / UNVERIFIED / UNKNOWN) | Notes |
 |---|---|---|
-| 1. Basic Information | PARTIAL | Continuation beyond 2025-26 not documented |
+| 1. Basic Information | SOURCED | Operation in 2026-27 confirmed by SRC-0030 |
 | 2. Responsible Authority | PARTIAL | Rajasthan agency not identified |
 | 3. Overview | SOURCED |  |
 | 4. Eligibility | SOURCED |  |
@@ -312,13 +313,14 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Conflict ID | Topic | Source A says | Source B says | Current handling | Resolution status |
 |---|---|---|---|---|---|
-| CF-01 | Scheme period | SRC-0004: approved for 2021-22 to 2025-26 | SRC-0001: listed and open for AY 2026-27 | Status shown as Active (PARTIAL) with a note | Open |
+| CF-01 | Scheme period | SRC-0004: approved for 2021-22 to 2025-26 | SRC-0001, SRC-0030: listed and operated for AY 2026-27 | Status: Active, supported by the Ministry of Education release for AY 2026-27 | Resolved for status (Phase 2 extension): SRC-0030 (01-10-2026) is later and confirms operation in AY 2026-27; a formal continuation approval document was still not found (noted in §14) |
 
 ### 13.4 Change log
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
-| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0004, SRC-0005 | Claude (researcher) |
+| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0004, SRC-0005, SRC-0030 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: status conflict CF-01 resolved with the PIB release for AY 2026-27; schedule added | SRC-0030 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -350,7 +352,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Criterion | Met? (Yes / Partial / No) | Notes |
 |---|---|---|
-| Current status confirmed as Active from an official source | Partial | Listed on NSP; no continuation order found |
+| Current status confirmed as Active from an official source | Yes | SRC-0030 |
 | Responsible authority confirmed from an official source | Yes |  |
 | Eligibility written as structured rules with sources | Yes |  |
 | Benefits sourced from official sources | Yes |  |

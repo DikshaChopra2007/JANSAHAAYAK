@@ -83,7 +83,7 @@ Students in notified institutes cannot apply for PMS-ST (EDU-CENT-013) [SRC-0019
 | Rule ID | Parameter | Operator | Value | Unit | Mandatory? | Logic Group | Status | Source |
 |---|---|---|---|---|---|---|---|---|
 | E-01 | social_category | = | ST | — | Yes | A | SOURCED | SRC-0019 Part-B §2.1 |
-| E-02 | institution_type | = | Institution notified by Ministry of Tribal Affairs (list of 252 in guideline; Ministry page says 265) | — | Yes | A | CONFLICT | SRC-0019 Part-B §2.3; SRC-0016 |
+| E-02 | institution_type | = | Institution notified by Ministry of Tribal Affairs (265 institutes from 2023-24, superseding the 252 in the guideline annexure) | — | Yes | A | SOURCED | SRC-0016; SRC-0019 Part-B §2.3 |
 | E-03 | current_course | IN | Graduate or post-graduate course approved by the Ministry | — | Yes | A | SOURCED | SRC-0019 Part-B §2.1 |
 | E-04 | annual_family_income (all sources) | ≤ | 600000 | INR/year | Yes | A | SOURCED | SRC-0019 Part-B §2.2; SRC-0016 |
 | E-05 | other (admission quota) | ≠ | Management quota in a private institute | — | Yes | A | SOURCED | SRC-0019 Part-B §2.4 |
@@ -302,7 +302,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | 1. Basic Information | SOURCED |  |
 | 2. Responsible Authority | SOURCED |  |
 | 3. Overview | SOURCED |  |
-| 4. Eligibility | CONFLICT | Institution list size |
+| 4. Eligibility | SOURCED | Institution count resolved (265) |
 | 5. Benefits | SOURCED |  |
 | 6. Documents | SOURCED |  |
 | 8. Application Process | SOURCED |  |
@@ -312,13 +312,14 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Conflict ID | Topic | Source A says | Source B says | Current handling | Resolution status |
 |---|---|---|---|---|---|
-| CF-01 | Number of notified institutions | SRC-0019: 252 institutions (Annexure-I) | SRC-0016: 265 premier institutes (revised list from 2023-24) | Use the latest list (265) and flag it | Open |
+| CF-01 | Number of notified institutions | SRC-0019: 252 institutions (Annexure-I) | SRC-0016: 265 premier institutes (revised list from 2023-24) | Use the 265-institute list | Resolved (Phase 2 extension): SRC-0016 links an official 'Revised List of 265 Institutes … for 2023-24 onward' and an amendment of 7 July 2023, both later than the 2021-22 guideline's 252-institute annexure; the later list supersedes it |
 
 ### 13.4 Change log
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
 | 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0016, SRC-0019, SRC-0020 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: CF-01 resolved in favour of the 265-institute list (2023-24 onward) | SRC-0016 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -351,13 +352,13 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 |---|---|---|
 | Current status confirmed as Active from an official source | Yes |  |
 | Responsible authority confirmed from an official source | Yes |  |
-| Eligibility written as structured rules with sources | Partial | CF-01 |
+| Eligibility written as structured rules with sources | Yes | CF-01 resolved |
 | Benefits sourced from official sources | Yes |  |
 | Document list sourced from official sources | Yes |  |
 | Application process sourced from official sources | Yes |  |
-| At least one current official guideline / notification in the Source Registry | Partial | 2021-26 guideline |
+| At least one current official guideline / notification in the Source Registry | Partial | 2021-26 guideline; scheme open on NSP for 2026-27 |
 | Rajasthan variation checked (or confirmed not applicable) | Yes |  |
-| No open conflicts that affect eligibility or documents | Partial | CF-01 affects the institution list |
+| No open conflicts that affect eligibility or documents | Yes |  |
 | Last source-checked within the review period | Yes |  |
 
 **Readiness level** (describes research and documentation readiness only):

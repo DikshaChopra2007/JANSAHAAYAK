@@ -277,6 +277,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | SRC-0027 | Scholarship Portal — Frequently Asked Questions (FAQs) | Social Justice and Empowerment Department, Government of Rajasthan | https://sje.rajasthan.gov.in/siteadmin/Uploads/202611051543290110.pdf | FAQ | 2026-07-13 (date in portal list) | UNKNOWN | 2026-12-13 | 8 |
 | SRC-0028 | List of documents required to apply under the Scholarship Scheme on the departmental website | Social Justice and Empowerment Department, Government of Rajasthan | https://sje.rajasthan.gov.in/siteadmin/Uploads/202402061153162134.pdf | Other | 2024-02 (from upload file name; not stated in text) | UNKNOWN | 2026-12-13 | 6 |
 | SRC-0029 | About Schemes — Information related to Departmental Schemes (SJED Rajasthan) | Social Justice and Empowerment Department, Government of Rajasthan | https://sje.rajasthan.gov.in/Default.aspx?PageID=3453 | Official Portal | 2026-12-08 (page 'Last Updated') | NOT APPLICABLE | 2026-12-13 | 1, 11 |
+| SRC-0039 | नागरिक अधिकार पत्र (Citizen Charter), Social Justice and Empowerment Department, Rajasthan | Social Justice and Empowerment Department, Government of Rajasthan | https://sje.rajasthan.gov.in/siteadmin/Uploads/202406271148090737.pdf | Citizen Charter | UNKNOWN (not printed; upload path suggests 2024) | UNKNOWN | 2026-12-13 | 4 |
 
 ### 12.1 Unofficial sources used for discovery only
 
@@ -315,13 +316,14 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Conflict ID | Topic | Source A says | Source B says | Current handling | Resolution status |
 |---|---|---|---|---|---|
-| — | None found | — | — | — | — |
+| CF-01 | Income limit wording | SRC-0039 (Citizen Charter, undated, c. 2024): income 'up to ₹5.00 lakh' | SRC-0025 (AY 2026-27 order, 31-07-2026): income 'below ₹5 lakh' | Use the 2026-27 order (< ₹5 lakh) and flag the ₹5 lakh boundary | Resolved (Phase 2 extension): the 2026-27 order is later and specific to the current session; only the exact ₹5,00,000 boundary is affected |
 
 ### 13.4 Change log
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
-| 2026-12-13 | Record created (Phase 2 research) | SRC-0024, SRC-0025, SRC-0026, SRC-0027, SRC-0028, SRC-0029 | Claude (researcher) |
+| 2026-12-13 | Record created (Phase 2 research) | SRC-0024, SRC-0025, SRC-0026, SRC-0027, SRC-0028, SRC-0029, SRC-0039 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: added SRC-0039 and conflict CF-01 (resolved) | SRC-0039 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -345,6 +347,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 - Scheme guideline/rules not found; only the session order.
 - Benefit amounts and institution list unknown.
+- SRC-0039 (SJED Citizen Charter) is a legacy Krutidev-font PDF converted to Unicode for this research; the income wording quoted from it should be checked by a human.
 
 ---
 

@@ -1,7 +1,7 @@
 # EDU-CENT-004 — Post Matric Scholarship for Students with Disabilities
 
 > Catalogue record created from the approved template v1.0.0 (`docs/00-templates/SCHEME_SERVICE_TEMPLATE.md`).
-> **Research Status:** Requires Further Research · **Independent Verification:** Pending · **Approval:** Draft · **Approved for Knowledge Base:** No
+> **Research Status:** Research Completed · **Independent Verification:** Pending · **Approval:** Draft · **Approved for Knowledge Base:** No
 > Status tags (`SOURCED`, `PARTIAL`, `UNVERIFIED`, `CONFLICT`) record the researcher's source check only. They are **not** independent verification.
 
 ---
@@ -32,7 +32,7 @@
 | Supersedes / Replaces | `NOT FOUND` | — | — |
 | Priority | P1 | — | — |
 | Priority Reasoning | Covers Class XI to post-graduation for students with benchmark disabilities | — | — |
-| Research Status | Requires Further Research | — | — |
+| Research Status | Research Completed | — | — |
 
 ---
 
@@ -114,7 +114,7 @@ Part of a six-component umbrella scheme (pre-matric, post-matric, top class, ove
 Merit is ranked by disability percentage; Specific Learning Disability counts as 40% [SRC-0006 §7(f)]. Final selection depends on state-wise slots.
 
 ### 4.5 Eligibility notes
-The female reservation figures in the table on pages 4–5 do not extract cleanly (`REQUIRES VERIFICATION`). Unused female slots go to male candidates [SRC-0006 §3 note **].
+50% of slots are reserved for female candidates in this component [SRC-0006 §3 table, raw-mode text extraction]. Unused female slots go to male candidates [SRC-0006 §3 note **].
 
 ---
 
@@ -155,7 +155,7 @@ Correspondence/distance students are eligible; employed students get only compul
 | D-04 | Previous year mark sheet | All applicants | Yes | `NOT FOUND` | School/Board | — | SOURCED | SRC-0007 |
 | D-05 | Tuition fee receipt (current year) | All applicants | Yes | `NOT FOUND` | Institution | — | SOURCED | SRC-0007 |
 | D-06 | Student photograph | Awards above ₹50,000 (upload) | Conditional | `NOT FOUND` | — | PDF/JPEG, max 200 KB | SOURCED | SRC-0007 |
-| D-07 | UDID card / UDID enrolment | All applicants | `REQUIRES VERIFICATION` | `NOT FOUND` | `NOT FOUND` | Required by the 2024 guideline but not in the FAQ document list | CONFLICT | SRC-0006 §2(iii); SRC-0007 |
+| D-07 | UDID card / UDID enrolment | All applicants | Yes | `NOT FOUND` | `NOT FOUND` | Required by the 2024 guideline; the undated FAQ document list does not mention it (CF-01, resolved in favour of the guideline) | SOURCED | SRC-0006 §2(iii) |
 
 ### 6.1 Rajasthan variation (if applicable)
 
@@ -312,9 +312,9 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | 1. Basic Information | SOURCED |  |
 | 2. Responsible Authority | PARTIAL | Rajasthan SNO not identified |
 | 3. Overview | SOURCED |  |
-| 4. Eligibility | PARTIAL | Female reservation unclear |
+| 4. Eligibility | SOURCED |  |
 | 5. Benefits | SOURCED |  |
-| 6. Documents | CONFLICT | UDID |
+| 6. Documents | SOURCED | UDID per 2024 guideline |
 | 8. Application Process | SOURCED |  |
 | 11. Digital Integration | PARTIAL |  |
 
@@ -322,14 +322,15 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Conflict ID | Topic | Source A says | Source B says | Current handling | Resolution status |
 |---|---|---|---|---|---|
-| CF-01 | UDID requirement | SRC-0006 (2024): UDID/UDID enrolment is a general eligibility condition | SRC-0007 (undated FAQ): document list does not mention UDID | Show UDID as required by the latest guideline and flag it as CONFLICT | Open |
-| CF-02 | Female reservation of slots | SRC-0006 table (pp. 4–5) shows 50%/30% figures that do not extract cleanly | — | Recorded as REQUIRES VERIFICATION | Open |
+| CF-01 | UDID requirement | SRC-0006 (2024): UDID/UDID enrolment is a general eligibility condition | SRC-0007 (undated FAQ): document list does not mention UDID | UDID shown as required | Resolved (Phase 2 extension): SRC-0006 is a dated formal OM (25-09-2024); SRC-0007 is undated and only omits UDID from its list (silence, not a contrary statement). The guideline prevails. |
+| CF-02 | Female reservation of slots | SRC-0006 table (pp. 4–5) did not extract cleanly with layout-mode extraction | — | Re-extracted in raw mode: 50% of slots reserved for female candidates for Pre-Matric, Post-Matric and Top Class (30% for Overseas and Free Coaching) | Resolved (Phase 2 extension): extraction problem, not a source conflict; figures read from SRC-0006 §3 table |
 
 ### 13.4 Change log
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
 | 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0006, SRC-0007 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: CF-01 (UDID) and CF-02 (female reservation) resolved; status set to Research Completed | SRC-0006 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -337,7 +338,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Field | Value | Allowed values | Set by |
 |---|---|---|---|
-| Research Status | Requires Further Research | Not Started / In Progress / Research Completed / Requires Further Research | Researcher (Claude) |
+| Research Status | Research Completed | Not Started / In Progress / Research Completed / Requires Further Research | Researcher (Claude) |
 | Independent Verification Status | Pending | Pending / In Progress / Verified / Rejected / Requires Re-verification | `Pending`: researcher. All other values: **Project owner only** |
 | Verified By |  | Name | **Project owner only** |
 | Verification Date |  | YYYY-MM-DD | **Project owner only** |
@@ -351,8 +352,9 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 ## 14. Limitations and Important Notes
 
-- The FAQ is undated and may be older than the 2024 guidelines.
-- Female reservation figures need checking against the original PDF.
+- The FAQ is undated and may be older than the 2024 guidelines; where they differ the 2024 guideline is followed.
+- Female reservation figures were read from a raw-mode text extraction of the table; the owner may check them against the PDF.
+- The Rajasthan State Nodal Officer for this scheme was not identified.
 
 ---
 
@@ -362,13 +364,13 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 |---|---|---|
 | Current status confirmed as Active from an official source | Yes | SRC-0001 |
 | Responsible authority confirmed from an official source | Yes |  |
-| Eligibility written as structured rules with sources | Partial | Reservation unclear |
+| Eligibility written as structured rules with sources | Yes |  |
 | Benefits sourced from official sources | Yes |  |
-| Document list sourced from official sources | Partial | UDID conflict |
+| Document list sourced from official sources | Yes |  |
 | Application process sourced from official sources | Yes |  |
 | At least one current official guideline / notification in the Source Registry | Yes | SRC-0006 (2024) |
 | Rajasthan variation checked (or confirmed not applicable) | Yes | Out-of-state rule recorded |
-| No open conflicts that affect eligibility or documents | No | CF-01 open |
+| No open conflicts that affect eligibility or documents | Yes | CF-01, CF-02 resolved |
 | Last source-checked within the review period | Yes |  |
 
 **Readiness level** (describes research and documentation readiness only):
@@ -380,8 +382,8 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 No readiness level means independent verification or approval. Before a record at any level is used in the production knowledge base, §13.5 must show Independent Verification Status = `Verified`, Approval Status = `Approved` and Approved for Knowledge Base = `Yes`, all set by the project owner.
 
-**Current readiness level:** `R1`
+**Current readiness level:** `R2`
 
 **Blocking issues:**
-- Resolve CF-01 (UDID) and CF-02 (female reservation).
 - Owner independent verification pending.
+- Rajasthan State Nodal Officer not identified (non-blocking gap).

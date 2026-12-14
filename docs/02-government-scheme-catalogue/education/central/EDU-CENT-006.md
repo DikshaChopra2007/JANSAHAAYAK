@@ -312,13 +312,14 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Conflict ID | Topic | Source A says | Source B says | Current handling | Resolution status |
 |---|---|---|---|---|---|
-| CF-01 | Inconsistent conditions in FAQ vs guideline | SRC-0008 §2(g): scholarship 'terminated' on failure, then released once promoted | SRC-0009 Q19: 'withheld until promotion' | Both appear to give the same practical result; recorded for owner review | Open (no practical difference identified; owner to confirm) |
+| CF-01 | Inconsistent conditions in FAQ vs guideline | SRC-0008 §2(g): scholarship 'terminated' on failure, then released once promoted | SRC-0009 Q19: 'withheld until promotion' | No material conflict: both mean no payment while the student has failed, and payment resumes on promotion | Resolved (Phase 2 extension): wording difference only; guideline ('Applicable from 2025-26') wording kept in §5 |
 
 ### 13.4 Change log
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
 | 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0008, SRC-0009 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: CF-01 resolved (wording only, no practical difference) | SRC-0008, SRC-0009 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 

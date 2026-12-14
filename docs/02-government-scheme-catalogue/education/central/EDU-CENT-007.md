@@ -107,7 +107,7 @@ Cannot be combined with other government schemes for the same items [SRC-0010 §
 Whether the school is a 'Top Class School' depends on a selection committee [SRC-0010 §3(a)]; the list was not found.
 
 ### 4.5 Eligibility notes
-The guideline is a scanned document with poor OCR; figures need checking against the original.
+The scanned guideline (SRC-0010) has poor OCR, but the same text appears in the readable PM YASASVI umbrella guideline (SRC-0022 Part C), which confirms the income limit, slots, 30% girls' reservation and benefit caps.
 
 ---
 
@@ -115,7 +115,7 @@ The guideline is a scanned document with poor OCR; figures need checking against
 
 | Benefit ID | Benefit | Type | Amount / Extent | Frequency | Paid / Delivered How | Status | Source |
 |---|---|---|---|---|---|---|---|
-| B-01 | Tuition fee, hostel fee and other charges required by the school | Fee waiver | Up to ₹75,000/year (Classes 9–10); up to ₹1,25,000/year (Classes 11–12) — read from OCR text | Annual (one instalment before 15 August) | DBT | PARTIAL | SRC-0010 §5, §6(ii) |
+| B-01 | Tuition fee, hostel fee and other charges required by the school | Fee waiver | Up to ₹75,000/year (Classes 9–10); up to ₹1,25,000/year (Classes 11–12)  | Annual (one instalment before 15 August) | DBT | SOURCED | SRC-0022 Part C §5–6; SRC-0010 §6(ii) |
 
 ### 5.1 Rajasthan variation (if applicable)
 
@@ -267,6 +267,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 |---|---|---|---|---|---|---|---|---|
 | SRC-0001 | NSP : National Scholarship Portal — Schemes On NSP (Central Sector Schemes / Centrally Sponsored Schemes / State Schemes listing) | National Scholarship Portal (site header: Government of India, Ministry of Electronics & Information Technology) | https://scholarships.gov.in/All-Scholarships | Official Portal | NOT APPLICABLE | NOT APPLICABLE | 2026-12-13 | 1, 6, 8.4 |
 | SRC-0010 | Central Sector Scheme of Top Class Education in Schools for OBC, EBC and DNT Students (scheme guidelines) | Ministry of Social Justice and Empowerment (Backward Classes Division) (as linked from NSP) | https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf | Guideline | UNKNOWN | UNKNOWN | 2026-12-13 | 1–8 |
+| SRC-0022 | PM Young Achievers Scholarship Award Scheme for Vibrant India for OBCs and Others (PM YASASVI) — umbrella guidelines (2021-22 to 2025-26) | Ministry of Social Justice & Empowerment, Department of Social Justice & Empowerment | https://scholarships.gov.in/public/schemeGuidelines/chandigarh/Pre_matric_OBC_ebc_dnt_202324.pdf | Guideline | UNKNOWN | 2021-22 | 2026-12-13 | 1, 3, 4, 5, 8 |
 
 ### 12.1 Unofficial sources used for discovery only
 
@@ -295,8 +296,8 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | 1. Basic Information | SOURCED |  |
 | 2. Responsible Authority | PARTIAL |  |
 | 3. Overview | SOURCED |  |
-| 4. Eligibility | PARTIAL | OCR |
-| 5. Benefits | PARTIAL | OCR |
+| 4. Eligibility | SOURCED | Confirmed by SRC-0022 |
+| 5. Benefits | SOURCED | Confirmed by SRC-0022 |
 | 6. Documents | UNKNOWN | No document list |
 | 8. Application Process | SOURCED |  |
 | 11. Digital Integration | PARTIAL |  |
@@ -311,7 +312,8 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
-| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0010 | Claude (researcher) |
+| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0010, SRC-0022 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: benefit corroborated by the PM YASASVI umbrella guideline (Part C) | SRC-0022 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -345,11 +347,11 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 |---|---|---|
 | Current status confirmed as Active from an official source | Yes |  |
 | Responsible authority confirmed from an official source | Yes |  |
-| Eligibility written as structured rules with sources | Partial |  |
-| Benefits sourced from official sources | Partial | OCR |
-| Document list sourced from official sources | No |  |
+| Eligibility written as structured rules with sources | Yes |  |
+| Benefits sourced from official sources | Yes | SRC-0022 |
+| Document list sourced from official sources | No | No document list |
 | Application process sourced from official sources | Partial |  |
-| At least one current official guideline / notification in the Source Registry | Partial | Undated |
+| At least one current official guideline / notification in the Source Registry | Yes | SRC-0022 (2021-26) |
 | Rajasthan variation checked (or confirmed not applicable) | Partial |  |
 | No open conflicts that affect eligibility or documents | Yes |  |
 | Last source-checked within the review period | Yes |  |
@@ -366,5 +368,5 @@ No readiness level means independent verification or approval. Before a record a
 **Current readiness level:** `R1`
 
 **Blocking issues:**
-- Get a readable or dated guideline and the document list.
+- Find the document list (no FAQ on NSP; guideline silent).
 - Find the Top Class School list for Rajasthan.

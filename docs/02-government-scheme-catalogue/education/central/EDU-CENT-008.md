@@ -272,6 +272,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 |---|---|---|---|---|---|---|---|---|
 | SRC-0001 | NSP : National Scholarship Portal — Schemes On NSP (Central Sector Schemes / Centrally Sponsored Schemes / State Schemes listing) | National Scholarship Portal (site header: Government of India, Ministry of Electronics & Information Technology) | https://scholarships.gov.in/All-Scholarships | Official Portal | NOT APPLICABLE | NOT APPLICABLE | 2026-12-13 | 1, 6, 8.4 |
 | SRC-0011 | Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students (As amended from 2023-2024) | Ministry of Social Justice and Empowerment (Backward Classes Division) (as linked from NSP) | https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf | Guideline | UNKNOWN | 2023-24 | 2026-12-13 | 1–8 |
+| SRC-0022 | PM Young Achievers Scholarship Award Scheme for Vibrant India for OBCs and Others (PM YASASVI) — umbrella guidelines (2021-22 to 2025-26) | Ministry of Social Justice & Empowerment, Department of Social Justice & Empowerment | https://scholarships.gov.in/public/schemeGuidelines/chandigarh/Pre_matric_OBC_ebc_dnt_202324.pdf | Guideline | UNKNOWN | 2021-22 | 2026-12-13 | 4, 5 |
 
 ### 12.1 Unofficial sources used for discovery only
 
@@ -316,7 +317,8 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
-| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0011 | Claude (researcher) |
+| 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0011, SRC-0022 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: guideline content matched against PM YASASVI Part D; readiness R2 | SRC-0022 | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 
@@ -338,7 +340,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 ## 14. Limitations and Important Notes
 
-- The source file name contains 'Approved modified draft'; the document says 'As amended from 2023-2024'. Confirm with the Ministry that this is the final version.
+- The source file name contains 'Approved modified draft'; the document says 'As amended from 2023-2024'. Its eligibility, slot and benefit rules match the PM YASASVI umbrella guideline (SRC-0022 Part D, 2021-26), so the content is treated as current; the owner may still confirm the file status.
 - NSP publishes no FAQ for this scheme.
 
 ---
@@ -353,7 +355,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | Benefits sourced from official sources | Yes |  |
 | Document list sourced from official sources | Yes |  |
 | Application process sourced from official sources | Yes |  |
-| At least one current official guideline / notification in the Source Registry | Partial | File name says draft |
+| At least one current official guideline / notification in the Source Registry | Yes | Matches SRC-0022 Part D |
 | Rajasthan variation checked (or confirmed not applicable) | Yes | Not applicable |
 | No open conflicts that affect eligibility or documents | Yes |  |
 | Last source-checked within the review period | Yes |  |
@@ -367,8 +369,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 
 No readiness level means independent verification or approval. Before a record at any level is used in the production knowledge base, §13.5 must show Independent Verification Status = `Verified`, Approval Status = `Approved` and Approved for Knowledge Base = `Yes`, all set by the project owner.
 
-**Current readiness level:** `R1`
+**Current readiness level:** `R2`
 
 **Blocking issues:**
 - Owner independent verification pending.
-- Confirm the guideline is final, not a draft.

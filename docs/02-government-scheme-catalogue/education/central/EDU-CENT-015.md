@@ -72,7 +72,7 @@ SC students in Classes IX–X; children of parents in unclean/hazardous occupati
 | Scale (beneficiaries / budget) | Scholarships pegged at the highest of the past 3 years | SOURCED | SRC-0021 §8.2 |
 
 ### 3.5 Relationship to other schemes
-Continues to the Post-Matric Scholarship for SC (record not created; see research report).
+Continues to the Post-Matric Scholarship for SC (EDU-CENT-026).
 
 ---
 
@@ -316,6 +316,7 @@ _Product intent, not an official fact. JANSAHAYAK does not submit applications: 
 | Date | Change | Source | Changed by |
 |---|---|---|---|
 | 2026-12-13 | Record created (Phase 2 research) | SRC-0001, SRC-0021 | Claude (researcher) |
+| 2026-12-13 | Phase 2 extension: cross-link to EDU-CENT-026 added | — | Claude (researcher) |
 
 ### 13.5 Research, independent verification and approval status
 

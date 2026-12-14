@@ -1,7 +1,7 @@
 # Education & Scholarships — Research Report
 
 > **Domain prefix:** `EDU` · **Government levels:** Central, Rajasthan
-> **Report status:** Phase 2 research done to a checkpoint (2026-12-13). Coverage is **not exhaustive** — see §§7, 16 and 14.
+> **Report status:** Phase 2 extension done to a checkpoint (2026-12-13). Comprehensive research based on the official sources investigated; residual coverage limitations documented. See §19.
 >
 > All records are Draft and Pending independent verification. `SOURCED` tags record the researcher's own source check only; they are not independent verification or approval.
 
@@ -226,8 +226,280 @@ No record was found to be discontinued. "Active" tagged `PARTIAL` means the sche
 
 ---
 
+
+
+
+## 19. Phase 2 extension — comprehensive research completion (2026-12-13)
+
+> This section supersedes the counts in §§3, 8 and 9, which describe the first Phase 2 checkpoint. Comprehensive research based on the official sources investigated; residual coverage limitations documented.
+
+### 19.1 Outcome in numbers
+
+| Measure | Before extension | After extension |
+|---|---|---|
+| Records (Central / Rajasthan) | 19 (17 / 2) | 37 (27 / 10) |
+| Research Completed | 5 | 11 |
+| Requires Further Research | 14 | 26 |
+| Sources registered | 29 | 40 |
+| Open conflicts | 8 (in 6 records) | 1 |
+| Independent verification | Pending (all) | Pending (all) |
+| Approval / Approved for KB | Draft / No (all) | Draft / No (all) |
+
+Research Completed records: `EDU-CENT-001`, `EDU-CENT-003`, `EDU-CENT-004`, `EDU-CENT-005`, `EDU-CENT-006`, `EDU-CENT-008`, `EDU-CENT-011`, `EDU-CENT-014`, `EDU-CENT-017`, `EDU-CENT-018`, `EDU-CENT-020`.
+
+### 19.2 Record status summary
+
+| Record ID | Name | Level | Research Status | Readiness | Change in extension |
+|---|---|---|---|---|---|
+| [`EDU-CENT-001`](../central/EDU-CENT-001.md) | PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS) | Central | Research Completed | R2 | Unchanged |
+| [`EDU-CENT-002`](../central/EDU-CENT-002.md) | National Means-cum-Merit Scholarship Scheme (NMMSS) | Central | Requires Further Research | R1 | Updated |
+| [`EDU-CENT-003`](../central/EDU-CENT-003.md) | Pre Matric Scholarship for Students with Disabilities | Central | Research Completed | R2 | Updated |
+| [`EDU-CENT-004`](../central/EDU-CENT-004.md) | Post Matric Scholarship for Students with Disabilities | Central | Research Completed | R2 | Updated |
+| [`EDU-CENT-005`](../central/EDU-CENT-005.md) | Scholarship for Top Class Education for Students with Disabilities | Central | Research Completed | R2 | Updated |
+| [`EDU-CENT-006`](../central/EDU-CENT-006.md) | Central Sector Scholarship of Top Class Education for SC Students | Central | Research Completed | R2 | Updated |
+| [`EDU-CENT-007`](../central/EDU-CENT-007.md) | PM YASASVI Central Sector Scheme of Top Class Education in Schools for OBC, EBC and DNT Students | Central | Requires Further Research | R1 | Updated |
+| [`EDU-CENT-008`](../central/EDU-CENT-008.md) | PM YASASVI Central Sector Scheme of Top Class Education in College for OBC, EBC and DNT Students | Central | Research Completed | R2 | Updated |
+| [`EDU-CENT-009`](../central/EDU-CENT-009.md) | AICTE – Pragati Scholarship Scheme for Girl Students | Central | Requires Further Research | R1 | Unchanged |
+| [`EDU-CENT-010`](../central/EDU-CENT-010.md) | AICTE – Saksham Scholarship Scheme for Specially Abled Students | Central | Requires Further Research | R1 | Unchanged |
+| [`EDU-CENT-011`](../central/EDU-CENT-011.md) | AICTE – Swanath Scholarship Scheme | Central | Research Completed | R2 | Unchanged |
+| [`EDU-CENT-012`](../central/EDU-CENT-012.md) | Pre-Matric Scholarship for Scheduled Tribe Students (Classes IX & X) | Central | Requires Further Research | R1 | Unchanged |
+| [`EDU-CENT-013`](../central/EDU-CENT-013.md) | Post Matric Scholarship for Scheduled Tribe Students | Central | Requires Further Research | R1 | Unchanged |
+| [`EDU-CENT-014`](../central/EDU-CENT-014.md) | National Fellowship and Scholarship for Higher Education of ST Students — Scholarship (formerly Top Class Education for ST Students) | Central | Research Completed | R1 | Updated |
+| [`EDU-CENT-015`](../central/EDU-CENT-015.md) | Pre-Matric Scholarship Scheme for SC Students & Others | Central | Requires Further Research | R1 | Updated |
+| [`EDU-CENT-016`](../central/EDU-CENT-016.md) | Pre-Matric Scholarship for OBC, EBC and DNT Students (PM YASASVI) | Central | Requires Further Research | R1 | Unchanged |
+| [`EDU-CENT-017`](../central/EDU-CENT-017.md) | Post-Matric Scholarship for OBC, EBC and DNT Students (PM YASASVI) | Central | Research Completed | R1 | Updated |
+| [`EDU-CENT-018`](../central/EDU-CENT-018.md) | National Scholarship for Post Graduate Studies | Central | Research Completed | R2 | New |
+| [`EDU-CENT-019`](../central/EDU-CENT-019.md) | Scheme of Free Coaching for SCs, OBCs and beneficiaries of PM CARES Children Scheme | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-020`](../central/EDU-CENT-020.md) | Prime Minister's Scholarship Scheme for the wards of RPF/RPSF (Ministry of Railways) | Central | Research Completed | R2 | New |
+| [`EDU-CENT-021`](../central/EDU-CENT-021.md) | Prime Minister's Scholarship Scheme for wards/widows of CAPFs & Assam Rifles personnel and wards of State/UT Police personnel martyred in terror/Naxal attacks | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-022`](../central/EDU-CENT-022.md) | Financial Assistance for Education to the Wards of Beedi / Cine / IOMC / LSDM Workers (Pre- and Post-Matric) | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-023`](../central/EDU-CENT-023.md) | Free Coaching Scholarship for Students with Disabilities | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-024`](../central/EDU-CENT-024.md) | National Overseas Scholarship for Students with Disabilities | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-025`](../central/EDU-CENT-025.md) | National Fellowship for Persons with Benchmark Disabilities | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-026`](../central/EDU-CENT-026.md) | Post Matric Scholarships to the Students belonging to Scheduled Castes for Studies in India | Central | Requires Further Research | R1 | New |
+| [`EDU-CENT-027`](../central/EDU-CENT-027.md) | Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme | Central | Requires Further Research | R1 | New |
+| [`EDU-RAJ-001`](../rajasthan/EDU-RAJ-001.md) | Post-Matric Scholarship Schemes for SC/ST/MBC/EBC/OBC/DNT and Mirasi-Bhishti students — Rajasthan implementation (SJED Scholarship Portal) | Rajasthan | Requires Further Research | R1 | Unchanged |
+| [`EDU-RAJ-002`](../rajasthan/EDU-RAJ-002.md) | Mukhyamantri Sarvjan Uchch Shiksha Post-Matric Scholarship Yojana (Rajasthan) | Rajasthan | Requires Further Research | R1 | Unchanged |
+| [`EDU-RAJ-003`](../rajasthan/EDU-RAJ-003.md) | Mukhyamantri Anuprati Coaching Yojana | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-004`](../rajasthan/EDU-RAJ-004.md) | Ambedkar DBT Voucher Yojana | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-005`](../rajasthan/EDU-RAJ-005.md) | SJED Hostel Scheme (Chhatravas Sanchalan Yojana) — departmental hostels for students | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-006`](../rajasthan/EDU-RAJ-006.md) | SJED Residential School Scheme (Avasiya Vidyalaya Yojana) | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-007`](../rajasthan/EDU-RAJ-007.md) | Devnarayan Pre-Matric Scholarship Yojana | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-008`](../rajasthan/EDU-RAJ-008.md) | Devnarayan Gurukul Yojana | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-009`](../rajasthan/EDU-RAJ-009.md) | Devnarayan Chhatra Scooty Vitaran evam Protsahan Rashi Yojana | Rajasthan | Requires Further Research | R1 | New |
+| [`EDU-RAJ-010`](../rajasthan/EDU-RAJ-010.md) | Kali Bai Bheel Medhavi Chhatra Scooty Yojana | Rajasthan | Requires Further Research | R1 | New |
+
+### 19.3 Existing conflicts revisited (Batch 1)
+
+| Record | Conflict | Decision | Reasoning |
+|---|---|---|---|
+| EDU-CENT-002 | CF-01 scheme period | Resolved | PIB release of 01-10-2026 (SRC-0030) gives the AY 2026-27 schedule; later and specific |
+| EDU-CENT-003/004/005 | CF-01 UDID | Resolved | 2024 dated OM/guideline (SRC-0006) prevails over an undated FAQ that is silent rather than contrary |
+| EDU-CENT-003/004/005 | CF-02 female reservation | Resolved | Raw-mode extraction of SRC-0006 §3: 50% (pre/post/top class), 30% (overseas, free coaching) |
+| EDU-CENT-006 | CF-01 terminate vs withhold | Resolved | Wording only; both release the scholarship on promotion |
+| EDU-CENT-009 | CF-01 ₹8 lakh boundary | Open | AICTE site unreachable; cannot find which wording is current |
+| EDU-CENT-014 | CF-01 252 vs 265 institutions | Resolved | Ministry page's 2023-24 revised list (SRC-0016) is later than the 2021-22 annexure |
+| EDU-RAJ-002 | CF-01 (new) ₹5 lakh wording | Resolved | AY 2026-27 order (SRC-0025) is later than the undated Citizen Charter (SRC-0039) |
+
+### 19.4 Gap outcomes
+
+| Gap | Outcome | Detail |
+|---|---|---|
+| Post-Matric Scholarship for SC | Fully researched except allowance table → Requires Further Research | EDU-CENT-026 from the March 2021 guideline (Goa-hosted copy; ministry site down during research) |
+| Minority scholarships 2026-27 status | No reliable evidence after documented searches | Not on NSP for 2026-27 (Phase 2); no official 2026-27 order found; a Lok Sabha answer seen only as a search snippet (site refused connection) — not cited |
+| Free Coaching (SC/OBC) | Researched → Requires Further Research | EDU-CENT-019; Annexure-A and 2026-27 route open |
+| Free Coaching / NOS / Fellowship (SwD) | Researched → Requires Further Research | EDU-CENT-023/024/025 from SRC-0006 |
+| UGC PG scholarships | Fully researched | EDU-CENT-018 (NSPG); the four older UGC PG schemes are merged into it (discontinued/superseded — no separate records) |
+| MHA PM Scholarship | Identified; guideline unreadable (scan) → Requires Further Research | EDU-CENT-021 from the official FAQ |
+| Railways PM Scholarship | Fully researched | EDU-CENT-020 |
+| Labour (beedi/cine/IOMC/LSDM) | Identified; guideline in legacy font → Requires Further Research | EDU-CENT-022 from the official FAQ; Rajasthan nodal: Welfare Commissioner Ajmer |
+| ICAR scholarships/fellowships | Further research required | Discovered on myScheme (NTS-UG, NTS-PG, JRF, SRF, PMS SC/ST); not researched |
+| Education loans | Partly researched | EDU-CENT-027 PM-Vidyalaxmi (PIB + unverified portal); CSIS and CGFSEL not researched |
+| Anuprati Coaching (SJED) | Identified; guideline image-only → Requires Further Research | EDU-RAJ-003 from the Citizen Charter |
+| Ambedkar DBT Voucher | Identified; guideline image-only → Requires Further Research | EDU-RAJ-004 from the Citizen Charter (eligibility and amount sourced) |
+| College Education | Partly | Devnarayan scooty (EDU-RAJ-009) and Kali Bai Bheel scooty (EDU-RAJ-010) from the SJED charter; department's own rules not read |
+| School Education | Partly | Devnarayan pre-matric (EDU-RAJ-007) and Gurukul (EDU-RAJ-008); other School Education schemes discovered only |
+| Technical Education | Further research required | Site reachable; no scheme document read |
+| TAD | Further research required | Site reachable; no scheme document read |
+| Minority Affairs (Rajasthan) | Further research required | Site reachable; scheme pages not located; possible overlap with Anuprati noted |
+| Devnarayan Board | Partly | Four Devnarayan components recorded via the SJED charter (EDU-RAJ-007 to 009; post-matric is within EDU-RAJ-001) |
+| BSER | Further research required | Site reachable; State Talent Search/merit schemes discovered only |
+| RTE 25% | Sources inaccessible | rajpsp.nic.in timed out twice |
+
+### 19.5 Department-wise coverage
+
+| Owning authority (as recorded) | Records | Research Completed |
+|---|---|---|
+| All India Council for Technical Education | 3 | 1 |
+| College Education Department, Rajasthan | 1 | 0 |
+| Department of Empowerment of Persons with Disabilities | 3 | 0 |
+| Ministry of Education | 1 | 0 |
+| Ministry of Education, Department of Higher Education | 1 | 1 |
+| Ministry of Education, Department of School Education & Literacy | 1 | 0 |
+| Ministry of Home Affairs | 1 | 0 |
+| Ministry of Labour & Employment | 1 | 0 |
+| Ministry of Railways | 1 | 1 |
+| Ministry of Social Justice & Empowerment | 5 | 1 |
+| Ministry of Social Justice & Empowerment, Department of Empowerment of Persons with Disabilities | 3 | 3 |
+| Ministry of Social Justice and Empowerment | 2 | 1 |
+| Ministry of Social Justice and Empowerment, Department of Social Justice and Empowerment | 1 | 1 |
+| Ministry of Tribal Affairs | 3 | 1 |
+| Social Justice and Empowerment Department | 9 | 0 |
+| University Grants Commission | 1 | 1 |
+
+Investigated without records: Ministry of Minority Affairs (status), AICTE (site unreachable), Rajasthan College/School/Technical Education, TAD, Minority Affairs & Waqf, BSER (sites reachable, documents not read), RTE portal (unreachable). Not investigated: ICAR, DST, MNRE, MoSPI, CBSE, NEC, Ministry of Culture, Rajasthan Labour Department and Sainik Welfare (discovered on myScheme only).
+
+### 19.6 Discovery register (myScheme, discovery only)
+
+myScheme (Education & Learning) listed 262 Central entries and 112 Rajasthan-state entries on 2026-12-13. Most Central entries are internships, faculty/research fellowships, awards and institutional grants, which are not citizen-facing student benefits; they were screened out. Student-facing candidates not yet recorded include: INSPIRE-SHE, CBSE Single Girl Child, ICAR NTS/JRF/SRF, ICAR PMS SC/ST, MoTA National Fellowship and Overseas (ST), MANF, NOS-SC, National Fellowship SC/OBC, SHREYAS, PM-USP CSIS, NSIGSE, Ishan Uday, NEC merit, SEED educational component, RMEWF education, Salt labourers' children, Handloom scholarship. Rajasthan candidates not yet recorded include: Gargi Puraskar, Balika Protsahan, Aapki Beti, Mukhya Mantri Hamari Betiyan, Indira Priyadarshini Award, State Talent Search scholarship, laptop schemes, free cycle schemes, Kasturba Gandhi STDR, Ex-servicemen children scholarships, Widow B.Ed, Need-cum-merit, Women merit, Swami Vivekanand and Rajiv Gandhi academic excellence, CM Higher Education Scholarship, Urdu scholarship, Distance education for girls, construction-workers' children schemes (Labour), TAD coaching/hostels/Saharia incentives, Minority Affairs Anuprati and education loan, Transgender Utthan Kosh scholarships, Vishesh Yogyajan scholarship, Ambedkar International Scholarship, Mukhyamantri Nishulk Coaching (SC/ST/OBC/SBC/General). Each needs an official source before a record is created.
+
+### 19.7 Methods and tool limits in the extension
+
+- Legacy Krutidev PDFs (SJED Citizen Charter) were converted with an approximate converter written for this research; English words inside those PDFs come out garbled and were read by inverse mapping. Human checking of quoted figures is recommended.
+- No OCR was available: image-only scans (MHA PMSS guideline, SJED Anuprati and DBT Voucher 2021 guidelines, residential-school summary) were not read and are not registered.
+- pmvidyalaxmi.co.in is used only as an unverified source (§12.1 of EDU-CENT-027) because no gov.in page opened in this research linked to the domain; the registry's official-domain rule was not relaxed.
+- The audit's hard-coded next-ID check was updated for the new record counts (see the final extension report for the justification).
+
+### 19.8 Milestones (kept separate)
+
+| Milestone | Status |
+|---|---|
+| All discovered records researched | No — see §19.6 |
+| All relevant programmes discovered | No — discovery register is broad but not exhaustive |
+| All listed sources investigated | No — scanned and inaccessible sources remain (§18, coverage §7) |
+| Independent verification | Not started (owner only) |
+| Knowledge-base approval | Not given (owner only) |
+
+## 20. Phase 2 extension — final gap research (2026-12-13)
+
+This section records the final gap research and audit. It adds to §19 and does not replace it. Counts are taken from the record files.
+
+### 20.1 Outcome in numbers
+
+| Measure | Before (§19) | Now |
+|---|---|---|
+| Records (Central / Rajasthan) | 37 (27 / 10) | 39 (29 / 10) |
+| Research Completed / Requires Further Research | 11 / 26 | 11 / 28 |
+| Registered sources | 40 | 55 |
+| Conflict rows in records (open) | — | 18 (5 open) |
+
+No record changed to Research Completed in this round: every updated record still has an open gap or conflict (see each record's §14–§15).
+
+### 20.2 Central gaps (Track A)
+
+| Gap | What was checked | Outcome | Sources |
+|---|---|---|---|
+| A. Minority scholarships 2026-27 | NSP 'Schemes On NSP' listing (Central Sector, Centrally Sponsored and State tabs); minorityaffairs.gov.in scholarship pages | Not on NSP for AY 2026-27; Ministry guidelines labelled '(old)'; latest data year 2022-23; no official statement found. Status unconfirmed; no record | SRC-0001, SRC-0053 |
+| B. MHA PMSS guideline | NSP scan downloaded; English OCR (pp. 1–6) and visual reading (pp. 4, 7–10) | Read for AY 2026-27; EDU-CENT-021 updated; pp. 11–18 unread | SRC-0041 |
+| C. Labour scholarship | NSP guideline re-examined: English scanned pages found and read by OCR | Rate table and welfare-based rule confirmed; new income-ceiling conflict (CF-02) open | SRC-0042 |
+| D. PMS-SC allowance table | SJED-hosted copy of the March 2021 guideline; OCR + visual check of page 8 | Full table read (Group 1 ₹13,500 / ₹7,000 … Group 4 ₹4,000 / ₹2,500); continuation beyond 2025-26 still not found | SRC-0045 |
+| E. Free Coaching SC/OBC | NSP listing | Open on NSP from 03-08-2026 (status only); no newer guideline found; FAQ link still 404 (not retried) | SRC-0001 |
+| F. DEPwD coaching / overseas / fellowship | NSP listing (DEPwD section) | Only Pre-Matric, Post-Matric and Top Class for SwD are on NSP; no newer documents for EDU-CENT-023–025 found; depwd.gov.in not opened | SRC-0001 |
+| G. ICAR scholarships | NSP listing; 2016 NTS guideline; 2016 PGS guideline; four NSP FAQs | Two records created: EDU-CENT-028 (NTS-UG/PG, amount conflict open) and EDU-CENT-029 (PGS Master's and JRF/SRF Ph.D.) | SRC-0046 – SRC-0051 |
+| H. Education loans | DoHE site: 'PM-Vidyalaxmi Scheme Guidelines' page and PDF; CGFSEL circular (Sept 2026) | Guideline read; EDU-CENT-027 updated. Portal domain pmvidyalaxmi.co.in still NOT confirmed (guideline names the portal and Canara Bank, but no address). CSIS/CGFSEL described only as related schemes; CGFSEL circular PDF damaged | SRC-0052 |
+
+### 20.3 Rajasthan departments (Track B)
+
+| Department / gap | What was checked | Outcome |
+|---|---|---|
+| Social Justice & Empowerment (SJED) | 2021 Anuprati and DBT Voucher scans read visually; PMS-SC copy read | EDU-RAJ-003 and 004 updated; 2026-27 scholarship orders for EDU-RAJ-001 downloaded but not read |
+| Minority Affairs & Waqf | Home page, Directorate page, Anuprati page and scheme note, Scholarship page | Anuprati duplicate question resolved (one scheme, EDU-RAJ-003); minority hostels (2026-27 admissions) and residential schools are new candidates; State scholarship page only links Central NSP schemes (2018–2021 documents) |
+| Technical Education (HTE/DTE) | hte.rajasthan.gov.in home page; dte.rajasthan.gov.in | Only admissions links and an 'Online Scholarship' link found; DTE did not connect |
+| College Education (DCE) | dce.rajasthan.gov.in home page (curl) | Script-rendered page; no scheme content retrieved; EDU-RAJ-009/010 not re-sourced |
+| School Education / Elementary | education.rajasthan.gov.in home and Elementary portal (browser) | 'Government Schemes' tab empty; no RTE or scheme notice found |
+| TAD | tad.rajasthan.gov.in home page (curl) | Script-rendered shell (2 KB); nothing retrieved. TAD's coaching role confirmed via SRC-0043 |
+| BSER | rajeduboard.rajasthan.gov.in home page (curl) | No scheme links found |
+| RTE 25% (rajpsp.nic.in) | Browser twice, curl once | Timed out every time; no alternative official page found |
+
+### 20.4 Discovery register refresh (Track C)
+
+The NSP 'Schemes On NSP' listing for AY 2026-27 was re-read in full on 2026-12-13 (Central Sector and Centrally Sponsored tabs; the State tab still has no Rajasthan entry). myScheme was not used for facts.
+
+| Programme | Where found | Status |
+|---|---|---|
+| Rajasthan minority hostels (Department of Minority Affairs) | SRC-0055 (advertisement for 2026-27 admissions; PDF not opened) | Candidate — record not created |
+| Rajasthan government minority residential schools | SRC-0055 (admission form 2026; not opened) | Candidate — record not created |
+| PM-USP Central Sector Interest Subsidy (CSIS) | SRC-0052 §3.2, §5 (described as a related scheme) | Candidate — record not created |
+| PM-USP Credit Guarantee Fund Scheme for Education Loans (CGFSEL) | SRC-0052 §4 (related scheme); DoHE circular unreadable | Candidate — record not created |
+| National Renewable Energy Fellowship (MNRE); ISI Kolkata stipend (MoSPI); PM-USP SSS J&K/Ladakh; Ishan Uday; NEC Merit | SRC-0001 (listed on NSP for 2026-27) | Discovered only |
+
+### 20.5 OCR and retrieval (Track D)
+
+No package was installed. Tools used: Windows built-in OCR (English recognisers only), pdftotext, and stdlib scripts written for this research (image extraction, font conversion). OCR output is not treated as verified.
+
+| Document | Form | Method | Limits |
+|---|---|---|---|
+| MHA PMSS guideline AY 2026-27 (SRC-0041) | Image-only scan, 18 pages | Windows OCR (en-US) pp. 1–6; OCR empty for pp. 7–18; pp. 4, 7–10 read visually | pp. 11–18 unread; manual reading to be checked |
+| Labour Ministry guideline (SRC-0042) | Bilingual: Hindi legacy font + 3 English scanned pages | Windows OCR on English pages; rate table checked visually | Hindi pages not read |
+| PMS-SC guideline, SJED copy (SRC-0045) | Scan (JPEG inside Flate) | Image extractor fixed for the filter chain; Windows OCR all 18 pages; page 8 table checked visually | OCR text not proof-read except key paragraphs |
+| SJED Anuprati 2021 (SRC-0043) | Hindi image-only scan, 11 pages | No Hindi OCR available; read visually and transcribed by hand | pp. 3–4 unread; human check of figures needed |
+| SJED DBT Voucher 2021 (SRC-0044) | Hindi image-only scan | Read visually, transcribed by hand | Human check needed |
+| Minority Affairs Anuprati note (SRC-0054) | Hindi image-only scan | Read visually | Undated |
+| ICAR NTS guideline 2016 (SRC-0046) | Scan with OCR text layer | pdftotext | Noisy text; amounts legible |
+| DoHE CGFSEL circular (Sept 2026) | PDF | pdftotext failed: damaged file (no xref/trailer) | Not read; not registered |
+
+### 20.6 Conflicts after this round
+
+| Record | Conflict | Topic | Status |
+|---|---|---|---|
+| `EDU-CENT-002` | CF-01 | Scheme period | Resolved |
+| `EDU-CENT-003` | CF-01 | UDID requirement | Resolved |
+| `EDU-CENT-003` | CF-02 | Female reservation of slots | Resolved |
+| `EDU-CENT-004` | CF-01 | UDID requirement | Resolved |
+| `EDU-CENT-004` | CF-02 | Female reservation of slots | Resolved |
+| `EDU-CENT-005` | CF-01 | UDID requirement | Resolved |
+| `EDU-CENT-005` | CF-02 | Female reservation of slots | Resolved |
+| `EDU-CENT-006` | CF-01 | Inconsistent conditions in FAQ vs guideline | Resolved |
+| `EDU-CENT-009` | CF-01 | Income limit wording | Open |
+| `EDU-CENT-014` | CF-01 | Number of notified institutions | Resolved |
+| `EDU-CENT-021` | CF-01 | Holding other scholarships | Resolved |
+| `EDU-CENT-022` | CF-01 | Holding other scholarships | Resolved |
+| `EDU-CENT-022` | CF-02 | Family income ceiling | Open: neither document is dated, so which is later cannot be shown |
+| `EDU-CENT-028` | CF-01 | Scholarship amount | Open: the FAQs are probably later but are undated; no revision order was found |
+| `EDU-RAJ-002` | CF-01 | Income limit wording | Resolved |
+| `EDU-RAJ-003` | CF-01 | Persons with disability as an eligible group | Open: the charter may reflect a later amendment that was not found |
+| `EDU-RAJ-003` | CF-02 | Separate Minority Affairs 'Anuprati' | Resolved |
+| `EDU-RAJ-004` | CF-01 | Minority students as an eligible group | Open: the charter may reflect a later amendment that was not found |
+
+AICTE Pragati income wording (EDU-CENT-009 CF-01) was not re-examined with new evidence (aicte-india.org not retried) and stays open. pmvidyalaxmi.co.in keeps its UNVERIFIED classification.
+
+### 20.7 Department-wise coverage
+
+| Owning authority (as recorded) | Records | Research Completed |
+|---|---|---|
+| All India Council for Technical Education — statutory body under the Ministry of Education | 3 | 1 |
+| College Education Department, Rajasthan | 1 | 0 |
+| Department of Empowerment of Persons with Disabilities, Ministry of Social Justice & Empowerment | 3 | 0 |
+| Indian Council of Agricultural Research, Department of Agricultural Research and Education | 2 | 0 |
+| Ministry of Education | 1 | 0 |
+| Ministry of Education, Department of Higher Education | 1 | 1 |
+| Ministry of Education, Department of School Education & Literacy | 1 | 0 |
+| Ministry of Home Affairs | 1 | 0 |
+| Ministry of Labour & Employment | 1 | 0 |
+| Ministry of Railways | 1 | 1 |
+| Ministry of Social Justice & Empowerment | 5 | 1 |
+| Ministry of Social Justice & Empowerment, Department of Empowerment of Persons with Disabilities | 3 | 3 |
+| Ministry of Social Justice and Empowerment | 2 | 1 |
+| Ministry of Social Justice and Empowerment, Department of Social Justice and Empowerment | 1 | 1 |
+| Ministry of Tribal Affairs | 3 | 1 |
+| Social Justice and Empowerment Department | 9 | 0 |
+| University Grants Commission — statutory body under the Ministry of Education | 1 | 1 |
+
+### 20.8 Milestones (kept separate)
+
+| Milestone | Status |
+|---|---|
+| All discovered records researched | No — candidates in §20.4 and §19.6 |
+| All relevant programmes discovered | No — not exhaustive |
+| All listed sources investigated | No — see coverage §4 and §7 |
+| Independent verification | Not started (owner only) |
+| Knowledge-base approval | Not given (owner only) |
+
+
 ## Phase history
 | Date | Phase | Summary |
 |---|---|---|
 | 2026-12-13 | Phase 1 | Empty report structure created |
 | 2026-12-13 | Phase 2 | Education & Scholarships research (Central + Rajasthan): 17 Central and 2 Rajasthan records, 29 sources registered. Awaiting owner review. |
+| 2026-12-13 | Phase 2 extension | Comprehensive research completion: 27 Central and 10 Rajasthan records (11 Research Completed), 40 sources. Awaiting owner review. |
+| 2026-12-13 | Phase 2 extension — final gap research | 29 Central and 10 Rajasthan records (11 Research Completed), 55 sources; scanned guidelines read by OCR/visual reading; see §20. Awaiting owner review. |
