@@ -11,7 +11,7 @@ Architecture documentation for JANSAHAAYAK.
 - Scalability
 - Maintainability
 - Reliability
-- Human oversight
+- Super Admin review and approval of scheme information (administration only; no human operator in citizen assistance, DEC-001)
 - Source-backed government information
 
 ## 3. Architecture Activities

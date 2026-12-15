@@ -6,17 +6,17 @@
 |---|---|
 | Document Name | Functional Requirements |
 | Project Name | JANSAHAAYAK |
-| Document Version | Version 1.3 – Draft |
+| Document Version | Version 1.4 – Draft |
 | Author | Project Owner / Individual Project |
 | Document Status | DRAFT — Pending Review and Approval |
 | Document Location | docs/FUNCTIONAL_REQUIREMENTS.md |
 | Date Created | 15 December 2026 |
 | Last Updated | 16 December 2026 |
-| Source Document | docs/PROJECT_VISION.md, Version 1.0 – Draft, 14 December 2026 |
+| Source Document | docs/PROJECT_VISION.md, Version 1.1 – Draft, 16 December 2026 |
 
 ### 1.1 Purpose
 
-This document defines what JANSAHAAYAK must do from the point of view of its users and operator. It turns the Project Vision into individually identified, testable requirements.
+This document defines what JANSAHAAYAK must do from the point of view of its users and its Super Admin. It turns the Project Vision into individually identified, testable requirements.
 
 ### 1.2 Relationship to the Project Vision
 
@@ -24,7 +24,7 @@ The Project Vision is the primary source of requirements. It also includes opera
 
 ### 1.3 Intended audience
 
-- The project owner, as approver, Super Admin and initial human support provider.
+- The project owner, as approver and Super Admin.
 - Anyone who later prepares non-functional requirements, user journeys, architecture, test plans or the project plan.
 - Reviewers of privacy, legal, language and scheme-information matters.
 
@@ -37,6 +37,7 @@ The Project Vision is the primary source of requirements. It also includes opera
 | **Requires Validation** | Depends on testing, provider confirmation, research or legal review. | Requires Validation; Assumption |
 | **Unresolved** | The underlying decision is open, so the requirement states only the intended result. | Unresolved |
 | **Out of Scope** | Excluded from the first release. | Confirmed exclusions and boundaries |
+| **Withdrawn** | No longer part of the product. The ID, former text and reason are kept for traceability only. It must not be implemented, and the ID is not reused. | Withdrawn |
 
 **Proposed clarification** marks a requirement that the vision does not state directly but that is needed to make a stated intention usable or testable. Each one needs approval (OQ-023).
 
@@ -88,7 +89,7 @@ Later documents should refer to requirement IDs and should not change their mean
 | Case File | Short form of Service-Readiness Case File |
 | Service-Readiness Case File | A JANSAHAAYAK record summarising a citizen's assistance journey and readiness; not a government document |
 | Catalogue | The schemes maintained by JANSAHAAYAK; its contents are not yet decided |
-| Human support provider | The person who handles escalations, initially the project owner |
+| Human support provider | Withdrawn term (DEC-001). It appears only in withdrawn entries |
 | Official channel | A government portal, office, helpline or authority responsible for a scheme |
 | Verified | Checked by a person against an identified official source, with the status recorded |
 | Raw information | Information exactly as collected from a source |
@@ -123,14 +124,13 @@ Later documents should refer to requirement IDs and should not change their mean
 | Languages | Hindi, English and Rajasthani; quality still has to be validated | 12.1 |
 | Guidance | Scheme discovery, eligibility, benefits, documents, application procedures and official channels | 14.2 |
 | Records | Assistance records and Service-Readiness Case Files, with consent | 18.1, 19 |
-| Human assistance | Provided initially by the project owner | 17.1 |
+| Service model | AI-operated. The voice assistant handles every citizen conversation, with no human operator or handoff (DEC-001) | 17.1 |
 | Information trust | Official sources, recorded verification status and honest uncertainty | 20.1 |
 
 ### 3.2 Proposed for the first release — approval needed
 
 | Item | Vision |
 |---|---|
-| Callback-based human assistance, with an assumed capacity of about 5–10 cases a day | 17.3, 17.4 |
 | WhatsApp supporting features | 13.3 |
 | Optional caller recognition across calls | 19.3 |
 | Twelve-month retention of call details and summaries | 19.4 |
@@ -160,7 +160,7 @@ See Section 12. In short: other sectors, other states, application submission, o
 
 ### 3.5 Possible future releases
 
-The vision names healthcare, social welfare, and identity and civil documentation as later sectors. It also mentions possible geographical expansion, broader human support, more administrative roles and authorized application integration. None has a date, and none is a requirement in this document.
+The vision names healthcare, social welfare, and identity and civil documentation as later sectors. It also mentions possible geographical expansion, more administrative roles and authorized application integration. None has a date, and none is a requirement in this document.
 
 ---
 
@@ -170,7 +170,6 @@ The vision names healthcare, social welfare, and identity and civil documentatio
 |---|---|---|
 | Citizen / Caller | External | Confirmed Scope |
 | Super Admin | Internal | Confirmed Scope |
-| Human Support Provider / Project Owner | Internal | Confirmed Scope |
 | External Government Information Sources | External | Confirmed Scope as a source; no partnership |
 | Telephony or Communication Provider | External | Requires Validation; none selected |
 | WhatsApp User | External | Proposed |
@@ -180,8 +179,8 @@ The vision names healthcare, social welfare, and identity and civil documentatio
 | Aspect | Description |
 |---|---|
 | Role | Person seeking education or scholarship information, for themselves or for a family member |
-| Primary goals | Find relevant schemes; understand eligibility, benefits, documents and procedure; know where to apply; reach a person when needed |
-| Interactions | Speaks with the assistant by phone. May agree to a record, a request for human help or an approved written summary |
+| Primary goals | Find relevant schemes; understand eligibility, benefits, documents and procedure; know where to apply; be told honestly when the assistant cannot answer |
+| Interactions | Speaks with the assistant by phone. May agree to a record or an approved written summary |
 | Permissions and limitations | Needs no account for basic assistance. Can refuse optional retention. Has no access to the admin website and cannot hear an earlier record without approved verification. A caller may be a minor or may call about one; records for minors depend on rules not yet approved |
 
 ### 4.2 Super Admin
@@ -189,18 +188,13 @@ The vision names healthcare, social welfare, and identity and civil documentatio
 | Aspect | Description |
 |---|---|
 | Role | The only administrative user, who is the project owner |
-| Primary goals | Keep scheme information accurate and traceable; manage records, Case Files and requests |
+| Primary goals | Keep scheme information accurate and traceable; manage records, Case Files and citizens' data requests; operate and monitor the system |
 | Interactions | Uses the admin website after signing in |
-| Permissions and limitations | Has access to all administrative functions. Must not mark information verified without an official source, and cannot make official government decisions |
+| Permissions and limitations | Has access to all administrative functions. Must not mark information verified without an official source, and cannot make official government decisions. Does not answer citizen calls, make callbacks or handle citizen queries (DEC-001) |
 
-### 4.3 Human Support Provider / Project Owner
+### 4.3 Withdrawn actor
 
-| Aspect | Description |
-|---|---|
-| Role | Handles cases that automated assistance cannot handle responsibly |
-| Primary goals | Understand the case, help the citizen, record the outcome |
-| Interactions | Reviews requests on the admin website and contacts citizens under the approved model |
-| Permissions and limitations | Same person and same access as the Super Admin. Availability is limited; no immediate response or resolution is promised |
+The Human Support Provider defined in versions 1.0 to 1.3 was withdrawn by DEC-001. No person answers, calls back or takes over a conversation with a citizen. The section number is kept.
 
 ### 4.4 External Government Information Sources
 
@@ -231,7 +225,7 @@ The vision names healthcare, social welfare, and identity and civil documentatio
 
 ### 4.7 Roles that do not exist in the first release
 
-Data Manager, Scheme Reviewer, Support Agent and Auditor are potential future roles in the vision. No requirement in this document gives them access.
+Data Manager, Scheme Reviewer and Auditor are potential future roles in the vision. No requirement in this document gives them access.
 
 ---
 
@@ -241,7 +235,7 @@ Data Manager, Scheme Reviewer, Support Agent and Auditor are potential future ro
 
 | # | Functional area | Status | Requirements | Vision | Relationship to the vision |
 |---|---|---|---|---|---|
-| 1 | Citizen Phone Call Handling | Confirmed Scope | FR-CALL-001 to FR-CALL-014 | 13.1, 13.4 | Start, conduct and end of a phone call. The number and provider are not decided. |
+| 1 | Citizen Phone Call Handling | Confirmed Scope | FR-CALL-001 to FR-CALL-015 | 13.1, 13.4 | Start, conduct and end of a phone call. The number and provider are not decided. |
 | 2 | Voice Conversation Management | Confirmed Scope | FR-VOICE-001 to FR-VOICE-011 | 13.1, 8.2 | How the spoken conversation is conducted. Speech quality requires validation. |
 | 3 | Language Selection and Handling | Confirmed Scope | FR-LANG-001 to FR-LANG-011 | 12 | Hindi, English and Rajasthani. Rajasthani varieties require validation. |
 | 4 | Citizen Requirement Understanding | Confirmed Scope | FR-NEED-001 to FR-NEED-006 | 13.1, 7.7 | What the citizen wants and whether it is in scope. |
@@ -252,16 +246,16 @@ Data Manager, Scheme Reviewer, Support Agent and Auditor are potential future ro
 | 9 | Application Procedure Guidance | Confirmed Scope | FR-APPLY-001 to FR-APPLY-008 | 14.2, 7.5 | Explaining official steps and channels. Submission is out of scope. |
 | 10 | Official Source Management | Confirmed Scope | FR-SOURCE-001 to FR-SOURCE-010 | 20.1, 13.2 | Recording official sources and linking them to scheme details. |
 | 11 | Scheme Information Verification | Confirmed Scope | FR-VERIFY-001 to FR-VERIFY-009 | 20 | Review, status, conflicts and reverification. The interval and the conflict procedure are proposed. |
-| 12 | Service-Readiness Case File Management | Confirmed Scope | FR-CASE-001 to FR-CASE-015 | 18 | The concept is confirmed. Contents, reference number and delivery are proposed. |
+| 12 | Service-Readiness Case File Management | Confirmed Scope | FR-CASE-001 to FR-CASE-015 | 18 | The concept is confirmed. Contents, reference number and delivery are proposed. FR-CASE-009 is withdrawn. |
 | 13 | Citizen Assistance Record Management | Confirmed Scope | FR-RECORD-001 to FR-RECORD-023 | 19 | Records kept with consent. Retention and caller verification are unresolved. |
-| 14 | Human Assistance and Escalation | Confirmed Scope | FR-HUMAN-001 to FR-HUMAN-010 | 17 | The provider is confirmed. The callback model is proposed. |
+| 14 | Human Assistance and Escalation | Withdrawn | FR-HUMAN-001 to FR-HUMAN-010, all withdrawn | 17 | Withdrawn by DEC-001. The IDs are kept for traceability. |
 | 15 | WhatsApp Supporting Communication | Proposed | FR-WA-001 to FR-WA-010 | 13.3 | Supporting messages only. Integration requires validation. |
 | 16 | Administrative Authentication and Access | Confirmed Scope | FR-AUTH-001 to FR-AUTH-006 | 13.2, 19.1 | Access for one Super Admin. |
-| 17 | Administrative Dashboard | Confirmed Scope | FR-ADMIN-001 to FR-ADMIN-009 | 13.2 | Operational overview for the Super Admin. |
+| 17 | Administrative Dashboard | Confirmed Scope | FR-ADMIN-001 to FR-ADMIN-009 | 13.2 | Operational overview for the Super Admin. FR-ADMIN-005 is withdrawn. |
 | 18 | Scheme and Source Administration | Confirmed Scope | FR-SCHEME-001 to FR-SCHEME-023 | 13.2, 14.3 | Maintaining the catalogue. |
-| 19 | Assistance and Case File Administration | Confirmed Scope | FR-CASEADM-001 to FR-CASEADM-006 | 13.2 | Finding, viewing and progressing assistance cases. |
+| 19 | Assistance and Case File Administration | Confirmed Scope | FR-CASEADM-001 to FR-CASEADM-006 | 13.2 | Finding and viewing assistance records and Case Files. FR-CASEADM-004 to FR-CASEADM-006 are withdrawn. |
 | 20 | Consent and Citizen Privacy Interactions | Confirmed Scope | FR-CONSENT-001 to FR-CONSENT-021 | 19 | The consent principle is confirmed. The mechanism is proposed, and its wording is unresolved. |
-| 21 | Notifications and Follow-up | Proposed | FR-NOTIFY-001 to FR-NOTIFY-004 | 13.3, 18.3 | Only oral acknowledgement is independent of an approved messaging channel. |
+| 21 | Notifications and Follow-up | Proposed | FR-NOTIFY-001 to FR-NOTIFY-004 | 13.3, 18.3 | The remaining functions depend on an approved messaging channel. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn. |
 | 22 | Operational Status and Error Handling | Confirmed Scope | FR-ERROR-001 to FR-ERROR-010 | 20.1, 23 | Honest handling of gaps is a confirmed principle. Most service-failure behaviour is a proposed clarification. |
 | 23 | Scheme Data Pipeline | Proposed | FR-PIPE-001 to FR-PIPE-067 | 13.2, 14.3, 20 | How official information is collected, processed, reviewed, approved, published and kept current. The vision confirms official sources, verification and scheme management, but does not describe a pipeline. Automated functions require validation. |
 
@@ -311,7 +305,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 13.1, 17.4 |
-| Business rules | BR-014 |
+| Business rules | BR-050 |
 | Dependencies and open questions | Depends on what the telephony provider supports when the assistant is unavailable. See OQ-010, OQ-023, OQ-026. |
 
 **Acceptance criteria**
@@ -454,14 +448,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall stop repeating a question after the approved number of unclear responses and offer an alternative. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen's replies to the same question remain unclear up to the approved limit. |
-| Expected system behaviour | The assistant rephrases at least once, then offers to skip the question, continue with limited guidance, or request human assistance. |
+| Expected system behaviour | The assistant rephrases at least once, then offers to skip the question, continue with limited guidance or use the official channel. |
 | Expected outcome | The citizen is not trapped in a loop. |
 | Alternative or failure behaviour | If the citizen accepts no alternative, the assistant gives general official-channel information and closes the call. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 17.2, 13.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | The limit is not set. Human assistance depends on FR-HUMAN-002. See OQ-015, OQ-023, OQ-028. |
+| Business rules | BR-050 |
+| Dependencies and open questions | The limit is not set. See OQ-023, OQ-028. |
 
 **Acceptance criteria**
 
@@ -489,7 +483,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given consent was given and the call drops, when the record is viewed, then it is marked incomplete.
 2. Given consent was not given and the call drops, then no optional assistance record is kept.
-3. Given the call drops, then no automatic outbound call is made unless a callback was requested.
+3. Given the call drops, then JANSAHAAYAK makes no outbound call.
 
 #### FR-CALL-011 — Respond to unsupported requests during a call
 
@@ -516,22 +510,24 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall stop giving guidance and offer a safe next step when it cannot continue responsibly. |
+| Description | The system shall stop giving guidance, state its limits and offer a safe next step when it cannot answer reliably. |
 | Actor | Citizen |
-| Trigger or precondition | The assistant cannot find an answer supported by verified information, or the matter needs judgment or official intervention. |
-| Expected system behaviour | The assistant says it cannot answer reliably, does not guess, and offers the official channel and, where available, human assistance. |
+| Trigger or precondition | The request is still unclear after clarification, information is missing, unverified or conflicting, no answer is supported by verified information, or the matter needs judgment or an official decision. |
+| Expected system behaviour | The assistant asks a clarifying question where this could help. Otherwise it says that it cannot answer reliably or that verified information is unavailable, does not guess, and directs the citizen to the recorded official source or channel. |
 | Expected outcome | The citizen receives an honest limit and a next step rather than an unsupported answer. |
-| Alternative or failure behaviour | If no official channel is recorded and human support is unavailable, the assistant states both facts plainly. |
+| Alternative or failure behaviour | If no official channel is recorded, the assistant says so plainly. It does not offer or promise help from a person. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 17.2, 20.1 |
-| Business rules | BR-010, BR-014 |
-| Dependencies and open questions | The human-assistance option depends on the escalation model. See OQ-015. |
+| Business rules | BR-010, BR-050 |
+| Dependencies and open questions | Depends on the official channel being recorded for the scheme. The responses to repeated unclear replies are covered by FR-CALL-009. |
 
 **Acceptance criteria**
 
 1. Given no supporting verified information exists for a question, when the assistant replies, then it states that it cannot answer reliably.
-2. Given the assistant stops, then at least one next step is offered or their absence is stated.
+2. Given the assistant stops, then it names the recorded official source or channel, or states that none is recorded.
+3. Given any such reply, then it contains no promise or offer of a callback, a call transfer or help from a person at JANSAHAAYAK.
+4. Given a clarifying answer makes a supported reply possible, then the assistant continues with guidance.
 
 #### FR-CALL-013 — Disclose that the caller is speaking to an automated assistant
 
@@ -542,7 +538,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The start of a call, or any time the citizen asks whether they are speaking to a person. |
 | Expected system behaviour | The assistant states that it is automated, in plain language. |
 | Expected outcome | The citizen does not mistake the assistant for a government officer or a human adviser. |
-| Alternative or failure behaviour | If the citizen does not want to continue with an automated assistant, the assistant offers human assistance where available, or official channels. |
+| Alternative or failure behaviour | If the citizen does not want to continue with an automated assistant, FR-CALL-015 applies. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 20.1, 19.2 |
@@ -574,6 +570,29 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given the number is not verified as toll-free, when a citizen asks about cost, then the assistant does not say the call is free.
 2. Given a chargeable number is used, then charge information is available to the citizen.
+
+#### FR-CALL-015 — Respond to a request to speak to a person
+
+| Field | Detail |
+|---|---|
+| Description | The system shall tell a citizen who asks for a person that JANSAHAAYAK has no human operator. |
+| Actor | Citizen |
+| Trigger or precondition | The citizen asks to speak to a person, to be called back or to be transferred. |
+| Expected system behaviour | The assistant says that the service is operated by an AI assistant and that no person, callback or transfer is available. It offers to continue, and names the recorded official channel for the citizen's matter. |
+| Expected outcome | The citizen knows the limit and can choose how to continue. |
+| Alternative or failure behaviour | If no official channel is recorded or the matter is not yet known, the assistant says so and may ask what the matter concerns. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 17.1, 17.2 |
+| Business rules | BR-010, BR-050 |
+| Dependencies and open questions | Added by DEC-001. An official channel belongs to the responsible authority and not to JANSAHAAYAK; its availability is not guaranteed. |
+
+**Acceptance criteria**
+
+1. Given the citizen asks for a person, then the assistant states that no human operator is available.
+2. Given the citizen asks for a callback or transfer, then no request is recorded and no transfer is attempted.
+3. Given an official channel is recorded for the matter, then it is named as a channel of the responsible authority.
+4. Given the citizen wants to continue, then the conversation resumes with the facts already given.
 
 ### 6.2 Voice Conversation Management
 
@@ -691,7 +710,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall repeat back important facts and ask the citizen to confirm them before relying on them. |
 | Actor | Citizen |
-| Trigger or precondition | The citizen has given a fact that affects discovery or eligibility guidance, or a callback contact detail. |
+| Trigger or precondition | The citizen has given a fact that affects discovery or eligibility guidance, or a contact detail for an approved written message. |
 | Expected system behaviour | The assistant restates the fact and accepts a confirmation or correction. |
 | Expected outcome | Recognition errors are caught before they affect guidance. |
 | Alternative or failure behaviour | If the citizen corrects the fact, the corrected value replaces the earlier one. |
@@ -757,7 +776,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The citizen asks for repetition or says they did not understand. |
 | Expected system behaviour | The assistant repeats the content or restates it more simply, without changing any condition, amount, date or document name. |
 | Expected outcome | The citizen gets a second chance to understand. |
-| Alternative or failure behaviour | If the citizen still does not understand, human assistance or the official channel is offered. |
+| Alternative or failure behaviour | If the citizen still does not understand, the assistant offers the official channel. |
 | Priority | Should Have |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 12.3, 23 |
@@ -1018,12 +1037,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The citizen asks for, or speaks, an unsupported language or variety. |
 | Expected system behaviour | The assistant states the limit and names the available languages. |
 | Expected outcome | The citizen can decide whether to continue. |
-| Alternative or failure behaviour | If no available language works for the citizen, the assistant offers human assistance where available or ends the call politely. |
+| Alternative or failure behaviour | If no available language works for the citizen, the assistant gives the official channel where one is recorded and ends the call politely. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 12.2, 23 |
 | Business rules | BR-015 |
-| Dependencies and open questions | The human-support language range is not defined. See OQ-025. |
+| Dependencies and open questions | What is released if no Rajasthani variety is validated is open. See OQ-025. |
 
 **Acceptance criteria**
 
@@ -1062,7 +1081,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall determine what kind of help the citizen wants. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen has stated their need. |
-| Expected system behaviour | The assistant identifies whether the citizen wants to find schemes, understand a known scheme, learn about documents or procedure, follow up an earlier matter, or talk to a person. |
+| Expected system behaviour | The assistant identifies whether the citizen wants to find schemes, understand a known scheme, learn about documents or procedure, or follow up an earlier matter. If the citizen asks for a person, FR-CALL-015 applies. |
 | Expected outcome | The journey starts at the right stage. |
 | Alternative or failure behaviour | If the purpose is unclear, the assistant asks a clarifying question. |
 | Priority | Must Have |
@@ -1308,7 +1327,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | Discovery completes without a match. |
 | Expected system behaviour | The assistant says that nothing was found in its own supported catalogue, and that this does not mean no government scheme exists. |
 | Expected outcome | The citizen is not misled into thinking they are ineligible everywhere. |
-| Alternative or failure behaviour | The assistant offers official channels or, where available, human assistance. |
+| Alternative or failure behaviour | The assistant offers official channels. If none is recorded, it says so. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 20.1, 23 |
@@ -1548,7 +1567,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall tell the citizen when a documented condition is ambiguous or not available in verified form. |
 | Actor | Citizen |
 | Trigger or precondition | A condition is marked ambiguous, unverified, conflicting or missing. |
-| Expected system behaviour | The assistant says what is uncertain, gives no interpretation of its own and refers to the official authority or human assistance. |
+| Expected system behaviour | The assistant says what is uncertain, gives no interpretation of its own and refers to the official authority. |
 | Expected outcome | The citizen is not given an invented interpretation. |
 | Alternative or failure behaviour | If the ambiguity affects the central condition, the assistant says that no useful eligibility guidance can be given for that scheme. |
 | Priority | Must Have |
@@ -2010,7 +2029,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The citizen asks JANSAHAAYAK to apply, fill in a government form or track an official application. |
 | Expected system behaviour | The assistant says that it cannot do this and explains how to proceed through the official channel. |
 | Expected outcome | The citizen understands that they must apply officially. |
-| Alternative or failure behaviour | If the citizen cannot use the official channel, the assistant names recorded official alternatives or offers human assistance where available. |
+| Alternative or failure behaviour | If the citizen cannot use the official channel, the assistant names recorded official alternatives, or says that none is recorded. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 14.1, 24, 20.1 |
@@ -2467,7 +2486,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.12 Service-Readiness Case File Management
 
-**Area status:** Confirmed Scope. The concept is confirmed. Contents, reference number and delivery are proposed.
+**Area status:** Confirmed Scope. The concept is confirmed. Contents, reference number and delivery are proposed. FR-CASE-009 is withdrawn.
 
 #### FR-CASE-001 — Create a Service-Readiness Case File
 
@@ -2561,7 +2580,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Actor | Citizen |
 | Trigger or precondition | One or more conditions could not be assessed. |
 | Expected system behaviour | The missing facts are listed with the related condition. |
-| Expected outcome | The citizen or the human support provider can see what to find out. |
+| Expected outcome | The citizen can be told what to find out. |
 | Alternative or failure behaviour | If nothing is missing, the Case File says so. |
 | Priority | Should Have |
 | Decision status | Proposed |
@@ -2626,10 +2645,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall record the actions that remain for the citizen or the human support provider. |
+| Description | The system shall record the actions that remain for the citizen. |
 | Actor | Citizen |
 | Trigger or precondition | A consented journey ends with something still to do. |
-| Expected system behaviour | Each action names who needs to do it. |
+| Expected system behaviour | Each action says what the citizen needs to do and, where known, through which official channel. |
 | Expected outcome | Next steps are clear to whoever reads the record. |
 | Alternative or failure behaviour | If there are none, the Case File says so. |
 | Priority | Should Have |
@@ -2640,33 +2659,23 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given a missing document and a callback request, then both appear as pending with the responsible person.
+1. Given a missing document and an application still to be made, then both appear as actions for the citizen.
 2. Given nothing remains to be done, then the Case File states that there are no pending actions.
 3. Given an action is recorded as completed, then it is no longer listed as pending and its completion date is visible.
-4. Given an action for the citizen, then it is recorded as something to do and not as something JANSAHAAYAK will do.
+4. Given any action, then it is recorded as something for the citizen to do and not as something JANSAHAAYAK will do.
 
 #### FR-CASE-009 — Record human escalation details
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show in the Case File whether human assistance was requested, and its current status. |
-| Actor | Super Admin |
-| Trigger or precondition | Human assistance was requested in a journey that has a Case File. |
-| Expected system behaviour | The request, its reason and its status are visible in the Case File. |
-| Expected outcome | The journey and its escalation can be understood together. |
-| Alternative or failure behaviour | If no request was made, the Case File does not suggest one. |
-| Priority | Should Have |
-| Decision status | Proposed |
-| Vision | Sections 18.2, 17.3 |
-| Business rules | BR-014 |
-| Dependencies and open questions | See OQ-015, OQ-016. |
-
-**Acceptance criteria**
-
-1. Given a request whose status changes, then the Case File shows the new status and its date.
-2. Given human assistance was requested, then the reason recorded under FR-HUMAN-004 is visible in the Case File.
-3. Given no request was made, then the Case File does not show a pending or past request.
-4. Given the citizen could not be reached, then the Case File does not show the request as resolved.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-RECORD-002 (records that the assistant could not answer) |
+| Former description | The system shall show in the Case File whether human assistance was requested, and its current status. |
+| Former priority and status | Should Have; Proposed |
+| Former vision reference | Sections 18.2, 17.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request whose status changes, then the Case File shows the new status and its date. 2. Given human assistance was requested, then the reason recorded under FR-HUMAN-004 is visible in the Case File. 3. Given no request was made, then the Case File does not show a pending or past request. 4. Given the citizen could not be reached, then the Case File does not show the request as resolved. |
 
 #### FR-CASE-010 — Update an existing Case File
 
@@ -2674,7 +2683,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall let a Case File be updated when its journey continues or is corrected. |
 | Actor | Super Admin |
-| Trigger or precondition | A later permitted interaction, a human outcome or a correction adds information. |
+| Trigger or precondition | A later permitted interaction or a correction adds information. |
 | Expected system behaviour | New information is added with its date, and earlier guidance remains distinguishable from later guidance. |
 | Expected outcome | The Case File reflects the latest state without hiding what came before. |
 | Alternative or failure behaviour | If the update fails, the earlier content is unchanged. |
@@ -2764,7 +2773,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The citizen declines retention of optional records. |
 | Expected system behaviour | The assistant continues the informational journey and explains that no reference, written copy or later continuation will be available. |
 | Expected outcome | Declining a record does not mean losing basic help. |
-| Alternative or failure behaviour | If a requested function needs retained information, such as a callback, the assistant explains why. |
+| Alternative or failure behaviour | If a requested function needs retained information, such as a written copy, the assistant explains why. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Sections 19.2, 18.1 |
@@ -2833,7 +2842,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall record how each consented assistance interaction ended. |
 | Actor | Super Admin |
 | Trigger or precondition | A consented interaction ends. |
-| Expected system behaviour | An outcome is recorded, for example guidance completed, no scheme found, out of scope, escalated, declined or interrupted. |
+| Expected system behaviour | An outcome is recorded, for example guidance completed, no scheme found, out of scope, could not be answered reliably, declined or interrupted. |
 | Expected outcome | The result of assistance can be reviewed. |
 | Alternative or failure behaviour | If the outcome is not known, it is recorded as unknown. |
 | Priority | Must Have |
@@ -2846,6 +2855,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given a completed interaction with a record, then exactly one final outcome is shown.
 2. Given a dropped call, then the outcome is not shown as completed.
+3. Given the assistant could not answer reliably, then that outcome is recorded and is not shown as completed guidance.
 
 #### FR-RECORD-003 — Link a new interaction to an earlier journey
 
@@ -2896,22 +2906,23 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall record whether an assistance interaction requires follow-up and what kind. |
+| Description | The system shall record whether a consented assistance interaction leaves something open and what kind. |
 | Actor | Super Admin |
-| Trigger or precondition | A consented interaction leaves something to be followed up. |
-| Expected system behaviour | The follow-up need and its reason are recorded and shown as pending. |
-| Expected outcome | The Super Admin can see which interactions need attention. |
-| Alternative or failure behaviour | If the citizen did not agree to be contacted, the record says that no contact is permitted. |
+| Trigger or precondition | A consented interaction leaves something open, such as an action for the citizen, an agreed written message or a point of scheme information to check. |
+| Expected system behaviour | The open point and its reason are recorded and shown as pending. It does not create a callback or a personal consultation. |
+| Expected outcome | The Super Admin can see which records or scheme information need administrative attention. |
+| Alternative or failure behaviour | If the citizen did not agree to receive messages, the record says that none may be sent. |
 | Priority | Should Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 19, 18.2 |
 | Business rules | BR-011 |
-| Dependencies and open questions | See OQ-015. |
+| Dependencies and open questions | Written follow-up depends on an approved channel. See OQ-004. |
 
 **Acceptance criteria**
 
-1. Given a follow-up need, then it appears as pending.
-2. Given no agreement to be contacted, then the record shows that limit.
+1. Given an open point, then it appears as pending with its kind.
+2. Given no agreement to messages, then the record shows that limit.
+3. Given an open point, then no outbound call to the citizen is planned.
 
 #### FR-RECORD-006 — Retrieve assistance records with authorization
 
@@ -3232,7 +3243,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The citizen makes such a request by an approved route. |
 | Expected system behaviour | The kind of request and only the details needed to handle it are recorded. The citizen is told that identity must be confirmed before information is disclosed or changed. |
 | Expected outcome | Citizens have a usable way to raise the request. |
-| Alternative or failure behaviour | If the request cannot be recorded, the citizen is told and given the approved contact route. |
+| Alternative or failure behaviour | If the request cannot be recorded, the citizen is told and given the approved route for such requests. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 19.1, 19.2, 19.5 |
@@ -3259,23 +3270,23 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 19.1, 19.4, 19.5 |
 | Business rules | BR-017, BR-039, BR-046 |
-| Dependencies and open questions | Grounds for refusal require legal review. See OQ-007, OQ-014, OQ-046, OQ-047. |
+| Dependencies and open questions | Deciding a data request is data administration and not citizen assistance. How the outcome reaches the citizen without a call from a person is open. Grounds for refusal require legal review. See OQ-007, OQ-014, OQ-046, OQ-047. |
 
 **Acceptance criteria**
 
-1. Given a fulfilled correction, then FR-RECORD-007 applies and the citizen is told, where contact is permitted.
-2. Given a request that cannot be fulfilled, then the reason and the route for escalation are given.
+1. Given a fulfilled correction, then FR-RECORD-007 applies and the outcome is made available to the citizen by the approved route.
+2. Given a request that cannot be fulfilled, then the reason and the approved route for a further review are given.
 3. Given an approved obligation requires an entry to be kept, then the citizen is not told that everything was deleted.
 4. Given an unanswered request, then it remains listed as open.
 
-#### FR-RECORD-022 — Escalate an unresolved data request
+#### FR-RECORD-022 — Request a further review of a data request
 
 | Field | Detail |
 |---|---|
 | Description | The system shall let a citizen ask for a further review of an unresolved or refused data request. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen disagrees with the outcome or has received none. |
-| Expected system behaviour | The further request is linked to the original one, and the approved escalation route is explained. |
+| Expected system behaviour | The further request is linked to the original one, and the approved route for a further review is explained. |
 | Expected outcome | A refusal is not the end of the citizen's options. |
 | Alternative or failure behaviour | If no route outside JANSAHAAYAK has been approved or confirmed, the assistant says so and does not name one. |
 | Priority | Should Have |
@@ -3313,223 +3324,137 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.14 Human Assistance and Escalation
 
-**Area status:** Confirmed Scope. The provider is confirmed. The callback model is proposed.
+**Area status:** Withdrawn by DEC-001. JANSAHAAYAK provides no human assistance to citizens. The entries below are history only and must not be implemented. Behaviour when the assistant cannot answer is covered by FR-CALL-012, FR-CALL-015 and WF-34.
 
 #### FR-HUMAN-001 — Recognise when automated assistance is insufficient
 
 | Field | Detail |
 |---|---|
-| Description | The system shall recognise the approved situations in which human assistance may be needed. |
-| Actor | Citizen |
-| Trigger or precondition | The request is unclear, information is incomplete, sources conflict, no appropriate answer can be determined, the citizen asks for a person, or the matter needs judgment or official intervention. |
-| Expected system behaviour | The assistant stops trying to resolve the matter alone and moves to the human-assistance step. |
-| Expected outcome | Difficult cases are not forced through automation. |
-| Alternative or failure behaviour | If the matter needs an official decision, the assistant gives the official channel, because human assistance cannot make that decision either. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 17.2, 20.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | None identified. |
-
-**Acceptance criteria**
-
-1. Given the citizen asks for a person, then the human-assistance step begins without requiring further automated questions.
-2. Given each listed situation in a test case, then the step is reached.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-CALL-012 and FR-CALL-015 |
+| Former description | The system shall recognise the approved situations in which human assistance may be needed. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 17.2, 20.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given the citizen asks for a person, then the human-assistance step begins without requiring further automated questions. 2. Given each listed situation in a test case, then the step is reached. |
 
 #### FR-HUMAN-002 — Offer human assistance
 
 | Field | Detail |
 |---|---|
-| Description | The system shall offer the citizen human assistance when it is needed and available. |
-| Actor | Citizen |
-| Trigger or precondition | FR-HUMAN-001 has identified a need. |
-| Expected system behaviour | The assistant explains that a person may be able to help, how that would work under the approved model, and that an immediate response is not promised. |
-| Expected outcome | The citizen can choose human help with realistic expectations. |
-| Alternative or failure behaviour | If human support is unavailable, FR-HUMAN-007 applies. If the citizen declines, official channels and next steps are given. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 17.1, 17.2, 14.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | The provider is confirmed; the delivery model is proposed. See OQ-005, OQ-015. |
-
-**Acceptance criteria**
-
-1. Given a need is identified, then the citizen is asked before any request is created.
-2. Given the offer, then no immediate answer, live transfer or round-the-clock support is promised.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-CALL-015 (explains that no person is available) |
+| Former description | The system shall offer the citizen human assistance when it is needed and available. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 17.1, 17.2, 14.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a need is identified, then the citizen is asked before any request is created. 2. Given the offer, then no immediate answer, live transfer or round-the-clock support is promised. |
 
 #### FR-HUMAN-003 — Record a human-assistance request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall record a human-assistance request when the citizen asks for one and agrees to the necessary information being kept. |
-| Actor | Citizen |
-| Trigger or precondition | The citizen accepts the offer. |
-| Expected system behaviour | The assistant collects only what is needed to understand and respond to the request, and confirms it back. |
-| Expected outcome | The human support provider can act on the request. |
-| Alternative or failure behaviour | If the citizen does not agree to the necessary information being kept, no request is created and official channels are given. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 17.1, 13.2, 19.2 |
-| Business rules | BR-011, BR-012, BR-014, BR-024, BR-040, BR-042 |
-| Dependencies and open questions | Recording a request is treated as the minimum needed to provide the confirmed human assistance. Callback details are in FR-HUMAN-006. See OQ-006, OQ-015, OQ-040. |
-
-**Acceptance criteria**
-
-1. Given acceptance and consent, then a request is visible to the Super Admin.
-2. Given consent is refused, then no request is created and the reason is explained.
-3. Given the request would keep information about a minor, then it is created only if FR-CONSENT-011 and FR-CONSENT-015 permit it; otherwise official channels are given.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall record a human-assistance request when the citizen asks for one and agrees to the necessary information being kept. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 17.1, 13.2, 19.2 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given acceptance and consent, then a request is visible to the Super Admin. 2. Given consent is refused, then no request is created and the reason is explained. 3. Given the request would keep information about a minor, then it is created only if FR-CONSENT-011 and FR-CONSENT-015 permit it; otherwise official channels are given. |
 
 #### FR-HUMAN-004 — Capture the reason for escalation
 
 | Field | Detail |
 |---|---|
-| Description | The system shall record the reason for each human-assistance request. |
-| Actor | Super Admin |
-| Trigger or precondition | A request is created. |
-| Expected system behaviour | The reason corresponds to one of the approved situations, with a short description where useful. |
-| Expected outcome | The provider understands why the case needs a person. |
-| Alternative or failure behaviour | If the reason is not clear, it is recorded as unspecified with the citizen's own description. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Sections 17.2, 17.3 |
-| Business rules | BR-014 |
-| Dependencies and open questions | The reasons come from the vision; recording one is part of the proposed model. |
-
-**Acceptance criteria**
-
-1. Given a request, then its reason is visible and corresponds to a situation listed in FR-HUMAN-001 or is "unspecified".
-2. Given the reason is unclear, then "unspecified" is recorded together with the citizen's own description.
-3. Given the citizen asked for a person without giving a reason, then "requested by citizen" is recorded and no other reason is invented.
-4. Given the citizen describes the problem, then details not needed for the request are left out of the reason.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall record the reason for each human-assistance request. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Sections 17.2, 17.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request, then its reason is visible and corresponds to a situation listed in FR-HUMAN-001 or is "unspecified". 2. Given the reason is unclear, then "unspecified" is recorded together with the citizen's own description. 3. Given the citizen asked for a person without giving a reason, then "requested by citizen" is recorded and no other reason is invented. 4. Given the citizen describes the problem, then details not needed for the request are left out of the reason. |
 
 #### FR-HUMAN-005 — Track the status of a request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the current status of each human-assistance request. |
-| Actor | Super Admin |
-| Trigger or precondition | A request exists. |
-| Expected system behaviour | The status distinguishes at least new, in progress, completed and unable to complete, and changes are dated. |
-| Expected outcome | Open requests are not lost. |
-| Alternative or failure behaviour | If a request stays open, it remains visible as pending. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 17.3, 14.4 |
-| Business rules | BR-014 |
-| Dependencies and open questions | The status list needs approval. See OQ-015, OQ-023. |
-
-**Acceptance criteria**
-
-1. Given a new request, then its initial status is new.
-2. Given a status change, then the new status and its date are visible.
-3. Given a request is neither completed nor recorded as unable to complete, then it remains listed as open whatever its age.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall show the current status of each human-assistance request. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Proposed clarification requiring approval; related to Sections 17.3, 14.4 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a new request, then its initial status is new. 2. Given a status change, then the new status and its date are visible. 3. Given a request is neither completed nor recorded as unable to complete, then it remains listed as open whatever its age. |
 
 #### FR-HUMAN-006 — Support a callback request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the citizen ask for a callback from the human support provider. |
-| Actor | Citizen |
-| Trigger or precondition | The citizen wants human help and the callback model is approved. |
-| Expected system behaviour | The assistant confirms the contact number and, where offered, a preferred time, and says the preference is not a guaranteed appointment. |
-| Expected outcome | The provider can contact the citizen when available. |
-| Alternative or failure behaviour | If the citizen does not want a callback, official channels and next steps are given. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Sections 17.3, 14.1, 26.1 |
-| Business rules | BR-011, BR-014, BR-024, BR-040, BR-042 |
-| Dependencies and open questions | The callback model is proposed. Capacity of about 5–10 cases a day is an assumption. See OQ-005, OQ-015, OQ-040. |
-
-**Acceptance criteria**
-
-1. Given a callback is requested, then the contact number has been confirmed by the citizen.
-2. Given a preferred time is recorded, then the citizen is told it is not guaranteed.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall let the citizen ask for a callback from the human support provider. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Sections 17.3, 14.1, 26.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a callback is requested, then the contact number has been confirmed by the citizen. 2. Given a preferred time is recorded, then the citizen is told it is not guaranteed. |
 
 #### FR-HUMAN-007 — Handle unavailable human support
 
 | Field | Detail |
 |---|---|
-| Description | The system shall tell the citizen when human support is not available. |
-| Actor | Citizen |
-| Trigger or precondition | The citizen needs human help and support is not available. |
-| Expected system behaviour | The assistant says so, gives official channels and, if the approved model allows it, offers to record a request for later. |
-| Expected outcome | The citizen is not left waiting for help that will not come. |
-| Alternative or failure behaviour | If no official channel is recorded, the assistant says so. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Section 17.4 |
-| Business rules | BR-014 |
-| Dependencies and open questions | Support hours are unresolved. See OQ-005. |
-
-**Acceptance criteria**
-
-1. Given support is unavailable, then the assistant does not say that a person will respond immediately.
-2. Given support is unavailable, then an alternative is offered or its absence is stated.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-CALL-012 |
+| Former description | The system shall tell the citizen when human support is not available. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Section 17.4 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given support is unavailable, then the assistant does not say that a person will respond immediately. 2. Given support is unavailable, then an alternative is offered or its absence is stated. |
 
 #### FR-HUMAN-008 — Communicate expected next steps for a request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall tell the citizen what will happen after a human-assistance request without promising a time or result. |
-| Actor | Citizen |
-| Trigger or precondition | A request has been recorded. |
-| Expected system behaviour | The assistant says who may contact the citizen, that timing depends on availability, and what the citizen can do meanwhile. |
-| Expected outcome | Expectations match actual capacity. |
-| Alternative or failure behaviour | If the citizen's matter has a near deadline, the assistant advises using the official channel without waiting. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 17.4, 13.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | See OQ-005, OQ-015. |
-
-**Acceptance criteria**
-
-1. Given a request is recorded, then no response time is stated unless one has been approved.
-2. Given a request is recorded, then no resolution is promised.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-CALL-006 (next steps the citizen can take) |
+| Former description | The system shall tell the citizen what will happen after a human-assistance request without promising a time or result. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 17.4, 13.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request is recorded, then no response time is stated unless one has been approved. 2. Given a request is recorded, then no resolution is promised. |
 
 #### FR-HUMAN-009 — Record the outcome of human assistance
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the human support provider record the outcome of a human-assistance request. |
-| Actor | Super Admin |
-| Trigger or precondition | The provider has dealt with, or tried to deal with, a request. |
-| Expected system behaviour | The outcome, a short note and any remaining action are recorded. |
-| Expected outcome | The result of human assistance is known. |
-| Alternative or failure behaviour | If the citizen could not be reached, that is recorded as an outcome. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Sections 17.3, 18.2, 13.2 |
-| Business rules | BR-014 |
-| Dependencies and open questions | The number of contact attempts is not defined. Recording the outcome is part of the proposed callback model. Single attempts are covered by FR-HUMAN-010. |
-
-**Acceptance criteria**
-
-1. Given an outcome is recorded, then it is visible with the request.
-2. Given the citizen could not be reached, then the request is not shown as resolved.
-3. Given contact attempts were made, then they are visible with the outcome.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall let the human support provider record the outcome of a human-assistance request. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Sections 17.3, 18.2, 13.2 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given an outcome is recorded, then it is visible with the request. 2. Given the citizen could not be reached, then the request is not shown as resolved. 3. Given contact attempts were made, then they are visible with the outcome. |
 
 #### FR-HUMAN-010 — Record contact attempts
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the human support provider record each attempt to contact a citizen about a request. |
-| Actor | Super Admin |
-| Trigger or precondition | The provider has tried to reach the citizen. |
-| Expected system behaviour | The date and time, the result and any next step are recorded. Information about the request is not left with another person or in a message unless the citizen agreed to this. |
-| Expected outcome | It is clear whether and when contact was tried. |
-| Alternative or failure behaviour | If the approved number of attempts is reached, the request is recorded as unable to complete. |
-| Priority | Should Have |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 17.3, 13.2, 14.4 |
-| Business rules | BR-012, BR-014, BR-039 |
-| Dependencies and open questions | Found in the administrative capability check. The number of attempts is not set. See OQ-015, OQ-049. |
-
-**Acceptance criteria**
-
-1. Given an unanswered attempt, then it is listed with its date and the request stays open until the approved limit is reached.
-2. Given another person answers, then the record notes that the citizen was not reached and the request's subject is not disclosed.
-3. Given contact consent was withdrawn, then no further attempt is made.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall let the human support provider record each attempt to contact a citizen about a request. |
+| Former priority and status | Should Have; Proposed |
+| Former vision reference | Operational need requiring approval; supports Sections 17.3, 13.2, 14.4 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given an unanswered attempt, then it is listed with its date and the request stays open until the approved limit is reached. 2. Given another person answers, then the record notes that the citizen was not reached and the request's subject is not disclosed. 3. Given contact consent was withdrawn, then no further attempt is made. |
 
 ### 6.15 WhatsApp Supporting Communication
 
@@ -3872,7 +3797,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall provide administrative access for one Super Admin only in the first release. |
 | Actor | Super Admin |
 | Trigger or precondition | Administrative access is set up or requested. |
-| Expected system behaviour | No function offers Data Manager, Scheme Reviewer, Support Agent or Auditor access. |
+| Expected system behaviour | No function offers Data Manager, Scheme Reviewer or Auditor access. |
 | Expected outcome | The first release matches the confirmed operating model. |
 | Alternative or failure behaviour | If another role is needed, it requires project-owner approval and a change to this document. |
 | Priority | Must Have |
@@ -3897,7 +3822,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall show the Super Admin an overview of current operational information. |
 | Actor | Super Admin |
 | Trigger or precondition | The Super Admin opens the dashboard. |
-| Expected system behaviour | The overview shows items in the areas covered by FR-ADMIN-002 to FR-ADMIN-007 and gives access to each. |
+| Expected system behaviour | The overview shows items in the areas covered by FR-ADMIN-002 to FR-ADMIN-004, FR-ADMIN-006 and FR-ADMIN-007 and gives access to each. |
 | Expected outcome | The Super Admin can see the state of the service in one place. |
 | Alternative or failure behaviour | If part of the information is unavailable, that part is marked and the rest is still shown. |
 | Priority | Must Have |
@@ -3983,23 +3908,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the human-assistance requests. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the requests view. |
-| Expected system behaviour | Each request shows its date, reason and current state, and can be opened. |
-| Expected outcome | The human support provider can see who needs help. |
-| Alternative or failure behaviour | If none exist, the view says so. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 13.2, 17.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | See OQ-015. |
-
-**Acceptance criteria**
-
-1. Given a new request, then it appears in the view.
-2. Given a completed request, then it can be told apart from an open one.
-3. Given the requests cannot be loaded, then a failure is shown and not an empty list.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall show the Super Admin the human-assistance requests. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 13.2, 17.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a new request, then it appears in the view. 2. Given a completed request, then it can be told apart from an open one. 3. Given the requests cannot be loaded, then a failure is shown and not an empty list. |
 
 #### FR-ADMIN-006 — Identify pending actions
 
@@ -4007,7 +3923,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall show the Super Admin the actions waiting for attention. |
 | Actor | Super Admin |
-| Trigger or precondition | Open requests, follow-ups, source conflicts or reviews exist. |
+| Trigger or precondition | Open data requests, follow-up points, source conflicts or reviews exist. |
 | Expected system behaviour | Pending items are grouped by type and can be opened. |
 | Expected outcome | The Super Admin can decide what to do next. |
 | Alternative or failure behaviour | If there are none, the view says so. |
@@ -4019,7 +3935,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given an open conflict and an open request, then both appear under their own type.
+1. Given an open conflict and an open data request, then both appear under their own type.
 2. Given an action is completed, then it no longer appears as pending.
 
 #### FR-ADMIN-007 — Identify records requiring attention
@@ -4588,7 +4504,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall record a report that published scheme information or given guidance may be wrong. |
 | Actor | Super Admin |
-| Trigger or precondition | A citizen, the human support provider or the Super Admin points out a possible error. |
+| Trigger or precondition | A citizen or the Super Admin points out a possible error. |
 | Expected system behaviour | The scheme, the detail, what is said to be wrong and the date are recorded and listed for review. The reporting citizen's identity is recorded only if follow-up is wanted and consent exists. |
 | Expected outcome | Possible errors are examined and not lost. |
 | Alternative or failure behaviour | If the detail cannot be identified, the report is linked to the scheme as a whole or kept as general. |
@@ -4607,7 +4523,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.19 Assistance and Case File Administration
 
-**Area status:** Confirmed Scope. Finding, viewing and progressing assistance cases.
+**Area status:** Confirmed Scope. Finding and viewing assistance records and Case Files. FR-CASEADM-004 to FR-CASEADM-006 are withdrawn.
 
 #### FR-CASEADM-001 — Search assistance records and Case Files
 
@@ -4677,66 +4593,40 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin see which assistance cases are still open. |
-| Actor | Super Admin |
-| Trigger or precondition | Requests or follow-ups are not completed. |
-| Expected system behaviour | Open cases are listed separately from completed ones, with their age. |
-| Expected outcome | The human support provider can work through open cases. |
-| Alternative or failure behaviour | If there are none, the view says so. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 13.2, 17.1 |
-| Business rules | BR-014 |
-| Dependencies and open questions | See OQ-015. |
-
-**Acceptance criteria**
-
-1. Given one open and one completed case, then only the open case is listed as open.
-2. Given an open case, then its creation date is visible.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-RECORD-005 and FR-ADMIN-006 (remaining administrative items) |
+| Former description | The system shall let the Super Admin see which assistance cases are still open. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 13.2, 17.1 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given one open and one completed case, then only the open case is listed as open. 2. Given an open case, then its creation date is visible. |
 
 #### FR-CASEADM-005 — Update the status of a human-assistance request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin change the status of a human-assistance request. |
-| Actor | Super Admin |
-| Trigger or precondition | Work on a request starts, progresses or ends. |
-| Expected system behaviour | The new status is saved with its date and shown wherever the request is listed. |
-| Expected outcome | The request list reflects reality. |
-| Alternative or failure behaviour | If saving fails, the earlier status remains and the user is told. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 13.2, 17.3 |
-| Business rules | BR-014 |
-| Dependencies and open questions | See OQ-015, OQ-023. |
-
-**Acceptance criteria**
-
-1. Given a request is moved to in progress, then every view shows that status.
-2. Given a request is completed, then an outcome under FR-HUMAN-009 is required.
-3. Given saving the new status fails, then the earlier status remains and the user is told.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall let the Super Admin change the status of a human-assistance request. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Proposed clarification requiring approval; related to Sections 13.2, 17.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request is moved to in progress, then every view shows that status. 2. Given a request is completed, then an outcome under FR-HUMAN-009 is required. 3. Given saving the new status fails, then the earlier status remains and the user is told. |
 
 #### FR-CASEADM-006 — See the information needed to resolve a case
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the reason, summary, relevant schemes and permitted contact details of a human-assistance request together. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens a request. |
-| Expected system behaviour | The information needed to prepare a response is presented in one place. |
-| Expected outcome | The citizen does not have to explain everything again. |
-| Alternative or failure behaviour | If there is no Case File, the request itself still shows its reason and permitted contact details. |
-| Priority | Must Have |
-| Decision status | Confirmed Scope |
-| Vision | Sections 13.2, 17.3 |
-| Business rules | BR-012, BR-014 |
-| Dependencies and open questions | See OQ-016. |
-
-**Acceptance criteria**
-
-1. Given a request with a Case File, then the Case File can be reached from the request.
-2. Given a request, then its reason and permitted contact details are visible.
-3. Given no Case File exists, then the request still shows its reason and permitted contact details and says that there is no Case File.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | FR-CASEADM-002 and FR-CASEADM-003 (viewing records and Case Files) |
+| Former description | The system shall show the Super Admin the reason, summary, relevant schemes and permitted contact details of a human-assistance request together. |
+| Former priority and status | Must Have; Confirmed Scope |
+| Former vision reference | Sections 13.2, 17.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request with a Case File, then the Case File can be reached from the request. 2. Given a request, then its reason and permitted contact details are visible. 3. Given no Case File exists, then the request still shows its reason and permitted contact details and says that there is no Case File. |
 
 ### 6.20 Consent and Citizen Privacy Interactions
 
@@ -4786,7 +4676,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 2. Given silence after the question, then it is not recorded as consent.
 3. Given consent is refused, then FR-CONSENT-004 applies.
 4. Given the information concerns a minor, then FR-CONSENT-011 applies before anything is retained.
-5. Given consent was given for retention, then it is not treated as consent for messages or callbacks.
+5. Given consent was given for retention, then it is not treated as consent for messages.
 
 #### FR-CONSENT-003 — Record the consent outcome
 
@@ -5042,7 +4932,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall give general guidance to a caller who appears to be a minor without retaining their personal information until an approved rule permits it. |
 | Actor | Citizen |
 | Trigger or precondition | The caller says, or the stated circumstances indicate, that they are a minor and are calling for themselves. |
-| Expected system behaviour | The assistant answers scheme questions using general facts. It does not create a record or arrange a callback unless the approved rule allows this, and it suggests involving a parent or guardian where needed. |
+| Expected system behaviour | The assistant answers scheme questions using general facts. It does not create a record or arrange a message unless the approved rule allows this, and it suggests involving a parent or guardian where needed. |
 | Expected outcome | A student can get information without unsuitable data collection. |
 | Alternative or failure behaviour | If it is not clear whether the caller is a minor, the assistant applies the approved rule for uncertain cases and does not infer an age from the voice. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -5054,7 +4944,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given a caller says they are in Class 11 and asks about scholarships, then scheme guidance is available to them.
-2. Given no approved rule for minors who call alone, then no optional record, follow-up message or callback is arranged for a caller identified as a minor.
+2. Given no approved rule for minors who call alone, then no optional record or follow-up message is arranged for a caller identified as a minor.
 3. Given the caller's age is unknown, then no age is inferred from the voice or stored.
 
 #### FR-CONSENT-015 — Apply purpose-specific rules for minors
@@ -5063,7 +4953,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall apply the approved rule for each purpose separately when information concerns a minor. |
 | Actor | Citizen |
-| Trigger or precondition | Guidance, retention, human assistance or written delivery is requested for a minor. |
+| Trigger or precondition | Guidance, retention or written delivery is requested for a minor. |
 | Expected system behaviour | Permission for one purpose is not used for another. General guidance without retention is kept separate from purposes that need a record or contact. |
 | Expected outcome | The level of protection matches the purpose. |
 | Alternative or failure behaviour | If no rule exists for a purpose, that purpose is not carried out for the minor. |
@@ -5071,12 +4961,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Unresolved |
 | Vision | Operational need requiring approval; supports Sections 19.1, 19.5 |
 | Business rules | BR-040, BR-042 |
-| Dependencies and open questions | Whether the rules differ by purpose must be decided. Until then, a parent cannot receive a callback about a child. A callback that keeps only the adult's own details is a possible narrower rule, and is not assumed. See OQ-018, OQ-040, OQ-047. |
+| Dependencies and open questions | Whether the rules differ by purpose must be decided. See OQ-018, OQ-040, OQ-047. |
 
 **Acceptance criteria**
 
 1. Given consent covers a record but not a message, then no message about the minor is sent.
-2. Given no approved rule for callbacks concerning minors, then no callback request is created and the reason is explained.
+2. Given no approved rule for messages concerning minors, then no message is arranged and the reason is explained.
 
 #### FR-CONSENT-016 — Explain which assistance needs personal information
 
@@ -5085,7 +4975,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall tell the citizen which requested function needs personal information to be kept and which does not. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen asks for a function that needs retention or contact, or has refused consent. |
-| Expected system behaviour | General scheme guidance is named as available without a retained record. Case Files, later continuation, callbacks and written delivery are named as needing specific information. |
+| Expected system behaviour | General scheme guidance is named as available without a retained record. Case Files, later continuation and written delivery are named as needing specific information. |
 | Expected outcome | The citizen can refuse one function and still use the others. |
 | Alternative or failure behaviour | If it is not decided whether a function needs retention, the function is not offered to a citizen who has refused. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -5097,8 +4987,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given the citizen refuses retention, when they ask about a scheme, then the call continues with guidance.
-2. Given the citizen refuses retention and then asks for a callback, then the assistant says what information the callback needs and asks for consent only for that purpose.
-3. Given the citizen refuses that as well, then no callback is created and official channels are given.
+2. Given the citizen refuses retention and then asks for a written copy, then the assistant says what information the copy needs and asks for consent only for that purpose.
+3. Given the citizen refuses that as well, then no copy is sent and official channels are given.
 4. Given any refusal, then the call is not ended for that reason alone.
 
 #### FR-CONSENT-017 — Prevent processing outside the recorded consent
@@ -5166,7 +5056,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given a withdrawal for retention, then every assistance record and Case File under that purpose is identified and the action taken on each is recorded.
 2. Given the approved rule is still being applied, then the affected records are not used for continuation, follow-up or delivery.
-3. Given an open human-assistance request depends on the information, then the citizen is told of the effect before the request is closed, where contact is still permitted.
+3. Given an open data request depends on the information, then the citizen is told of the effect before the request is closed, where the approved route allows it.
 
 #### FR-CONSENT-020 — Apply a withdrawal to information shared with providers
 
@@ -5215,49 +5105,33 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.21 Notifications and Follow-up
 
-**Area status:** Proposed. Only oral acknowledgement is independent of an approved messaging channel.
+**Area status:** Proposed. The remaining functions depend on an approved messaging channel. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn.
 
 #### FR-NOTIFY-001 — Acknowledge an assistance request
 
 | Field | Detail |
 |---|---|
-| Description | The system shall acknowledge a recorded human-assistance request during the same call. |
-| Actor | Citizen |
-| Trigger or precondition | A request has been recorded. |
-| Expected system behaviour | The assistant confirms orally that the request was recorded and, if approved, gives the reference. |
-| Expected outcome | The citizen knows that the request exists. |
-| Alternative or failure behaviour | If recording failed, the assistant says so and does not give an acknowledgement. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 13.1, 17.3 |
-| Business rules | BR-014 |
-| Dependencies and open questions | A written acknowledgement depends on an approved channel. See OQ-015, OQ-023. |
-
-**Acceptance criteria**
-
-1. Given a request was recorded, then a spoken acknowledgement is given before the call ends.
-2. Given recording failed, then no acknowledgement is given.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall acknowledge a recorded human-assistance request during the same call. |
+| Former priority and status | Should Have (recommended as Must Have once approved or validated); Proposed |
+| Former vision reference | Proposed clarification requiring approval; related to Sections 13.1, 17.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given a request was recorded, then a spoken acknowledgement is given before the call ends. 2. Given recording failed, then no acknowledgement is given. |
 
 #### FR-NOTIFY-002 — Inform the citizen of a callback status change
 
 | Field | Detail |
 |---|---|
-| Description | The system shall inform the citizen of a change in their callback request through an approved channel. |
-| Actor | Citizen |
-| Trigger or precondition | A callback request changes in a way that matters to the citizen, and an approved channel and consent exist. |
-| Expected system behaviour | A short message describes the change without personal details. |
-| Expected outcome | The citizen does not have to call to find out. |
-| Alternative or failure behaviour | If no channel is approved, no status message is promised or sent. |
-| Priority | Could Have |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 17.3, 13.3 |
-| Business rules | BR-011, BR-014, BR-040 |
-| Dependencies and open questions | The vision does not specify callback status messages. See OQ-004, OQ-005, OQ-015, OQ-023. |
-
-**Acceptance criteria**
-
-1. Given no approved channel, then the assistant does not promise status updates.
-2. Given a message is sent, then consent for follow-up exists.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Reason | Citizen queries are handled directly by the AI voice assistant. No human operator or handoff is in scope |
+| Replaced by | None |
+| Former description | The system shall inform the citizen of a change in their callback request through an approved channel. |
+| Former priority and status | Could Have; Proposed |
+| Former vision reference | Proposed clarification requiring approval; related to Sections 17.3, 13.3 (Project Vision Version 1.0) |
+| Former acceptance criteria | 1. Given no approved channel, then the assistant does not promise status updates. 2. Given a message is sent, then consent for follow-up exists. |
 
 #### FR-NOTIFY-003 — Deliver a Case File copy on request
 
@@ -5318,7 +5192,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 13.1, 23 |
-| Business rules | BR-014 |
+| Business rules | BR-050 |
 | Dependencies and open questions | See OQ-023, OQ-026. |
 
 **Acceptance criteria**
@@ -5454,7 +5328,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given the citizen says they must go, then no more questions are asked except one needed for a pending request or consent.
+1. Given the citizen says they must go, then no more questions are asked except one needed for a pending consent decision or data request.
 2. Given consent exists, then the record is marked incomplete.
 
 #### FR-ERROR-008 — Handle failed record creation or retrieval
@@ -5476,7 +5350,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given a Case File could not be created, then no reference number is given.
-2. Given a callback request could not be saved, then the citizen is told before the call ends.
+2. Given a data request could not be saved, then the citizen is told before the call ends.
 3. Given retrieval fails, then the view shows a failure and not "no records".
 
 #### FR-ERROR-009 — Handle failed message delivery
@@ -7137,7 +7011,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Outcomes depend on official decisions. |
 | Vision | 20.1, 24 |
-| Related requirements | FR-CALL-006, FR-CALL-012, FR-NEED-004, FR-DISC-005, FR-DISC-006, FR-ELIG-003, FR-ELIG-008, FR-DOC-007, FR-WA-002, FR-ERROR-004 |
+| Related requirements | FR-CALL-006, FR-CALL-012, FR-CALL-015, FR-NEED-004, FR-DISC-005, FR-DISC-006, FR-ELIG-003, FR-ELIG-008, FR-DOC-007, FR-WA-002, FR-ERROR-004 |
 
 ### BR-011 — Consent before retention and follow-up
 
@@ -7147,7 +7021,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Consent is a confirmed condition of record keeping. Its wording and mechanism are unresolved. |
 | Vision | 19, 19.1, 19.2 |
-| Related requirements | FR-CALL-005, FR-CALL-010, FR-CASE-001, FR-CASE-002, FR-CASE-005, FR-CASE-010, FR-CASE-014, FR-RECORD-001, FR-RECORD-003, FR-RECORD-005, FR-RECORD-008, FR-RECORD-017, FR-HUMAN-003, FR-HUMAN-006, FR-WA-001, FR-WA-003 to FR-WA-007, FR-CONSENT-001 to FR-CONSENT-005, FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-002 to FR-NOTIFY-004, FR-ERROR-007, FR-ERROR-008 |
+| Related requirements | FR-CALL-005, FR-CALL-010, FR-CASE-001, FR-CASE-002, FR-CASE-005, FR-CASE-010, FR-CASE-014, FR-RECORD-001, FR-RECORD-003, FR-RECORD-005, FR-RECORD-008, FR-RECORD-017, FR-WA-001, FR-WA-003 to FR-WA-007, FR-CONSENT-001 to FR-CONSENT-005, FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-007, FR-ERROR-008 |
 
 ### BR-012 — Minimum necessary information
 
@@ -7157,7 +7031,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Confirmed privacy principle. |
 | Vision | 19.1 |
-| Related requirements | FR-CALL-005, FR-VOICE-002, FR-VOICE-003, FR-VOICE-006, FR-VOICE-007, FR-NEED-003, FR-NEED-004, FR-NEED-006, FR-ELIG-001, FR-DOC-004, FR-CASE-003, FR-CASE-005, FR-CASE-012, FR-CASE-014, FR-RECORD-001, FR-RECORD-004, FR-RECORD-006, FR-RECORD-007, FR-RECORD-009, FR-RECORD-011, FR-RECORD-014, FR-RECORD-017, FR-RECORD-018, FR-HUMAN-003, FR-HUMAN-010, FR-WA-010, FR-AUTH-005, FR-ADMIN-003, FR-SCHEME-023, FR-CASEADM-001, FR-CASEADM-002, FR-CASEADM-006, FR-CONSENT-004, FR-CONSENT-006, FR-CONSENT-008 to FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-018, FR-NOTIFY-004 |
+| Related requirements | FR-CALL-005, FR-VOICE-002, FR-VOICE-003, FR-VOICE-006, FR-VOICE-007, FR-NEED-003, FR-NEED-004, FR-NEED-006, FR-ELIG-001, FR-DOC-004, FR-CASE-003, FR-CASE-005, FR-CASE-012, FR-CASE-014, FR-RECORD-001, FR-RECORD-004, FR-RECORD-006, FR-RECORD-007, FR-RECORD-009, FR-RECORD-011, FR-RECORD-014, FR-RECORD-017, FR-RECORD-018, FR-WA-010, FR-AUTH-005, FR-ADMIN-003, FR-SCHEME-023, FR-CASEADM-001, FR-CASEADM-002, FR-CONSENT-004, FR-CONSENT-006, FR-CONSENT-008 to FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-018, FR-NOTIFY-004 |
 
 ### BR-013 — Case File identity
 
@@ -7173,11 +7047,11 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 
 | Field | Detail |
 |---|---|
-| Description | No immediate response, round-the-clock support, live transfer, response time or resolution is promised. |
-| Status | Confirmed Scope |
-| Rationale | One person provides support, and availability is limited. |
-| Vision | 17.4 |
-| Related requirements | FR-CALL-002, FR-CALL-009, FR-CALL-012, FR-CASE-009, FR-HUMAN-001 to FR-HUMAN-010, FR-ADMIN-005, FR-CASEADM-004 to FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002, FR-ERROR-001 |
+| Status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Replaced by | BR-050 |
+| Former description | No immediate response, round-the-clock support, live transfer, response time or resolution is promised. |
+| Former vision reference | 17.4 (Project Vision Version 1.0) |
 
 ### BR-015 — Honest language support
 
@@ -7277,7 +7151,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Requires Validation |
 | Rationale | The vision sets this review as a prerequisite. |
 | Vision | 19.5, 25.2 |
-| Related requirements | FR-CASE-001, FR-RECORD-001, FR-RECORD-003, FR-RECORD-019, FR-HUMAN-003, FR-HUMAN-006, FR-WA-002, FR-CONSENT-002, FR-CONSENT-011, FR-NOTIFY-003 |
+| Related requirements | FR-CASE-001, FR-RECORD-001, FR-RECORD-003, FR-RECORD-019, FR-WA-002, FR-CONSENT-002, FR-CONSENT-011, FR-NOTIFY-003 |
 
 ### BR-025 — Registered sources only
 
@@ -7427,7 +7301,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | The history supports later review and accountability. |
 | Vision | 13.2, 19.1 |
-| Related requirements | FR-SOURCE-008, FR-RECORD-015, FR-RECORD-021, FR-HUMAN-010, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-017, FR-SCHEME-023, FR-PIPE-034, FR-PIPE-043, FR-PIPE-044, FR-PIPE-047, FR-PIPE-048, FR-PIPE-053 to FR-PIPE-057 |
+| Related requirements | FR-SOURCE-008, FR-RECORD-015, FR-RECORD-021, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-017, FR-SCHEME-023, FR-PIPE-034, FR-PIPE-043, FR-PIPE-044, FR-PIPE-047, FR-PIPE-048, FR-PIPE-053 to FR-PIPE-057 |
 
 ### BR-040 — Consent limits processing
 
@@ -7437,7 +7311,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Gives practical effect to the confirmed consent rule (BR-011). |
 | Vision | 19.1, 19.2 |
-| Related requirements | FR-RECORD-003, FR-HUMAN-003, FR-HUMAN-006, FR-WA-002 to FR-WA-007, FR-CONSENT-002, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-015, FR-CONSENT-017, FR-NOTIFY-002 to FR-NOTIFY-004 |
+| Related requirements | FR-RECORD-003, FR-WA-002 to FR-WA-007, FR-CONSENT-002, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-015, FR-CONSENT-017, FR-NOTIFY-003, FR-NOTIFY-004 |
 
 ### BR-041 — Withdrawal stops optional use
 
@@ -7457,7 +7331,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Unresolved |
 | Rationale | Students may be children, and the vision sets no rule for them. No age threshold or legal interpretation is assumed. |
 | Vision | 16.1, 19.1, 19.5 |
-| Related requirements | FR-NEED-006, FR-RECORD-014, FR-HUMAN-003, FR-HUMAN-006, FR-CONSENT-002, FR-CONSENT-009 to FR-CONSENT-015 |
+| Related requirements | FR-NEED-006, FR-RECORD-014, FR-CONSENT-002, FR-CONSENT-009 to FR-CONSENT-015 |
 
 ### BR-043 — Identity or authority before access
 
@@ -7529,6 +7403,16 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Vision | 20.1, 20.4 |
 | Related requirements | FR-SCHEME-015 |
 
+### BR-050 — Citizen queries are handled only by the AI assistant
+
+| Field | Detail |
+|---|---|
+| Description | The AI voice assistant handles every citizen conversation. No human operator, callback, call transfer or handoff is offered, promised or provided. When the assistant cannot answer reliably, it says so and gives the official source or channel where one is recorded. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-001. The Super Admin's review of scheme information and decisions on data requests are administration and not citizen assistance. |
+| Vision | 17.1, 17.2, 17.4, 26.2 |
+| Related requirements | FR-CALL-002, FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-ERROR-001 |
+
 ---
 
 ## 8. Functional Workflows
@@ -7558,7 +7442,8 @@ These workflows show how requirements work together. They are not detailed user 
 
 - The citizen asks only about one known scheme.
 - The citizen refuses retention and continues with basic information.
-- The citizen asks for a person.
+- The citizen asks for a person; the assistant explains that no human operator is available (FR-CALL-015).
+- The assistant cannot answer reliably, and WF-34 applies.
 
 **Failure paths**
 
@@ -7785,7 +7670,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Primary actor | Citizen |
 | Expected outcome | The journey is recorded as a JANSAHAAYAK record, or the citizen continues without one. |
 | Decision status | Confirmed Scope as a concept; contents Proposed |
-| Related requirements | FR-CASE-001 to FR-CASE-011, FR-CASE-013 to FR-CASE-015, FR-ERROR-008 |
+| Related requirements | FR-CASE-001 to FR-CASE-008, FR-CASE-010, FR-CASE-011, FR-CASE-013 to FR-CASE-015, FR-ERROR-008 |
 
 **Main steps**
 
@@ -7808,29 +7693,10 @@ These workflows show how requirements work together. They are not detailed user 
 
 | Field | Detail |
 |---|---|
-| Initiating event | The citizen asks for a person, or automated assistance is insufficient |
-| Primary actor | Citizen |
-| Expected outcome | The request is handled, or the citizen has another route, without a promised time or result. |
-| Decision status | Provider Confirmed Scope; callback model Proposed |
-| Related requirements | FR-HUMAN-001 to FR-HUMAN-010, FR-CASEADM-005, FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002, FR-ERROR-008 |
-
-**Main steps**
-
-1. The assistant offers human assistance and explains its limits.
-2. The citizen agrees, and the necessary information is recorded with consent.
-3. The request is acknowledged.
-4. The human support provider reviews the case and contacts the citizen when available.
-5. The outcome is recorded.
-
-**Alternative paths**
-
-- The citizen declines and receives official channels.
-- Support is unavailable.
-
-**Failure paths**
-
-- The request cannot be saved.
-- The citizen cannot be reached.
+| Decision status | Withdrawn |
+| Withdrawn by | DEC-001, 16 December 2026 |
+| Replaced by | WF-34 |
+| Former content | The assistant offered human assistance, recorded a request with consent, and the human support provider contacted the citizen and recorded the outcome. |
 
 ### 8.12 WF-12 — Admin scheme creation and update
 
@@ -7893,15 +7759,15 @@ These workflows show how requirements work together. They are not detailed user 
 |---|---|
 | Initiating event | The Super Admin has signed in |
 | Primary actor | Super Admin |
-| Expected outcome | Cases are reviewed without unnecessary exposure of citizen information. |
+| Expected outcome | Records are reviewed without unnecessary exposure of citizen information. |
 | Decision status | Confirmed Scope |
-| Related requirements | FR-AUTH-001, FR-AUTH-005, FR-ADMIN-001, FR-ADMIN-003 to FR-ADMIN-006, FR-CASEADM-001 to FR-CASEADM-004, FR-RECORD-002, FR-RECORD-005 to FR-RECORD-007, FR-RECORD-009, FR-CASE-012 |
+| Related requirements | FR-AUTH-001, FR-AUTH-005, FR-ADMIN-001, FR-ADMIN-003, FR-ADMIN-004, FR-ADMIN-006, FR-CASEADM-001 to FR-CASEADM-003, FR-RECORD-002, FR-RECORD-005 to FR-RECORD-007, FR-RECORD-009, FR-CASE-012 |
 
 **Main steps**
 
 1. The Super Admin opens the overview or searches.
-2. The Super Admin opens a record, Case File or request.
-3. The Super Admin corrects information, records an outcome or marks a follow-up.
+2. The Super Admin opens a record or Case File.
+3. The Super Admin corrects information or marks an open administrative point. The citizen is not called.
 
 **Alternative paths**
 
@@ -8434,6 +8300,34 @@ These workflows show how requirements work together. They are not detailed user 
 - Only last year's details exist, so current-year details are described as not confirmed.
 - An extension is reported but not verified.
 
+### 8.34 WF-34 — When the assistant cannot answer reliably
+
+| Field | Detail |
+|---|---|
+| Initiating event | The assistant has no reliable answer, or the citizen asks for a person |
+| Primary actor | Citizen |
+| Expected outcome | The citizen knows the limit and has an official direction, or knows that none is recorded. |
+| Decision status | Confirmed Scope |
+| Related requirements | FR-CALL-006, FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-VOICE-005, FR-VOICE-010, FR-ELIG-006, FR-DISC-006, FR-RECORD-002 |
+
+**Main steps**
+
+1. The assistant asks a clarifying question where this could help.
+2. If no reliable answer is possible, the assistant says so and does not guess.
+3. The assistant explains whether verified information is missing or under review.
+4. The assistant names the recorded official source or channel.
+5. The assistant offers to help with another question, and states the next steps.
+
+**Alternative paths**
+
+- The clarification makes a supported answer possible, and guidance continues.
+- The citizen asks for a person, a callback or a transfer, and the assistant explains that none is available.
+
+**Failure paths**
+
+- No official channel is recorded, and the assistant says so.
+- The citizen's replies stay unclear up to the approved limit.
+
 ---
 
 ## 9. Functional Priorities
@@ -8453,24 +8347,27 @@ Some Should Have requirements carry the note "recommended as Must Have once appr
 
 | Priority | Confirmed Scope | Proposed | Requires Validation | Unresolved | Total |
 |---|---|---|---|---|---|
-| Must Have | 107 | 0 | 0 | 0 | 107 |
-| Should Have, recommended as Must Have later | 0 | 115 | 3 | 12 | 130 |
-| Should Have | 6 | 34 | 7 | 2 | 49 |
-| Could Have | 0 | 13 | 5 | 0 | 18 |
-| **Total** | 113 | 162 | 15 | 14 | 304 |
+| Must Have | 100 | 0 | 0 | 0 | 100 |
+| Should Have, recommended as Must Have later | 0 | 109 | 3 | 12 | 124 |
+| Should Have | 6 | 32 | 7 | 2 | 47 |
+| Could Have | 0 | 12 | 5 | 0 | 17 |
+| **Total** | 106 | 153 | 15 | 14 | 288 |
+
+The table counts the 288 active requirements. 17 further requirements are withdrawn (DEC-001), so 305 IDs have been issued in total.
 
 ### 9.3 Requirements by priority
 
 | Priority | Requirements |
 |---|---|
-| Must Have | FR-CALL-001, FR-CALL-003, FR-CALL-006, FR-CALL-011, FR-CALL-012, FR-VOICE-001 to FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-007, FR-LANG-009 to FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008, FR-DISC-009, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-007, FR-SOURCE-001 to FR-SOURCE-005, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-CASE-001, FR-CASE-002, FR-CASE-010, FR-CASE-012, FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-006, FR-RECORD-009, FR-RECORD-010, FR-HUMAN-001 to FR-HUMAN-003, FR-HUMAN-007, FR-HUMAN-008, FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-005, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007 to FR-SCHEME-009, FR-CASEADM-002 to FR-CASEADM-004, FR-CASEADM-006, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010 |
-| Should Have, recommended as Must Have later | FR-CALL-002, FR-CALL-004, FR-CALL-005, FR-CALL-007, FR-CALL-009, FR-CALL-013, FR-VOICE-006, FR-LANG-003, FR-LANG-004, FR-NEED-006, FR-DISC-010, FR-DISC-011, FR-DOC-004, FR-APPLY-008, FR-SOURCE-006 to FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-003, FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-014, FR-RECORD-004, FR-RECORD-008, FR-RECORD-012 to FR-RECORD-021, FR-RECORD-023, FR-HUMAN-004 to FR-HUMAN-006, FR-HUMAN-009, FR-WA-007, FR-WA-010, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-009, FR-SCHEME-010, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-015 to FR-SCHEME-023, FR-CASEADM-005, FR-CONSENT-001, FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016 to FR-CONSENT-021, FR-NOTIFY-001, FR-ERROR-001, FR-ERROR-008, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-007 to FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-020, FR-PIPE-022 to FR-PIPE-026, FR-PIPE-028, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036 to FR-PIPE-038, FR-PIPE-040 to FR-PIPE-044, FR-PIPE-046 to FR-PIPE-054, FR-PIPE-056 to FR-PIPE-060, FR-PIPE-062 to FR-PIPE-064, FR-PIPE-066 |
-| Should Have | FR-CALL-008, FR-CALL-010, FR-CALL-014, FR-VOICE-007 to FR-VOICE-009, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-009, FR-CASE-011, FR-CASE-013, FR-RECORD-005, FR-RECORD-007, FR-RECORD-011, FR-RECORD-022, FR-HUMAN-010, FR-ADMIN-007, FR-ADMIN-008, FR-SCHEME-006, FR-SCHEME-011, FR-SCHEME-014, FR-CASEADM-001, FR-CONSENT-013, FR-CONSENT-015, FR-ERROR-002, FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018, FR-PIPE-019, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-061, FR-PIPE-065, FR-PIPE-067 |
-| Could Have | FR-LANG-006, FR-RECORD-003, FR-WA-001 to FR-WA-006, FR-WA-008, FR-WA-009, FR-NOTIFY-002 to FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
+| Must Have | FR-CALL-001, FR-CALL-003, FR-CALL-006, FR-CALL-011, FR-CALL-012, FR-CALL-015, FR-VOICE-001 to FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-007, FR-LANG-009 to FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008, FR-DISC-009, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-007, FR-SOURCE-001 to FR-SOURCE-005, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-CASE-001, FR-CASE-002, FR-CASE-010, FR-CASE-012, FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-006, FR-RECORD-009, FR-RECORD-010, FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007 to FR-SCHEME-009, FR-CASEADM-002, FR-CASEADM-003, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010 |
+| Should Have, recommended as Must Have later | FR-CALL-002, FR-CALL-004, FR-CALL-005, FR-CALL-007, FR-CALL-009, FR-CALL-013, FR-VOICE-006, FR-LANG-003, FR-LANG-004, FR-NEED-006, FR-DISC-010, FR-DISC-011, FR-DOC-004, FR-APPLY-008, FR-SOURCE-006 to FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-003, FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-014, FR-RECORD-004, FR-RECORD-008, FR-RECORD-012 to FR-RECORD-021, FR-RECORD-023, FR-WA-007, FR-WA-010, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-009, FR-SCHEME-010, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-015 to FR-SCHEME-023, FR-CONSENT-001, FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016 to FR-CONSENT-021, FR-ERROR-001, FR-ERROR-008, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-007 to FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-020, FR-PIPE-022 to FR-PIPE-026, FR-PIPE-028, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036 to FR-PIPE-038, FR-PIPE-040 to FR-PIPE-044, FR-PIPE-046 to FR-PIPE-054, FR-PIPE-056 to FR-PIPE-060, FR-PIPE-062 to FR-PIPE-064, FR-PIPE-066 |
+| Should Have | FR-CALL-008, FR-CALL-010, FR-CALL-014, FR-VOICE-007 to FR-VOICE-009, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-CASE-013, FR-RECORD-005, FR-RECORD-007, FR-RECORD-011, FR-RECORD-022, FR-ADMIN-007, FR-ADMIN-008, FR-SCHEME-006, FR-SCHEME-011, FR-SCHEME-014, FR-CASEADM-001, FR-CONSENT-013, FR-CONSENT-015, FR-ERROR-002, FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018, FR-PIPE-019, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-061, FR-PIPE-065, FR-PIPE-067 |
+| Could Have | FR-LANG-006, FR-RECORD-003, FR-WA-001 to FR-WA-006, FR-WA-008, FR-WA-009, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
+| Withdrawn | FR-CASE-009, FR-HUMAN-001 to FR-HUMAN-010, FR-ADMIN-005, FR-CASEADM-004 to FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002 |
 
 ### 9.4 Proposed clarifications requiring approval
 
-These 39 requirements go beyond the vision's direct wording. None is committed until approved (OQ-023).
+These 35 requirements go beyond the vision's direct wording. None is committed until approved (OQ-023).
 
 | Requirement | Title | Recommendation |
 |---|---|---|
@@ -8491,7 +8388,6 @@ These 39 requirements go beyond the vision's direct wording. None is committed u
 | FR-SOURCE-006 | Handle missing or unavailable source documents | Should Have (recommended as Must Have once approved or validated) |
 | FR-VERIFY-006 | Keep a history of changed information | Should Have (recommended as Must Have once approved or validated) |
 | FR-CASE-013 | Identify incomplete Case Files | Should Have |
-| FR-HUMAN-005 | Track the status of a request | Should Have (recommended as Must Have once approved or validated) |
 | FR-WA-008 | Handle WhatsApp delivery failure | Could Have |
 | FR-WA-009 | Handle messages the channel does not support | Could Have |
 | FR-AUTH-002 | Handle failed sign-in | Should Have (recommended as Must Have once approved or validated) |
@@ -8502,10 +8398,7 @@ These 39 requirements go beyond the vision's direct wording. None is committed u
 | FR-SCHEME-006 | Record review notes | Should Have |
 | FR-SCHEME-010 | Control whether a scheme is available to the assistant | Should Have (recommended as Must Have once approved or validated) |
 | FR-SCHEME-011 | Find a scheme | Should Have |
-| FR-CASEADM-005 | Update the status of a human-assistance request | Should Have (recommended as Must Have once approved or validated) |
 | FR-CONSENT-007 | Handle withdrawal of consent | Should Have (recommended as Must Have once approved or validated) |
-| FR-NOTIFY-001 | Acknowledge an assistance request | Should Have (recommended as Must Have once approved or validated) |
-| FR-NOTIFY-002 | Inform the citizen of a callback status change | Could Have |
 | FR-ERROR-001 | Inform users of an unavailable service | Should Have (recommended as Must Have once approved or validated) |
 | FR-ERROR-002 | Handle a communication failure during a call | Should Have |
 | FR-ERROR-003 | Handle failure to produce speech | Should Have |
@@ -8520,10 +8413,10 @@ This is a suggested order and needs approval (OQ-049). It does not change the V1
 
 | Stage | Purpose and limits | Number | Requirements |
 |---|---|---|---|
-| 1. Working prototype | Shows the core voice guidance on a small, manually prepared and approved catalogue. Uses test callers and test data only. | 112 | FR-CALL-001 to FR-CALL-004, FR-CALL-006, FR-CALL-009, FR-CALL-011 to FR-CALL-013, FR-VOICE-001 to FR-VOICE-006, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-010, FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008 to FR-DISC-010, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-006, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-RECORD-010, FR-RECORD-016, FR-HUMAN-001, FR-HUMAN-007, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007, FR-SCHEME-008, FR-SCHEME-010, FR-SCHEME-016, FR-SCHEME-018, FR-SCHEME-019, FR-SCHEME-021, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-005, FR-PIPE-009, FR-PIPE-023 to FR-PIPE-025, FR-PIPE-028, FR-PIPE-038, FR-PIPE-041 to FR-PIPE-043, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 |
-| 2. Controlled public pilot | Adds records, consent, human assistance, privacy controls and full catalogue controls. May start only after legal and privacy review. | 135 | FR-CALL-005, FR-CALL-007, FR-CALL-010, FR-CALL-014, FR-LANG-007, FR-LANG-009, FR-NEED-006, FR-DISC-011, FR-DOC-004, FR-SOURCE-007, FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-001 to FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-010, FR-CASE-012 to FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-004, FR-RECORD-006 to FR-RECORD-009, FR-RECORD-012, FR-RECORD-014, FR-RECORD-015, FR-RECORD-017 to FR-RECORD-023, FR-HUMAN-002 to FR-HUMAN-006, FR-HUMAN-008 to FR-HUMAN-010, FR-AUTH-004, FR-ADMIN-001 to FR-ADMIN-009, FR-SCHEME-009, FR-SCHEME-012 to FR-SCHEME-015, FR-SCHEME-017, FR-SCHEME-020, FR-SCHEME-022, FR-SCHEME-023, FR-CASEADM-001 to FR-CASEADM-006, FR-CONSENT-001 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-021, FR-NOTIFY-001, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-ERROR-008, FR-PIPE-003, FR-PIPE-007, FR-PIPE-008, FR-PIPE-010, FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-026, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036, FR-PIPE-037, FR-PIPE-040, FR-PIPE-044, FR-PIPE-046, FR-PIPE-048, FR-PIPE-051, FR-PIPE-053, FR-PIPE-054, FR-PIPE-056 to FR-PIPE-064, FR-PIPE-066 |
-| 3. Complete V1 | Completes the approved first-release scope, including Rajasthani to the validated extent. | 35 | FR-CALL-008, FR-VOICE-007 to FR-VOICE-009, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-009, FR-CASE-011, FR-RECORD-005, FR-SCHEME-006, FR-SCHEME-011, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018 to FR-PIPE-020, FR-PIPE-022, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-065, FR-PIPE-067 |
-| 4. Optional or deferrable | Depends on an unapproved channel, caller recognition or unvalidated automation. Not needed by the core service. | 22 | FR-LANG-006, FR-RECORD-003, FR-RECORD-011, FR-RECORD-013, FR-WA-001 to FR-WA-010, FR-NOTIFY-002 to FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
+| 1. Working prototype | Shows the core voice guidance on a small, manually prepared and approved catalogue. Uses test callers and test data only. | 111 | FR-CALL-001 to FR-CALL-004, FR-CALL-006, FR-CALL-009, FR-CALL-011 to FR-CALL-013, FR-CALL-015, FR-VOICE-001 to FR-VOICE-006, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-010, FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008 to FR-DISC-010, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-006, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-RECORD-010, FR-RECORD-016, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007, FR-SCHEME-008, FR-SCHEME-010, FR-SCHEME-016, FR-SCHEME-018, FR-SCHEME-019, FR-SCHEME-021, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-005, FR-PIPE-009, FR-PIPE-023 to FR-PIPE-025, FR-PIPE-028, FR-PIPE-038, FR-PIPE-041 to FR-PIPE-043, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 |
+| 2. Controlled public pilot | Adds records, consent, privacy controls and full catalogue controls. May start only after legal and privacy review. | 122 | FR-CALL-005, FR-CALL-007, FR-CALL-010, FR-CALL-014, FR-LANG-007, FR-LANG-009, FR-NEED-006, FR-DISC-011, FR-DOC-004, FR-SOURCE-007, FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-001 to FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-010, FR-CASE-012 to FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-004, FR-RECORD-006 to FR-RECORD-009, FR-RECORD-012, FR-RECORD-014, FR-RECORD-015, FR-RECORD-017 to FR-RECORD-023, FR-AUTH-004, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-006 to FR-ADMIN-009, FR-SCHEME-009, FR-SCHEME-012 to FR-SCHEME-015, FR-SCHEME-017, FR-SCHEME-020, FR-SCHEME-022, FR-SCHEME-023, FR-CASEADM-001 to FR-CASEADM-003, FR-CONSENT-001 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-021, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-ERROR-008, FR-PIPE-003, FR-PIPE-007, FR-PIPE-008, FR-PIPE-010, FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-026, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036, FR-PIPE-037, FR-PIPE-040, FR-PIPE-044, FR-PIPE-046, FR-PIPE-048, FR-PIPE-051, FR-PIPE-053, FR-PIPE-054, FR-PIPE-056 to FR-PIPE-064, FR-PIPE-066 |
+| 3. Complete V1 | Completes the approved first-release scope, including Rajasthani to the validated extent. | 34 | FR-CALL-008, FR-VOICE-007 to FR-VOICE-009, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-RECORD-005, FR-SCHEME-006, FR-SCHEME-011, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018 to FR-PIPE-020, FR-PIPE-022, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-065, FR-PIPE-067 |
+| 4. Optional or deferrable | Depends on an unapproved channel, caller recognition or unvalidated automation. Not needed by the core service. | 21 | FR-LANG-006, FR-RECORD-003, FR-RECORD-011, FR-RECORD-013, FR-WA-001 to FR-WA-010, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
 
 Before stage 2, every question marked as blocking a public pilot in Section 13 must be resolved. If a feature in stage 4 is started earlier, the controls connected with it move with it: for example, consent and information limits for WhatsApp messages, or additional verification for earlier records.
 
@@ -8552,19 +8445,20 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | Requirement | Title | Functional area | Vision sections | Business rules | Decision status | Priority |
 |---|---|---|---|---|---|---|
 | FR-CALL-001 | Receive an incoming citizen call | Citizen Phone Call Handling | 13.1, 14.1 | BR-001 | Confirmed Scope | Must Have |
-| FR-CALL-002 | Handle a call that cannot be served | Citizen Phone Call Handling | 13.1, 17.4 (PC) | BR-014 | Proposed | Should Have |
+| FR-CALL-002 | Handle a call that cannot be served | Citizen Phone Call Handling | 13.1, 17.4 (PC) | BR-050 | Proposed | Should Have |
 | FR-CALL-003 | Welcome the citizen | Citizen Phone Call Handling | 13.1 | BR-009 | Confirmed Scope | Must Have |
 | FR-CALL-004 | State independence from government | Citizen Phone Call Handling | 20.5, 24, 13.1 (PC) | BR-009 | Proposed | Should Have |
 | FR-CALL-005 | Give information notices before collection | Citizen Phone Call Handling | 13.1, 19.2 | BR-011, BR-012 | Proposed | Should Have |
 | FR-CALL-006 | End a call with clear next steps | Citizen Phone Call Handling | 13.1 | BR-010 | Confirmed Scope | Must Have |
 | FR-CALL-007 | Handle silence | Citizen Phone Call Handling | 13.1 (PC) | — | Proposed | Should Have |
 | FR-CALL-008 | Handle citizen interruptions | Citizen Phone Call Handling | 13.1, 12.2 (PC) | — | Requires Validation | Should Have |
-| FR-CALL-009 | Handle repeated unclear responses | Citizen Phone Call Handling | 17.2, 13.1 (PC) | BR-014 | Proposed | Should Have |
+| FR-CALL-009 | Handle repeated unclear responses | Citizen Phone Call Handling | 17.2, 13.1 (PC) | BR-050 | Proposed | Should Have |
 | FR-CALL-010 | Handle a dropped call | Citizen Phone Call Handling | 13.1, 19.3 (PC) | BR-011 | Proposed | Should Have |
 | FR-CALL-011 | Respond to unsupported requests during a call | Citizen Phone Call Handling | 14.1, 15.1, 23 | BR-001, BR-002, BR-016 | Confirmed Scope | Must Have |
-| FR-CALL-012 | Stop safely when assistance cannot continue | Citizen Phone Call Handling | 17.2, 20.1 | BR-010, BR-014 | Confirmed Scope | Must Have |
+| FR-CALL-012 | Stop safely when assistance cannot continue | Citizen Phone Call Handling | 17.2, 20.1 | BR-010, BR-050 | Confirmed Scope | Must Have |
 | FR-CALL-013 | Disclose that the caller is speaking to an automated assistant | Citizen Phone Call Handling | 20.1, 19.2 (PC) | BR-020 | Proposed | Should Have |
 | FR-CALL-014 | Disclose calling charges accurately | Citizen Phone Call Handling | 13.4 | BR-021 | Proposed | Should Have |
+| FR-CALL-015 | Respond to a request to speak to a person | Citizen Phone Call Handling | 17.1, 17.2 | BR-010, BR-050 | Confirmed Scope | Must Have |
 | FR-VOICE-001 | Hold a spoken conversation | Voice Conversation Management | 13.1, 12.3, 8.2 | — | Confirmed Scope | Must Have |
 | FR-VOICE-002 | Capture the citizen's stated need | Voice Conversation Management | 13.1 | BR-012 | Confirmed Scope | Must Have |
 | FR-VOICE-003 | Ask relevant follow-up questions | Voice Conversation Management | 13.1, 7.3 | BR-012 | Confirmed Scope | Must Have |
@@ -8659,7 +8553,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CASE-006 | Record required documents and readiness | Service-Readiness Case File Management | 18.2 | BR-013 | Proposed | Should Have |
 | FR-CASE-007 | Record application guidance and official sources | Service-Readiness Case File Management | 18.2 | BR-004, BR-006, BR-013 | Proposed | Should Have |
 | FR-CASE-008 | Record pending actions | Service-Readiness Case File Management | 18.2 | BR-013 | Proposed | Should Have |
-| FR-CASE-009 | Record human escalation details | Service-Readiness Case File Management | 18.2, 17.3 | BR-014 | Proposed | Should Have |
+| FR-CASE-009 | Record human escalation details | Service-Readiness Case File Management | 18.2, 17.3 in Version 1.0 | — | Withdrawn | — |
 | FR-CASE-010 | Update an existing Case File | Service-Readiness Case File Management | 13.1, 13.2, 18.3 | BR-011 | Confirmed Scope | Must Have |
 | FR-CASE-011 | Provide a unique reference number | Service-Readiness Case File Management | 18.3, 13.3 | BR-013, BR-018 | Proposed | Should Have |
 | FR-CASE-012 | Retrieve a Case File with authorization | Service-Readiness Case File Management | 13.2, 19.1 | BR-012, BR-019, BR-043 | Confirmed Scope | Must Have |
@@ -8687,18 +8581,18 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-RECORD-019 | Record how each provider handles citizen information | Citizen Assistance Record Management | 19.5, 25.2 (ON) | BR-024, BR-044 | Requires Validation | Should Have |
 | FR-RECORD-020 | Receive a citizen's request about their information | Citizen Assistance Record Management | 19.1, 19.2, 19.5 (ON) | BR-018, BR-043, BR-046 | Proposed | Should Have |
 | FR-RECORD-021 | Decide and answer a citizen's data request | Citizen Assistance Record Management | 19.1, 19.4, 19.5 (ON) | BR-017, BR-039, BR-046 | Proposed | Should Have |
-| FR-RECORD-022 | Escalate an unresolved data request | Citizen Assistance Record Management | 19.1, 19.5 (ON) | BR-046 | Proposed | Should Have |
+| FR-RECORD-022 | Request a further review of a data request | Citizen Assistance Record Management | 19.1, 19.5 (ON) | BR-046 | Proposed | Should Have |
 | FR-RECORD-023 | Make only verified statements about provider data handling | Citizen Assistance Record Management | 19.4, 19.5 (ON) | BR-044 | Proposed | Should Have |
-| FR-HUMAN-001 | Recognise when automated assistance is insufficient | Human Assistance and Escalation | 17.2, 20.1 | BR-014 | Confirmed Scope | Must Have |
-| FR-HUMAN-002 | Offer human assistance | Human Assistance and Escalation | 17.1, 17.2, 14.1 | BR-014 | Confirmed Scope | Must Have |
-| FR-HUMAN-003 | Record a human-assistance request | Human Assistance and Escalation | 17.1, 13.2, 19.2 | BR-011, BR-012, BR-014, BR-024, BR-040, BR-042 | Confirmed Scope | Must Have |
-| FR-HUMAN-004 | Capture the reason for escalation | Human Assistance and Escalation | 17.2, 17.3 | BR-014 | Proposed | Should Have |
-| FR-HUMAN-005 | Track the status of a request | Human Assistance and Escalation | 17.3, 14.4 (PC) | BR-014 | Proposed | Should Have |
-| FR-HUMAN-006 | Support a callback request | Human Assistance and Escalation | 17.3, 14.1, 26.1 | BR-011, BR-014, BR-024, BR-040, BR-042 | Proposed | Should Have |
-| FR-HUMAN-007 | Handle unavailable human support | Human Assistance and Escalation | 17.4 | BR-014 | Confirmed Scope | Must Have |
-| FR-HUMAN-008 | Communicate expected next steps for a request | Human Assistance and Escalation | 17.4, 13.1 | BR-014 | Confirmed Scope | Must Have |
-| FR-HUMAN-009 | Record the outcome of human assistance | Human Assistance and Escalation | 17.3, 18.2, 13.2 | BR-014 | Proposed | Should Have |
-| FR-HUMAN-010 | Record contact attempts | Human Assistance and Escalation | 17.3, 13.2, 14.4 (ON) | BR-012, BR-014, BR-039 | Proposed | Should Have |
+| FR-HUMAN-001 | Recognise when automated assistance is insufficient | Human Assistance and Escalation | 17.2, 20.1 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-002 | Offer human assistance | Human Assistance and Escalation | 17.1, 17.2, 14.1 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-003 | Record a human-assistance request | Human Assistance and Escalation | 17.1, 13.2, 19.2 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-004 | Capture the reason for escalation | Human Assistance and Escalation | 17.2, 17.3 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-005 | Track the status of a request | Human Assistance and Escalation | 17.3, 14.4 (PC) in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-006 | Support a callback request | Human Assistance and Escalation | 17.3, 14.1, 26.1 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-007 | Handle unavailable human support | Human Assistance and Escalation | 17.4 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-008 | Communicate expected next steps for a request | Human Assistance and Escalation | 17.4, 13.1 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-009 | Record the outcome of human assistance | Human Assistance and Escalation | 17.3, 18.2, 13.2 in Version 1.0 | — | Withdrawn | — |
+| FR-HUMAN-010 | Record contact attempts | Human Assistance and Escalation | 17.3, 13.2, 14.4 (ON) in Version 1.0 | — | Withdrawn | — |
 | FR-WA-001 | Offer an optional assistance summary by WhatsApp | WhatsApp Supporting Communication | 13.3, 18.3, 26.1 | BR-011, BR-013 | Proposed | Could Have |
 | FR-WA-002 | Send the agreed assistance summary | WhatsApp Supporting Communication | 13.3, 18.3 | BR-010, BR-013, BR-024, BR-040 | Proposed | Could Have |
 | FR-WA-003 | Send relevant scheme information | WhatsApp Supporting Communication | 13.3 | BR-004, BR-006, BR-011, BR-040 | Proposed | Could Have |
@@ -8719,7 +8613,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-ADMIN-002 | View scheme information and verification status | Administrative Dashboard | 13.2, 22.2 | BR-006, BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-003 | View assistance records from the dashboard | Administrative Dashboard | 13.2 | BR-012, BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-004 | View Case Files from the dashboard | Administrative Dashboard | 13.2 | BR-013, BR-019 | Confirmed Scope | Must Have |
-| FR-ADMIN-005 | View human-assistance requests | Administrative Dashboard | 13.2, 17.1 | BR-014 | Confirmed Scope | Must Have |
+| FR-ADMIN-005 | View human-assistance requests | Administrative Dashboard | 13.2, 17.1 in Version 1.0 | — | Withdrawn | — |
 | FR-ADMIN-006 | Identify pending actions | Administrative Dashboard | 13.2, 18.2, 22.2 (PC) | — | Proposed | Should Have |
 | FR-ADMIN-007 | Identify records requiring attention | Administrative Dashboard | 13.2, 20.1 (PC) | BR-006, BR-033, BR-034 | Proposed | Should Have |
 | FR-ADMIN-008 | View the history of administrative activity | Administrative Dashboard | 13.2, 19.1 | BR-019 | Confirmed Scope | Should Have |
@@ -8750,9 +8644,9 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CASEADM-001 | Search assistance records and Case Files | Assistance and Case File Administration | 13.2 | BR-012, BR-019 | Confirmed Scope | Should Have |
 | FR-CASEADM-002 | View an assistance record in full | Assistance and Case File Administration | 13.2, 19.4 | BR-012, BR-017, BR-019 | Confirmed Scope | Must Have |
 | FR-CASEADM-003 | View a Case File in full | Assistance and Case File Administration | 13.2, 18.2 | BR-013, BR-019 | Confirmed Scope | Must Have |
-| FR-CASEADM-004 | Review pending assistance | Assistance and Case File Administration | 13.2, 17.1 | BR-014 | Confirmed Scope | Must Have |
-| FR-CASEADM-005 | Update the status of a human-assistance request | Assistance and Case File Administration | 13.2, 17.3 (PC) | BR-014 | Proposed | Should Have |
-| FR-CASEADM-006 | See the information needed to resolve a case | Assistance and Case File Administration | 13.2, 17.3 | BR-012, BR-014 | Confirmed Scope | Must Have |
+| FR-CASEADM-004 | Review pending assistance | Assistance and Case File Administration | 13.2, 17.1 in Version 1.0 | — | Withdrawn | — |
+| FR-CASEADM-005 | Update the status of a human-assistance request | Assistance and Case File Administration | 13.2, 17.3 (PC) in Version 1.0 | — | Withdrawn | — |
+| FR-CASEADM-006 | See the information needed to resolve a case | Assistance and Case File Administration | 13.2, 17.3 in Version 1.0 | — | Withdrawn | — |
 | FR-CONSENT-001 | Give the required notice content | Consent and Citizen Privacy Interactions | 19.2, 19.1 | BR-011, BR-044 | Proposed | Should Have |
 | FR-CONSENT-002 | Obtain consent before retention | Consent and Citizen Privacy Interactions | 19, 19.1, 19.2 | BR-011, BR-024, BR-040, BR-042 | Confirmed Scope | Must Have |
 | FR-CONSENT-003 | Record the consent outcome | Consent and Citizen Privacy Interactions | 19.2 | BR-011, BR-040 | Proposed | Should Have |
@@ -8774,11 +8668,11 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CONSENT-019 | Apply a withdrawal to existing records and Case Files | Consent and Citizen Privacy Interactions | 19.1, 19.4 (ON) | BR-017, BR-041, BR-046 | Unresolved | Should Have |
 | FR-CONSENT-020 | Apply a withdrawal to information shared with providers | Consent and Citizen Privacy Interactions | 19.5, 19.1 (ON) | BR-041, BR-044 | Unresolved | Should Have |
 | FR-CONSENT-021 | Tell the citizen the outcome of a withdrawal | Consent and Citizen Privacy Interactions | 19.2, 19.1 (ON) | BR-041, BR-044, BR-046 | Proposed | Should Have |
-| FR-NOTIFY-001 | Acknowledge an assistance request | Notifications and Follow-up | 13.1, 17.3 (PC) | BR-014 | Proposed | Should Have |
-| FR-NOTIFY-002 | Inform the citizen of a callback status change | Notifications and Follow-up | 17.3, 13.3 (PC) | BR-011, BR-014, BR-040 | Proposed | Could Have |
+| FR-NOTIFY-001 | Acknowledge an assistance request | Notifications and Follow-up | 13.1, 17.3 (PC) in Version 1.0 | — | Withdrawn | — |
+| FR-NOTIFY-002 | Inform the citizen of a callback status change | Notifications and Follow-up | 17.3, 13.3 (PC) in Version 1.0 | — | Withdrawn | — |
 | FR-NOTIFY-003 | Deliver a Case File copy on request | Notifications and Follow-up | 18.3, 26.1 | BR-011, BR-013, BR-024, BR-040 | Proposed | Could Have |
 | FR-NOTIFY-004 | Send follow-up information with consent | Notifications and Follow-up | 13.3, 19.2 | BR-011, BR-012, BR-040, BR-041 | Proposed | Could Have |
-| FR-ERROR-001 | Inform users of an unavailable service | Operational Status and Error Handling | 13.1, 23 (PC) | BR-014 | Proposed | Should Have |
+| FR-ERROR-001 | Inform users of an unavailable service | Operational Status and Error Handling | 13.1, 23 (PC) | BR-050 | Proposed | Should Have |
 | FR-ERROR-002 | Handle a communication failure during a call | Operational Status and Error Handling | 13.1 (PC) | — | Proposed | Should Have |
 | FR-ERROR-003 | Handle failure to produce speech | Operational Status and Error Handling | 13.1, 12.2 (PC) | — | Requires Validation | Should Have |
 | FR-ERROR-004 | Handle missing scheme information | Operational Status and Error Handling | 20.1, 23 | BR-006, BR-010 | Confirmed Scope | Must Have |
@@ -8867,7 +8761,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | 7.5 Complex application procedures | FR-DOC-002, FR-DOC-003, FR-APPLY-001, FR-APPLY-002, FR-APPLY-004, FR-APPLY-005 | — |
 | 7.6 Digital literacy barriers | Addressed as a whole by the phone interface: FR-CALL-001, FR-VOICE-001 | — |
 | 7.7 Lack of personalized assistance | FR-VOICE-004, FR-NEED-003, FR-DISC-005 | — |
-| 7.8 Difficulty accessing human support | Addressed as a whole by Section 6.14 of this document | — |
+| 7.8 Difficulty getting an explanation when confused | Addressed as a whole by the voice assistant: FR-CALL-001, FR-CALL-012, FR-VOICE-009 | — |
 | 8.1 Information availability is not information accessibility | FR-DOC-003, FR-APPLY-002 | — |
 | 8.2 Why these approaches | FR-VOICE-001, FR-SOURCE-005, FR-PIPE-038 | — |
 | 11.1 Initial geography — Confirmed | FR-DISC-002, FR-DISC-004 | BR-001 |
@@ -8876,31 +8770,31 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | 12.1 Supported languages — Confirmed | FR-LANG-001 to FR-LANG-003 | — |
 | 12.2 Rajasthani varieties to evaluate — Requires Validation | FR-CALL-008, FR-VOICE-010, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-LANG-010, FR-LANG-011, FR-ERROR-003 | BR-015 |
 | 12.3 Language principles | FR-VOICE-001, FR-VOICE-009, FR-LANG-005 to FR-LANG-007, FR-LANG-009, FR-LANG-011, FR-DOC-002, FR-PIPE-027 | BR-015 |
-| 13.1 Citizen interface — Voice phone assistant (Confirmed, first release) | FR-CALL-001 to FR-CALL-010, FR-VOICE-001 to FR-VOICE-004, FR-VOICE-007, FR-VOICE-008, FR-LANG-005, FR-NEED-001 to FR-NEED-003, FR-DISC-001, FR-DISC-007, FR-DISC-009, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-CASE-010, FR-RECORD-001, FR-RECORD-002, FR-HUMAN-008, FR-WA-004, FR-NOTIFY-001, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-007 | — |
-| 13.2 Admin interface — Centralized admin website (Confirmed, first release) | FR-SOURCE-001, FR-SOURCE-008, FR-VERIFY-001, FR-VERIFY-002, FR-CASE-010, FR-CASE-012, FR-CASE-013, FR-RECORD-006, FR-RECORD-007, FR-RECORD-015, FR-HUMAN-003, FR-HUMAN-009, FR-HUMAN-010, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-009, FR-SCHEME-001 to FR-SCHEME-006, FR-SCHEME-011 to FR-SCHEME-016, FR-SCHEME-020, FR-CASEADM-001 to FR-CASEADM-006, FR-ERROR-005, FR-PIPE-001, FR-PIPE-002, FR-PIPE-005, FR-PIPE-006, FR-PIPE-010, FR-PIPE-013, FR-PIPE-018, FR-PIPE-021, FR-PIPE-022, FR-PIPE-024, FR-PIPE-032, FR-PIPE-034, FR-PIPE-042 to FR-PIPE-048, FR-PIPE-051, FR-PIPE-052, FR-PIPE-054 to FR-PIPE-067 | BR-019, BR-028, BR-030, BR-039 |
-| 13.3 WhatsApp — supporting channel | FR-CASE-011, FR-WA-001 to FR-WA-010, FR-NOTIFY-002, FR-NOTIFY-004, FR-ERROR-009 | — |
+| 13.1 Citizen interface — Voice phone assistant (Confirmed, first release) | FR-CALL-001 to FR-CALL-010, FR-VOICE-001 to FR-VOICE-004, FR-VOICE-007, FR-VOICE-008, FR-LANG-005, FR-NEED-001 to FR-NEED-003, FR-DISC-001, FR-DISC-007, FR-DISC-009, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-CASE-010, FR-RECORD-001, FR-RECORD-002, FR-WA-004, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-007 | — |
+| 13.2 Admin interface — Centralized admin website (Confirmed, first release) | FR-SOURCE-001, FR-SOURCE-008, FR-VERIFY-001, FR-VERIFY-002, FR-CASE-010, FR-CASE-012, FR-CASE-013, FR-RECORD-006, FR-RECORD-007, FR-RECORD-015, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-006 to FR-ADMIN-009, FR-SCHEME-001 to FR-SCHEME-006, FR-SCHEME-011 to FR-SCHEME-016, FR-SCHEME-020, FR-CASEADM-001 to FR-CASEADM-003, FR-ERROR-005, FR-PIPE-001, FR-PIPE-002, FR-PIPE-005, FR-PIPE-006, FR-PIPE-010, FR-PIPE-013, FR-PIPE-018, FR-PIPE-021, FR-PIPE-022, FR-PIPE-024, FR-PIPE-032, FR-PIPE-034, FR-PIPE-042 to FR-PIPE-048, FR-PIPE-051, FR-PIPE-052, FR-PIPE-054 to FR-PIPE-067 | BR-019, BR-028, BR-030, BR-039 |
+| 13.3 WhatsApp — supporting channel | FR-CASE-011, FR-WA-001 to FR-WA-010, FR-NOTIFY-004, FR-ERROR-009 | — |
 | 13.4 Phone number and accessibility — Proposed | FR-CALL-014 | BR-021 |
-| 14.1 Summary | FR-CALL-001, FR-CALL-011, FR-LANG-001 to FR-LANG-003, FR-NEED-005, FR-APPLY-007, FR-CASE-001, FR-HUMAN-002, FR-HUMAN-006, FR-AUTH-006 | BR-008, BR-016 |
+| 14.1 Summary | FR-CALL-001, FR-CALL-011, FR-LANG-001 to FR-LANG-003, FR-NEED-005, FR-APPLY-007, FR-CASE-001, FR-AUTH-006 | BR-008, BR-016 |
 | 14.2 First-release sector — Education and Scholarships (Confirmed) | FR-NEED-002, FR-DISC-001, FR-BENEFIT-001, FR-BENEFIT-003, FR-DOC-001, FR-SCHEME-001, FR-SCHEME-022, FR-PIPE-019, FR-PIPE-024 | BR-002 |
 | 14.3 Scheme selection principles — Proposed process | FR-DISC-008, FR-SOURCE-006, FR-SOURCE-010, FR-SCHEME-007, FR-SCHEME-010, FR-PIPE-005, FR-PIPE-012, FR-PIPE-019, FR-PIPE-021, FR-PIPE-025, FR-PIPE-028, FR-PIPE-033, FR-PIPE-049 | — |
-| 14.4 Measuring first-release success — Proposed | FR-VERIFY-003, FR-HUMAN-005, FR-HUMAN-010, FR-SCHEME-017, FR-SCHEME-023, FR-ERROR-007, FR-PIPE-031, FR-PIPE-064 | — |
+| 14.4 Measuring first-release success — Proposed | FR-VERIFY-003, FR-SCHEME-017, FR-SCHEME-023, FR-ERROR-007, FR-PIPE-031, FR-PIPE-064 | — |
 | 15.1 Later-release sectors — Confirmed | FR-CALL-011, FR-NEED-005 | BR-002 |
 | 16.1 Citizens (first release) | FR-NEED-006, FR-CONSENT-009, FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014 | BR-042 |
-| 17.1 Provider — Confirmed | FR-HUMAN-002, FR-HUMAN-003, FR-ADMIN-005, FR-CASEADM-004 | — |
-| 17.2 When human assistance may be needed | FR-CALL-009, FR-CALL-012, FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-NEED-004, FR-ELIG-006, FR-HUMAN-001, FR-HUMAN-002, FR-HUMAN-004, FR-PIPE-062 | — |
-| 17.3 Callback-based model — Proposed | FR-CASE-009, FR-HUMAN-004 to FR-HUMAN-006, FR-HUMAN-009, FR-HUMAN-010, FR-CASEADM-005, FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002 | — |
-| 17.4 Limitations | FR-CALL-002, FR-HUMAN-007, FR-HUMAN-008 | BR-014 |
+| 17.1 AI-operated service — Confirmed | FR-CALL-015 | BR-050 |
+| 17.2 When the assistant cannot answer reliably — Confirmed | FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-NEED-004, FR-ELIG-006, FR-PIPE-062 | BR-050 |
+| 17.3 Callback-based model — Withdrawn | None; the former requirements are withdrawn | — |
+| 17.4 Limitations | FR-CALL-002 | BR-050 |
 | 18.1 Concept — Confirmed | FR-DOC-004, FR-CASE-001, FR-CASE-002, FR-CASE-014, FR-ERROR-008 | — |
-| 18.2 Potential contents — Proposed | FR-ELIG-002, FR-ELIG-005, FR-DOC-004, FR-DOC-005, FR-CASE-002 to FR-CASE-009, FR-CASE-013, FR-RECORD-005, FR-HUMAN-009, FR-ADMIN-006, FR-CASEADM-003 | — |
+| 18.2 Potential contents — Proposed | FR-ELIG-002, FR-ELIG-005, FR-DOC-004, FR-DOC-005, FR-CASE-002 to FR-CASE-008, FR-CASE-013, FR-RECORD-005, FR-ADMIN-006, FR-CASEADM-003 | — |
 | 18.3 Delivery to the citizen — Proposed | FR-CASE-010, FR-CASE-011, FR-WA-001, FR-WA-002, FR-NOTIFY-003, FR-ERROR-009 | — |
 | 18.4 What the Case File is and is not | FR-DOC-007, FR-CASE-015 | BR-013 |
 | 19 Citizen Records and Privacy Principles | FR-CASE-001, FR-RECORD-001, FR-RECORD-002, FR-RECORD-005, FR-RECORD-007, FR-CONSENT-002, FR-ERROR-008 | BR-011 |
 | 19.1 Privacy principles | FR-CASE-012, FR-RECORD-006, FR-RECORD-008, FR-RECORD-009, FR-RECORD-011 to FR-RECORD-015, FR-RECORD-017, FR-RECORD-018, FR-RECORD-020 to FR-RECORD-022, FR-WA-010, FR-AUTH-001 to FR-AUTH-005, FR-ADMIN-008, FR-ADMIN-009, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-007 to FR-CONSENT-013, FR-CONSENT-015 to FR-CONSENT-021, FR-PIPE-054, FR-PIPE-057 | BR-011, BR-012, BR-019, BR-039, BR-040, BR-041, BR-042, BR-043, BR-045, BR-046 |
-| 19.2 Consent — Proposed approach | FR-CALL-005, FR-CALL-013, FR-CASE-014, FR-RECORD-020, FR-HUMAN-003, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-006, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-CONSENT-021, FR-NOTIFY-004 | BR-011, BR-040 |
+| 19.2 Consent — Proposed approach | FR-CALL-005, FR-CALL-013, FR-CASE-014, FR-RECORD-020, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-006, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-CONSENT-021, FR-NOTIFY-004 | BR-011, BR-040 |
 | 19.3 Caller recognition — Proposed | FR-CALL-010, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-014, FR-CONSENT-005 | BR-018, BR-043 |
 | 19.4 Retention | FR-RECORD-008, FR-RECORD-010, FR-RECORD-016, FR-RECORD-017, FR-RECORD-021, FR-RECORD-023, FR-CASEADM-002, FR-CONSENT-018, FR-CONSENT-019 | BR-017, BR-044, BR-045 |
 | 19.5 Legal, privacy and governance review — Requires Validation | FR-RECORD-019 to FR-RECORD-023, FR-CONSENT-007, FR-CONSENT-009, FR-CONSENT-011, FR-CONSENT-013 to FR-CONSENT-015, FR-CONSENT-018, FR-CONSENT-020, FR-PIPE-007 | BR-024, BR-041, BR-042, BR-044, BR-046 |
-| 20.1 Principles | FR-CALL-012, FR-CALL-013, FR-VOICE-005, FR-VOICE-006, FR-VOICE-011, FR-NEED-004, FR-DISC-003, FR-DISC-006, FR-DISC-008 to FR-DISC-011, FR-ELIG-006 to FR-ELIG-008, FR-BENEFIT-002 to FR-BENEFIT-005, FR-DOC-006, FR-APPLY-003, FR-APPLY-006 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-010, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-006, FR-VERIFY-007, FR-VERIFY-009, FR-HUMAN-001, FR-ADMIN-007, FR-SCHEME-004 to FR-SCHEME-010, FR-SCHEME-015 to FR-SCHEME-017, FR-SCHEME-019 to FR-SCHEME-023, FR-ERROR-004 to FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-003, FR-PIPE-004, FR-PIPE-006 to FR-PIPE-009, FR-PIPE-011, FR-PIPE-016 to FR-PIPE-018, FR-PIPE-020, FR-PIPE-022, FR-PIPE-023, FR-PIPE-026 to FR-PIPE-032, FR-PIPE-034 to FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052, FR-PIPE-053, FR-PIPE-056, FR-PIPE-058 | BR-004, BR-005, BR-006, BR-007, BR-010, BR-020, BR-022, BR-025, BR-026, BR-027, BR-028, BR-029, BR-030, BR-031, BR-032, BR-033, BR-034, BR-035, BR-036, BR-037, BR-038, BR-047, BR-048, BR-049 |
+| 20.1 Principles | FR-CALL-012, FR-CALL-013, FR-VOICE-005, FR-VOICE-006, FR-VOICE-011, FR-NEED-004, FR-DISC-003, FR-DISC-006, FR-DISC-008 to FR-DISC-011, FR-ELIG-006 to FR-ELIG-008, FR-BENEFIT-002 to FR-BENEFIT-005, FR-DOC-006, FR-APPLY-003, FR-APPLY-006 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-010, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-006, FR-VERIFY-007, FR-VERIFY-009, FR-ADMIN-007, FR-SCHEME-004 to FR-SCHEME-010, FR-SCHEME-015 to FR-SCHEME-017, FR-SCHEME-019 to FR-SCHEME-023, FR-ERROR-004 to FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-003, FR-PIPE-004, FR-PIPE-006 to FR-PIPE-009, FR-PIPE-011, FR-PIPE-016 to FR-PIPE-018, FR-PIPE-020, FR-PIPE-022, FR-PIPE-023, FR-PIPE-026 to FR-PIPE-032, FR-PIPE-034 to FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052, FR-PIPE-053, FR-PIPE-056, FR-PIPE-058 | BR-004, BR-005, BR-006, BR-007, BR-010, BR-020, BR-022, BR-025, BR-026, BR-027, BR-028, BR-029, BR-030, BR-031, BR-032, BR-033, BR-034, BR-035, BR-036, BR-037, BR-038, BR-047, BR-048, BR-049 |
 | 20.2 Source hierarchy — Proposed | FR-PIPE-002 | BR-023 |
 | 20.3 Conflicting sources — Proposed procedure | FR-VERIFY-007, FR-VERIFY-008, FR-SCHEME-009, FR-ERROR-006, FR-PIPE-030, FR-PIPE-037, FR-PIPE-046 | BR-007 |
 | 20.4 Reverification — Proposed | FR-DISC-003, FR-BENEFIT-005, FR-APPLY-004, FR-APPLY-006, FR-APPLY-008, FR-SOURCE-007, FR-SOURCE-009, FR-VERIFY-004 to FR-VERIFY-006, FR-SCHEME-008, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-018, FR-SCHEME-019, FR-SCHEME-021, FR-PIPE-011 to FR-PIPE-017, FR-PIPE-026, FR-PIPE-035, FR-PIPE-036, FR-PIPE-051, FR-PIPE-064, FR-PIPE-067 | BR-022, BR-033, BR-034, BR-035, BR-037, BR-047, BR-049 |
@@ -8911,7 +8805,8 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | 24 Product Boundaries | FR-CALL-004, FR-ELIG-008, FR-DOC-007, FR-APPLY-007, FR-CASE-015, FR-PIPE-008 | BR-005, BR-008, BR-009, BR-010, BR-026 |
 | 25.3 Glossary | FR-RECORD-002 | — |
 | 26 Unresolved Decisions | FR-RECORD-004 | — |
-| 26.1 Proposed decisions awaiting approval | FR-VERIFY-004, FR-RECORD-003, FR-HUMAN-006, FR-WA-001, FR-NOTIFY-003 | — |
+| 26.1 Proposed decisions awaiting approval | FR-VERIFY-004, FR-RECORD-003, FR-WA-001, FR-NOTIFY-003 | — |
+| 26.2 Decision record | — | BR-050 |
 
 ### 10.3 Vision content without a functional requirement
 
@@ -8943,7 +8838,7 @@ This check covers functions only. Page layout and navigation belong to a separat
 | Rollback of incorrect updates | FR-PIPE-056, FR-SCHEME-017, FR-SCHEME-023 | Covered; impact review added |
 | Assistance record management | FR-CASEADM-001, FR-CASEADM-002, FR-RECORD-005 to FR-RECORD-008 | Covered |
 | Case File management | FR-CASEADM-001, FR-CASEADM-003, FR-CASE-010, FR-CASE-012, FR-CASE-013 | Covered |
-| Human-support and callback management | FR-HUMAN-005, FR-HUMAN-009, FR-HUMAN-010, FR-CASEADM-004 to FR-CASEADM-006 | Gap closed in version 1.3: contact attempts |
+| Human-support and callback management | — | Withdrawn by DEC-001; not part of the product |
 | Administrative audit history | FR-ADMIN-008, FR-PIPE-054, FR-PIPE-057, FR-RECORD-015 | Covered |
 
 ---
@@ -8956,7 +8851,7 @@ No provider is selected or recommended here.
 
 | Constraint | Effect on requirements | Vision |
 |---|---|---|
-| Individual project with limited time, budget and support capacity | Human assistance is limited, and no response time is promised | 25.2 C1 |
+| Individual project with limited time, budget and administrative capacity | The service is operated by the AI assistant, and administration is limited to one Super Admin | 25.2 C1 |
 | No government partnership, authorization or API access | Guidance ends at the official channel; nothing is submitted | 25.2 C2 |
 | Rajasthan, and Education and Scholarships only | Other requests are declined | 25.2 C3 |
 | Dependence on outside providers for telephony, speech and messaging | Failure behaviour is needed, and capability must be tested | 25.2 C4 |
@@ -8970,7 +8865,7 @@ No provider is selected or recommended here.
 | Enough official scheme information can be found and verified | The catalogue may be too small to be useful | A1 |
 | Hindi and English phone speech can be handled at usable quality | The primary interface is at risk | A2 |
 | Some Rajasthani varieties can be supported | OQ-025 must be decided | A3 |
-| About 5–10 callback cases a day can be handled | The human-assistance offer must be reduced | A4 |
+| Withdrawn by DEC-001: callback capacity | Not applicable | A4 |
 | A suitable Indian phone number can be obtained | Citizens cannot call | A5 |
 | WhatsApp Business messaging can be obtained | The WhatsApp requirements are dropped or postponed | A6 |
 | Citizens will agree to records and summaries | Case Files and follow-up would be used less | A7 |
@@ -8987,7 +8882,6 @@ No provider is selected or recommended here.
 | Automated collection and extraction | Permission for each source; quality on real official documents | OQ-030, OQ-031 |
 | Legal and privacy review | Consent, retention, children's information, provider data use, telecommunications | OQ-006, OQ-007, OQ-014, OQ-018, OQ-020, OQ-021, OQ-040 to OQ-046 |
 | Providers that receive citizen information | What each one records, keeps, reuses and deletes | OQ-045 |
-| Human support | Hours, capacity and languages | OQ-005 |
 
 ---
 
@@ -9005,10 +8899,10 @@ The following are excluded from the first release. The exclusions do not prevent
 | Application submission, form filling on government portals and tracking of official applications | No authorized access exists | 14.1, 24 |
 | Integration with government systems | No authorization or access exists | 25.2 C2 |
 | Guarantee of eligibility, approval or acceptance | Product boundary | 24 |
-| Immediate, round-the-clock or guaranteed human support, and live call transfer | Limited capacity; transfer is not the recommended approach | 17.3, 17.4 |
+| Human support operators, human call handling, callbacks, escalation or handoff to a person, and live call transfer | Project-owner decision DEC-001 | 17.1, 17.3, 26.2 |
 | Independent WhatsApp AI assistant | Not assumed for the first release | 13.3 |
 | Validation or verification of citizens' documents | Outside an informational service | 18.4, 24 |
-| Data Manager, Scheme Reviewer, Support Agent and Auditor access | Possible future roles | 13.2 |
+| Data Manager, Scheme Reviewer and Auditor access | Possible future roles | 13.2 |
 | Routine retention of full call audio | Confirmed intention not to retain it | 19.4 |
 | Mandatory citizen accounts | Not required for basic assistance | 19.3 |
 | A citizen website or mobile application | Not part of the vision's first-release interfaces | 13 |
@@ -9028,9 +8922,9 @@ The following are excluded from the first release. The exclusions do not prevent
 | OQ-001 | Scheme catalogue | Which schemes are in the first-release catalogue? | Discovery and guidance cannot be tested without it. | FR-VOICE-003, FR-NEED-003, FR-DISC-001, FR-DISC-002, FR-DISC-006, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-SCHEME-001, FR-SCHEME-010 | Unresolved | Separate research and verification exercise; project-owner approval | Yes |
 | OQ-002 | Speech capability | Which speech capability gives usable quality in Hindi, English and Rajasthani on phone calls? | The citizen interface is voice. | FR-CALL-008, FR-VOICE-001, FR-VOICE-002, FR-VOICE-006, FR-VOICE-010, FR-LANG-001 to FR-LANG-003, FR-LANG-006 to FR-LANG-008, FR-LANG-011, FR-ERROR-003 | Requires Validation | Tests on phone audio; approved quality levels | Yes |
 | OQ-003 | Rajasthani varieties | Which varieties reach usable quality, and how is that judged? | No variety may be claimed as supported without evidence. | FR-LANG-003, FR-LANG-004, FR-LANG-008 | Requires Validation | Evaluation with native speakers | Yes, for Rajasthani |
-| OQ-004 | WhatsApp readiness | Is WhatsApp access available, and which supporting features are approved? | Every WhatsApp requirement depends on it. | FR-WA-001 to FR-WA-010, FR-NOTIFY-002, FR-NOTIFY-004, FR-ERROR-009 | Requires Validation | Provider access, verification, template and permission checks; approval of P3 | No |
-| OQ-005 | Support hours and capacity | When is human support available, and how many cases can be handled? | It determines what citizens may be told. | FR-HUMAN-002, FR-HUMAN-006 to FR-HUMAN-008, FR-NOTIFY-002 | Unresolved | Trial of actual capacity; approval of P2 | Yes, before a public pilot |
-| OQ-006 | Consent wording and mechanism | What exactly is the citizen told and asked, and what counts as valid consent? | Retention depends on it. | FR-CALL-004, FR-CALL-005, FR-CALL-013, FR-CASE-001, FR-CASE-014, FR-RECORD-001, FR-RECORD-023, FR-HUMAN-003, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-004 | Unresolved | Legal review; approved wording in each language | Yes, for real personal data |
+| OQ-004 | WhatsApp readiness | Is WhatsApp access available, and which supporting features are approved? | Every WhatsApp requirement depends on it. | FR-RECORD-005, FR-WA-001 to FR-WA-010, FR-NOTIFY-004, FR-ERROR-009 | Requires Validation | Provider access, verification, template and permission checks; approval of P3 | No |
+| OQ-005 | Support hours and capacity | When is human support available, and how many cases can be handled? | No longer applies: there is no human support for citizens. | None; the affected requirements are withdrawn or revised | Closed by DEC-001, 16 December 2026 | None | No |
+| OQ-006 | Consent wording and mechanism | What exactly is the citizen told and asked, and what counts as valid consent? | Retention depends on it. | FR-CALL-004, FR-CALL-005, FR-CALL-013, FR-CASE-001, FR-CASE-014, FR-RECORD-001, FR-RECORD-023, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-004 | Unresolved | Legal review; approved wording in each language | Yes, for real personal data |
 | OQ-007 | Retention periods | How long is each record category kept, including consent and activity records? | Deletion and withdrawal cannot be completed without it. | FR-SOURCE-005, FR-VERIFY-006, FR-RECORD-001, FR-RECORD-008, FR-RECORD-010, FR-RECORD-015, FR-RECORD-017, FR-RECORD-021, FR-ADMIN-008, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-019 | Unresolved | Legal and privacy review; decision on P5 | Yes, for real personal data |
 | OQ-008 | Caller recognition and verification | Is recognition approved, and how is a citizen verified? | A wrong approach could reveal personal information. | FR-CALL-010, FR-CASE-010, FR-CASE-012, FR-RECORD-003, FR-RECORD-004, FR-RECORD-008, FR-RECORD-011 to FR-RECORD-013, FR-CONSENT-006, FR-CONSENT-007 | Unresolved | Privacy review; decision on P4 | No; needed before any earlier record is disclosed |
 | OQ-009 | Case File delivery | Which delivery method, if any, is approved? | Determines whether a copy may be offered. | FR-DOC-005, FR-CASE-011, FR-WA-001, FR-WA-002, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009 | Unresolved | Feasibility and privacy review; decision on P8 | No |
@@ -9039,18 +8933,18 @@ The following are excluded from the first release. The exclusions do not prevent
 | OQ-012 | Reverification policy | What review interval applies, and how is overdue information treated? | It decides when guidance must be qualified. | FR-DISC-003, FR-DISC-008, FR-BENEFIT-005, FR-APPLY-004, FR-APPLY-006, FR-APPLY-008, FR-VERIFY-001, FR-VERIFY-003 to FR-VERIFY-005, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-008, FR-SCHEME-010, FR-SCHEME-019, FR-PIPE-064 | Unresolved | Decision on P6; trial of the workload | Yes |
 | OQ-013 | Numerical targets | What targets and baseline method apply to the suggested measures? | Success cannot be judged without them. No targets are assumed here. | FR-ADMIN-001 | Unresolved | Baseline testing | No |
 | OQ-014 | Legal and privacy review | Which legal and privacy obligations apply, and do these requirements meet them? | The vision makes this a prerequisite for a public pilot. | FR-CALL-005, FR-RECORD-004, FR-RECORD-007, FR-RECORD-008, FR-RECORD-010, FR-RECORD-020, FR-RECORD-021, FR-WA-010, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-006 to FR-CONSENT-008, FR-CONSENT-017, FR-CONSENT-018, FR-NOTIFY-003 | Requires Validation | Qualified review of vision Section 19.5 | Yes, before a public pilot |
-| OQ-015 | Human-assistance model | Is the callback model approved, including request statuses and contact attempts? | The provider is confirmed, but the way help is delivered is not. | FR-CALL-009, FR-CALL-012, FR-CASE-009, FR-RECORD-005, FR-HUMAN-002, FR-HUMAN-003, FR-HUMAN-005, FR-HUMAN-006, FR-HUMAN-008, FR-HUMAN-010, FR-ADMIN-005, FR-CASEADM-004, FR-CASEADM-005, FR-NOTIFY-001, FR-NOTIFY-002 | Proposed | Decision on P1 | Yes |
-| OQ-016 | Case File contents | Which contents, lifecycle and reference number are approved? | The vision leaves them to later specification. | FR-CASE-001, FR-CASE-003 to FR-CASE-013, FR-CASEADM-001, FR-CASEADM-003, FR-CASEADM-006 | Proposed | Project-owner decision; privacy review | Yes, for contents |
+| OQ-015 | Human-assistance model | Is the callback model approved, including request statuses and contact attempts? | No longer applies: there is no human support for citizens. | None; the affected requirements are withdrawn or revised | Closed by DEC-001, 16 December 2026 | None | No |
+| OQ-016 | Case File contents | Which contents, lifecycle and reference number are approved? | The vision leaves them to later specification. | FR-CASE-001, FR-CASE-003 to FR-CASE-008, FR-CASE-010 to FR-CASE-013, FR-CASEADM-001, FR-CASEADM-003 | Proposed | Project-owner decision; privacy review | Yes, for contents |
 | OQ-017 | Assistance record and Case File | How do the assistance record and the Case File relate, and when is each created? | The vision describes both without a clear boundary, so there is a risk of duplicate data and retention rules. | FR-CASE-001, FR-CASE-002, FR-RECORD-001, FR-RECORD-002, FR-ERROR-007 | Unresolved | Project-owner decision | Yes |
 | OQ-018 | Information about another person or a child | What may a parent or other caller provide about a student, and what consent applies? | Families are target users and students may be children. The vision does not address this. | FR-NEED-003, FR-NEED-006, FR-ELIG-001, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-009 to FR-CONSENT-011, FR-CONSENT-014, FR-CONSENT-015 | Unresolved | Legal review | Yes, for real personal data |
 | OQ-019 | Order of notices and language choice | Are notices given before or after language choice, and in which language is the opening? | The vision places notices first, when the language is not yet known. | FR-CALL-003 to FR-CALL-005, FR-LANG-005 | Unresolved | Project-owner decision; testing with callers | Yes |
 | OQ-020 | Data without consent | What minimum operational information may be kept when consent is refused or a call drops? | Operation and proof of refusal may need some data, while refusal must be respected. | FR-CALL-005, FR-CALL-010, FR-CASE-014, FR-RECORD-015, FR-RECORD-018, FR-CONSENT-003, FR-CONSENT-004, FR-CONSENT-016, FR-CONSENT-018, FR-ERROR-003 | Unresolved | Legal and privacy review | Yes, for real personal data |
 | OQ-021 | Automated assistant and provider disclosure | Are citizens told that the assistant is automated and that outside providers may process their speech? | The vision names provider data use as a review area but not as part of the notice. | FR-CALL-013, FR-RECORD-010, FR-RECORD-019, FR-RECORD-023, FR-CONSENT-001 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
 | OQ-022 | Sharing links on a voice call | How is an official link given when no written channel is approved? | The vision says links are shared through supported channels, and none is confirmed. | FR-DISC-009, FR-DOC-005, FR-APPLY-002, FR-WA-004 | Unresolved | Project-owner decision; testing with callers | No |
-| OQ-023 | Approval of proposed clarifications | Which proposed clarifications in Section 9.4 are approved? | They go beyond the vision's direct wording. | FR-CALL-002, FR-CALL-004, FR-CALL-007 to FR-CALL-010, FR-CALL-013, FR-VOICE-006 to FR-VOICE-009, FR-NEED-006, FR-DISC-007, FR-DOC-004, FR-SOURCE-006, FR-VERIFY-006, FR-CASE-013, FR-HUMAN-005, FR-WA-008, FR-WA-009, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-006, FR-SCHEME-010, FR-SCHEME-011, FR-CASEADM-005, FR-CONSENT-007, FR-NOTIFY-001, FR-NOTIFY-002, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007 to FR-ERROR-009 | Proposed | Project-owner decision on each | Yes, for those wanted in the first release |
+| OQ-023 | Approval of proposed clarifications | Which proposed clarifications in Section 9.4 are approved? | They go beyond the vision's direct wording. | FR-CALL-002, FR-CALL-004, FR-CALL-007 to FR-CALL-010, FR-CALL-013, FR-VOICE-006 to FR-VOICE-009, FR-NEED-006, FR-DISC-007, FR-DOC-004, FR-SOURCE-006, FR-VERIFY-006, FR-CASE-013, FR-WA-008, FR-WA-009, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-006, FR-SCHEME-010, FR-SCHEME-011, FR-CONSENT-007, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007 to FR-ERROR-009 | Proposed | Project-owner decision on each | Yes, for those wanted in the first release |
 | OQ-024 | Managing authorized user access | What does this vision responsibility mean while there is only one Super Admin? | It could be read as a function for creating users, which the single-user decision excludes. | FR-RECORD-007, FR-AUTH-006, FR-ADMIN-008 | Unresolved | Project-owner decision | No |
 | OQ-025 | Rajasthani without a validated variety | What is released if no variety reaches usable quality? | Rajasthani is confirmed scope, but quality is not assured. | FR-LANG-003, FR-LANG-010 | Unresolved | Project-owner decision after OQ-003 | Yes, for Rajasthani |
-| OQ-026 | Availability of the phone assistant | At what hours does the assistant answer, and what can callers hear when it does not? | The vision gives no operating hours for the assistant. | FR-CALL-001, FR-CALL-002, FR-ERROR-001 | Unresolved | Project-owner decision; provider confirmation | Yes |
+| OQ-026 | Availability of the phone assistant | At what hours does the assistant answer, and what can callers hear when it does not? | The vision gives no operating hours for the assistant. They depend on the AI service and its providers, not on a person's working hours. | FR-CALL-001, FR-CALL-002, FR-ERROR-001 | Unresolved | Project-owner decision; provider confirmation | Yes |
 | OQ-027 | Approval of the Project Vision | Is the Project Vision approved? | It is marked Draft – Pending Approval, and all statuses here depend on it. | All requirements | Unresolved | Project-owner approval | Yes |
 | OQ-028 | Conversation limits | What waiting periods, retry limits and group sizes apply? | The related requirements cannot be fully tested without them. | FR-CALL-007 to FR-CALL-009, FR-VOICE-010, FR-VOICE-011, FR-DISC-007, FR-RECORD-012, FR-ERROR-002, FR-ERROR-003 | Unresolved | Testing with callers; project-owner decision | Yes |
 | OQ-029 | Approval of the Scheme Data Pipeline | Is the pipeline area approved, and which of its requirements belong to the first release? | It goes beyond the vision's direct wording, although it supports confirmed principles. | FR-PIPE-001 to FR-PIPE-067 | Proposed | Project-owner decision on Section 6.23 | Yes, for the review and approval requirements |
@@ -9064,16 +8958,16 @@ The following are excluded from the first release. The exclusions do not prevent
 | OQ-037 | Keeping source copies and versions | May copies of official documents be kept, and how long are copies, versions and history entries retained? | Traceability needs evidence, but copying and retention may be subject to conditions. | FR-SCHEME-013, FR-PIPE-009, FR-PIPE-023, FR-PIPE-040, FR-PIPE-053, FR-PIPE-057 | Unresolved | Review of conditions of use; project-owner decision | No; decide before a public pilot |
 | OQ-038 | Current academic year | How is the current academic year determined, and how are schemes treated while new-year information is not yet published? | Year-specific guidance could otherwise be wrong during the changeover. | FR-BENEFIT-005, FR-APPLY-004, FR-APPLY-008, FR-SCHEME-018, FR-SCHEME-020 to FR-SCHEME-022, FR-PIPE-026, FR-PIPE-036 | Unresolved | Project-owner decision after the catalogue research | Yes |
 | OQ-039 | Personal information in official documents | How are official documents handled when they contain personal information, such as merit or beneficiary lists? | Collecting them could bring citizens' information into the catalogue without need or consent. | FR-PIPE-005, FR-PIPE-006, FR-PIPE-018 | Unresolved | Privacy review; project-owner decision | Yes, before such documents are collected |
-| OQ-040 | Guardian authority and child participation | Which adults may consent for a minor, how is their authority established by phone, must the child take part, and do the rules differ by purpose? May a parent receive a callback if only the parent's own details are kept? | Retention, callbacks and Case Files for children depend on it. | FR-NEED-006, FR-RECORD-014, FR-HUMAN-003, FR-HUMAN-006, FR-CONSENT-009, FR-CONSENT-011 to FR-CONSENT-013, FR-CONSENT-015 | Unresolved | Legal and privacy review; project-owner decision | Yes, for minors' personal data |
+| OQ-040 | Guardian authority and child participation | Which adults may consent for a minor, how is their authority established by phone, must the child take part, and do the rules differ by purpose? | Retention and Case Files for children depend on it. | FR-NEED-006, FR-RECORD-014, FR-CONSENT-009, FR-CONSENT-011 to FR-CONSENT-013, FR-CONSENT-015 | Unresolved | Legal and privacy review; project-owner decision | Yes, for minors' personal data |
 | OQ-041 | Minors who call alone | What may be offered to a student who is a minor and calls without a parent or guardian, and how are uncertain cases treated? | Students are the main target group, and some will be minors. | FR-CONSENT-014 | Unresolved | Legal and privacy review; project-owner decision | Yes, for minors' personal data |
-| OQ-042 | Effects of withdrawal | What happens to existing records, Case Files, open requests and information shared with providers when consent is withdrawn? | Stopping future use is clear, but treatment of past information is not. | FR-CONSENT-007, FR-CONSENT-019 to FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
+| OQ-042 | Effects of withdrawal | What happens to existing records, Case Files, open data requests and information shared with providers when consent is withdrawn? | Stopping future use is clear, but treatment of past information is not. | FR-CONSENT-007, FR-CONSENT-019 to FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
 | OQ-043 | Representatives and sensitive information | May another person be authorised to access a record, which information is sensitive, and what additional verification does it need? | Verification strength should match the risk. | FR-CASE-012, FR-RECORD-004, FR-RECORD-011, FR-RECORD-013, FR-RECORD-014 | Unresolved | Privacy review; project-owner decision | No; needed before any earlier record is disclosed |
 | OQ-044 | Temporary audio, transcripts and logs | How long are temporary audio and logs kept, and is any transcript retention justified? | The vision covers audio, call details and summaries, but not these items. | FR-RECORD-010, FR-RECORD-016 to FR-RECORD-018, FR-CONSENT-018 | Unresolved | Technical verification; legal and privacy review | Yes, for real personal data |
 | OQ-045 | Provider data handling | What do the telephony, speech, AI and messaging providers record, retain, reuse and delete? | Notices and withdrawal cannot be accurate without verified facts. | FR-RECORD-008, FR-RECORD-010, FR-RECORD-016, FR-RECORD-019, FR-RECORD-023, FR-CONSENT-001, FR-CONSENT-020 | Requires Validation | Contract terms and technical settings of each selected provider | Yes, for real personal data |
-| OQ-046 | Citizen data requests | By which route, with what response time, on what grounds and with what escalation are access, correction and deletion requests handled? | Citizens need a workable route, and refusals need a proper basis. | FR-RECORD-007, FR-RECORD-008, FR-RECORD-020 to FR-RECORD-022, FR-ADMIN-009, FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
+| OQ-046 | Citizen data requests | By which route, with what response time, on what grounds and with what further review are access, correction and deletion requests handled, and how does the outcome reach the citizen without a call from a person? | Citizens need a workable route, and refusals need a proper basis. | FR-RECORD-007, FR-RECORD-008, FR-RECORD-020 to FR-RECORD-022, FR-ADMIN-009, FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
 | OQ-047 | Approval of added privacy requirements | Are the privacy requirements added in version 1.2 approved? | They go beyond the vision's direct wording, although they support its privacy principles. | FR-RECORD-011 to FR-RECORD-023, FR-ADMIN-009, FR-CONSENT-009 to FR-CONSENT-021 | Proposed | Project-owner decision, together with legal and privacy review | Yes, for real personal data |
 | OQ-048 | Scheme status definitions | Are the proposed meanings of suspended, inactive and withdrawn approved, and what exactly are citizens told in each case? | The vision mentions open, suspended, withdrawn and closed schemes without defining them. | FR-DISC-003, FR-DISC-011, FR-SCHEME-012 to FR-SCHEME-015, FR-SCHEME-022 | Proposed | Project-owner decision | Yes |
-| OQ-049 | Approval of lifecycle additions, priorities and staging | Are the lifecycle requirements added in version 1.3, the proposed priority changes and the proposed stages approved? | They guide later planning but are not part of the vision. | FR-DISC-010, FR-DISC-011, FR-APPLY-008, FR-SOURCE-007 to FR-SOURCE-010, FR-HUMAN-010, FR-SCHEME-012 to FR-SCHEME-023 | Proposed | Project-owner decision | Yes, for those wanted in the first release |
+| OQ-049 | Approval of lifecycle additions, priorities and staging | Are the lifecycle requirements added in version 1.3, the proposed priority changes and the proposed stages approved? | They guide later planning but are not part of the vision. | FR-DISC-010, FR-DISC-011, FR-APPLY-008, FR-SOURCE-007 to FR-SOURCE-010, FR-SCHEME-012 to FR-SCHEME-023 | Proposed | Project-owner decision | Yes, for those wanted in the first release |
 
 ### 13.2 Privacy decisions register
 
@@ -9093,14 +8987,22 @@ This register adds risk, ownership and gating to the privacy-related questions a
 | OQ-035 | What is done when citizens or Case Files already received information that is later found to be wrong? | A rollback corrects only future guidance. | Citizens act on wrong guidance, or are contacted without a basis | Project owner | Yes | Public pilot |
 | OQ-037 | May copies of official documents be kept, and how long are copies, versions and history entries retained? | Traceability needs evidence, but copying and retention may be subject to conditions. | Source copies or histories are kept without a basis | Project owner | Partly; conditions of use and any personal information | Public pilot |
 | OQ-039 | How are official documents handled when they contain personal information, such as merit or beneficiary lists? | Collecting them could bring citizens' information into the catalogue without need or consent. | Information about students named in official lists is collected without need | Project owner | Yes | Collecting documents that contain such lists |
-| OQ-040 | Which adults may consent for a minor, how is their authority established by phone, must the child take part, and do the rules differ by purpose? May a parent receive a callback if only the parent's own details are kept? | Retention, callbacks and Case Files for children depend on it. | A child's information is kept on the word of an unauthorised person | Project owner | Yes | Public pilot, if minors' information is retained or used for contact |
+| OQ-040 | Which adults may consent for a minor, how is their authority established by phone, must the child take part, and do the rules differ by purpose? | Retention and Case Files for children depend on it. | A child's information is kept on the word of an unauthorised person | Project owner | Yes | Public pilot, if minors' information is retained or used for contact |
 | OQ-041 | What may be offered to a student who is a minor and calls without a parent or guardian, and how are uncertain cases treated? | Students are the main target group, and some will be minors. | Students are turned away, or children's information is collected improperly | Project owner | Yes | Public pilot |
-| OQ-042 | What happens to existing records, Case Files, open requests and information shared with providers when consent is withdrawn? | Stopping future use is clear, but treatment of past information is not. | Information continues to be used or held after withdrawal | Project owner | Yes | Public pilot |
+| OQ-042 | What happens to existing records, Case Files, open data requests and information shared with providers when consent is withdrawn? | Stopping future use is clear, but treatment of past information is not. | Information continues to be used or held after withdrawal | Project owner | Yes | Public pilot |
 | OQ-043 | May another person be authorised to access a record, which information is sensitive, and what additional verification does it need? | Verification strength should match the risk. | Relatives or intermediaries obtain sensitive information | Project owner | Yes | Later feature: access to earlier records |
 | OQ-044 | How long are temporary audio and logs kept, and is any transcript retention justified? | The vision covers audio, call details and summaries, but not these items. | Transcripts or logs become an undeclared recording | Project owner | Yes | Public pilot |
 | OQ-045 | What do the telephony, speech, AI and messaging providers record, retain, reuse and delete? | Notices and withdrawal cannot be accurate without verified facts. | Citizens receive false assurance about deletion or recording | Project owner | Yes | Public pilot |
-| OQ-046 | By which route, with what response time, on what grounds and with what escalation are access, correction and deletion requests handled? | Citizens need a workable route, and refusals need a proper basis. | Citizens cannot exercise choices over their information | Project owner | Yes | Public pilot |
+| OQ-046 | By which route, with what response time, on what grounds and with what further review are access, correction and deletion requests handled, and how does the outcome reach the citizen without a call from a person? | Citizens need a workable route, and refusals need a proper basis. | Citizens cannot exercise choices over their information | Project owner | Yes | Public pilot |
 | OQ-047 | Are the privacy requirements added in version 1.2 approved? | They go beyond the vision's direct wording, although they support its privacy principles. | Privacy behaviour is built without an approved basis | Project owner | Yes | Public pilot |
+
+### 13.3 Decision record
+
+| ID | Decision | Status | Decided by | Date | Effect on this document |
+|---|---|---|---|---|---|
+| DEC-001 | No human operator or human handoff is included in JANSAHAAYAK's citizen assistance workflow. Citizen queries are handled directly by the AI voice assistant. The Super Admin is responsible only for administration and system/data management. | Confirmed | Project Owner | 16 December 2026 | 17 requirements, BR-014, WF-11 and the Human Support Provider actor withdrawn; FR-CALL-015, BR-050 and WF-34 added; OQ-005 and OQ-015 closed; OQ-026, OQ-040, OQ-042 and OQ-046 revised |
+
+Confirming DEC-001 does not approve this document or any other Proposed item.
 
 ---
 
@@ -9115,16 +9017,16 @@ This register adds risk, ownership and gating to the privacy-related questions a
 
 ### 14.2 Requirements quality criteria
 
-- Each requirement has one ID, one main capability and at least one testable acceptance criterion.
-- Each requirement states its failure or alternative behaviour.
+- Each active requirement has one ID, one main capability and at least one testable acceptance criterion.
+- Each active requirement states its failure or alternative behaviour.
 - Priority is consistent with decision status: no Proposed, Requires Validation or Unresolved requirement is a Must Have.
 - Terms are used as defined in Section 2.6.
 
 ### 14.3 Traceability review
 
-- Each requirement refers to existing vision sections or is marked as a proposed clarification or operational need.
-- Each business rule is used by at least one requirement.
-- Each open question refers to the requirements it affects, or is marked as concerning the whole document.
+- Each active requirement refers to existing vision sections or is marked as a proposed clarification or operational need.
+- Each active business rule is used by at least one requirement.
+- Each question that is still open refers to the requirements it affects, or is marked as concerning the whole document.
 
 ### 14.4 Approval
 
@@ -9142,3 +9044,4 @@ This register adds risk, ownership and gating to the privacy-related questions a
 | 1.1 – Draft | 15 December 2026 | Added the Scheme Data Pipeline (Section 6.23) with its business rules, workflows and open questions; strengthened the 15 requirements that had one acceptance criterion; added cross-references to five related requirements | Project Owner / Individual Project |
 | 1.2 – Draft | 15 December 2026 | Expanded privacy and consent: minors, refusal, withdrawal, caller verification, temporary data, provider data handling and citizen data requests; strengthened 14 related requirements and linked six others to the new rules; added the privacy decisions register | Project Owner / Individual Project |
 | 1.3 – Draft | 16 December 2026 | Added scheme lifecycle, source status, application-period and academic-year requirements; added the administrative capability check, proposed priority changes and proposed implementation stages; corrected the findings of two audit rounds | Project Owner / Individual Project |
+| 1.4 – Draft | 16 December 2026 | Applied DEC-001: withdrew human assistance, callbacks and escalation (17 requirements, BR-014, WF-11 and one actor); added FR-CALL-015, BR-050 and WF-34; revised related requirements; closed OQ-005 and OQ-015; recalculated priorities, stages and traceability | Project Owner / Individual Project |
