@@ -1,18 +1,19 @@
 # JANSAHAAYAK — Non-Functional Requirements
 
-> **DRAFT — Pending Review and Approval.** This document is neither final nor approved. Its sources are also drafts. It contains no approved performance, availability, quality or recovery figures.
+> **APPROVED** — Version 0.12, approved by the project owner on 19 December 2026, together with its source documents. Approval sets no figure: the document still contains no approved performance, availability, quality or recovery figures.
 
 ## 1. Document Information
 
 | Field | Detail |
 |---|---|
 | Document | Non-Functional Requirements, Version 1 of the product |
-| Document version | 0.3 – Draft |
-| Status | DRAFT — Pending Review and Approval |
-| Approval date | — |
+| Document version | 0.12 – Approved |
+| Status | APPROVED |
+| Approval date | 19 December 2026 |
+| Approved by | Project Owner |
 | Owner | Project owner |
 | Location | docs/NON_FUNCTIONAL_REQUIREMENTS.md |
-| Total requirements | 101 active; 1 withdrawn |
+| Total requirements | 105 active; 1 withdrawn |
 
 ### 1.1 Purpose
 
@@ -22,17 +23,36 @@ The Functional Requirements Document (FRD) states **what** JANSAHAAYAK does. Thi
 
 | Source | State found | Use |
 |---|---|---|
-| docs/FUNCTIONAL_REQUIREMENTS.md | Version 1.4, DRAFT. Two audits of version 1.3 were carried out by its author, but neither the FRD nor the audits have been accepted by the project owner | Primary source |
-| docs/PROJECT_VISION.md | Version 1.1, Draft, awaiting approval (OQ-027) | Scope, principles, constraints |
-| docs/USER_JOURNEYS.md | **Missing** | The 33 workflows in FRD Section 8 are used instead. Mapping must be repeated once journeys exist |
+| docs/FUNCTIONAL_REQUIREMENTS.md | Version 1.13, APPROVED on 19 December 2026. The two audits of version 1.3 by its author were not accepted separately | Primary source |
+| docs/PROJECT_VISION.md | Version 1.10, APPROVED on 19 December 2026 (OQ-027 resolved) | Scope, principles, constraints |
+| docs/USER_JOURNEYS.md | Version 0.10, APPROVED on 19 December 2026 | First mapping in Section 9.6. The workflows in FRD Section 8 remain the more detailed mapping |
 | docs/architecture/README.md | Outline only. All 12 areas are "Not Started" | Only for mapping to future areas A01 to A12 |
 | Architecture decisions | **None found** | No architecture is assumed |
 | Product decision DEC-001 | Confirmed by the project owner on 16 December 2026 (vision Section 26.2, FRD Section 13.3) | Citizens are served only by the AI voice assistant |
+| Product decision DEC-002 | Confirmed by the project owner on 16 December 2026 (same sections) | Exactly two human actors: the Citizen and the Admin, who also researches and reviews scheme information |
+| Product decision DEC-003 | Confirmed by the project owner on 16 December 2026 (same sections) | WhatsApp is in V1. Its place as a supporting channel is replaced by DEC-007 |
+| Product decision DEC-004 | Confirmed by the project owner on 16 December 2026 (same sections) | All supporting WhatsApp features in Vision 13.3 are in V1; provider access is not validated |
+| Product decision DEC-005 | Confirmed by the project owner on 16 December 2026 (same sections); reaffirmed on 17 December 2026 after DEC-007 | The phone service may start before WhatsApp is ready |
+| Product decision DEC-006 | Confirmed by the project owner on 17 December 2026 (same sections) | Citizens can also hold AI conversations by WhatsApp text message |
+| Product decision DEC-007 | Confirmed by the project owner on 17 December 2026 (same sections) | Voice calling and WhatsApp are the two primary V1 channels |
+| Product decision DEC-008 | Confirmed by the project owner on 17 December 2026 (same sections) | "Admin" is the only name for the administrative person and role |
+| Product decision DEC-009 | Confirmed by the project owner on 17 December 2026 (same sections) | Scheme information is collected by the Admin and with AI assistance, always with Admin review and approval |
+| Product decision DEC-010 | Confirmed by the project owner on 17 December 2026 (same sections) | Citizen information and scheme information are separate domains |
+| Product decision DEC-011 | Confirmed by the project owner on 17 December 2026 (same sections) | Applications are link-only in V1 |
+| Product decision DEC-012 | Confirmed by the project owner on 17 December 2026 (same sections) | Citizens are told about the AI assistant, outside speech processing and the use of their information |
+| Product decision DEC-013 | Confirmed by the project owner on 17 December 2026 (same sections) | Human assistance is excluded from the long-term vision |
+| Product decision DEC-014 | Confirmed by the project owner on 17 December 2026 (same sections) | WhatsApp users receive the Case File PDF as an attachment |
+| Product decision DEC-015 | Confirmed by the project owner on 17 December 2026 (same sections) | Voice-only citizens receive an SMS with a secure, time-limited link to the Case File PDF |
+| Product decision DEC-016 | Confirmed by the project owner on 17 December 2026 (same sections) | Admin approval is mandatory before scheme information is published |
+| Product decision DEC-017 | Confirmed by the project owner on 17 December 2026 (same sections) | Only approved scheme information reaches the assistant, and no automated function can approve or publish it |
+| Product decision DEC-018 | Confirmed by the project owner on 19 December 2026 (same sections) | A scheme may be published with some details unconfirmed, under eight conditions |
+| Product decision DEC-019 | Confirmed by the project owner on 19 December 2026 (same sections) | No second human approver in V1; compensating safeguards instead |
+| Product decision DEC-020 | Confirmed by the project owner on 19 December 2026 (same sections) | Approval and publication are two separate Admin steps |
 | Privacy decisions | Register in FRD Section 13.2, unresolved, "not ready for public use" | Privacy and legal requirements |
 
 ### 1.3 Version 1 scope
 
-Rajasthan and applicable Central Government schemes; education and scholarships; Hindi and English, with Rajasthani subject to validation by variety; a phone assistant; an admin-only website; and the project owner as the only Super Admin. The service is AI-operated. No human operator, callback, escalation or handoff is included in the citizen workflow, and the Super Admin is responsible only for administration and system and data management (DEC-001). WhatsApp is a supporting channel whose first-release readiness is open (OQ-004). Other sectors, other states and direct connections to government systems are long-term vision. They create no Version 1 requirement here.
+Rajasthan and applicable Central Government schemes; education and scholarships; Hindi and English, with Rajasthani subject to validation by variety; an AI assistant by phone and WhatsApp; an admin-only website; and the project owner as the only Admin. The service is AI-operated. No human operator, callback, escalation or handoff is included in the citizen workflow, and the Admin is responsible only for administration and system and data management (DEC-001). Voice calling and WhatsApp are the two primary channels. WhatsApp carries AI conversations, written information and the Case File PDF (DEC-004, DEC-006, DEC-007, DEC-014); provider readiness is open (OQ-004). Voice-only citizens receive an SMS with a link to their Case File (DEC-015). Applications are link-only (DEC-011). Other sectors, other states and direct connections to government systems are long-term vision. They create no Version 1 requirement here.
 
 ## 2. How to Read This Document
 
@@ -67,7 +87,7 @@ The category and ID of each requirement are unchanged. The type states what kind
 |---|---|
 | Quality attribute | How well the product performs, protects, adapts or recovers |
 | Functional or design constraint | A rule about what the product or its design may do, kept here because it needs a measurable check. The FRD remains the source of the behaviour |
-| Operational requirement | Something the Super Admin must do, prepare or keep in place |
+| Operational requirement | Something the Admin must do, prepare or keep in place |
 | Release-management requirement | A condition for changing or releasing the product |
 | Legal or regulatory requirement | A review, duty or permission. No compliance is claimed |
 
@@ -104,10 +124,10 @@ This distinction does not relax any control. A failed safety, security or privac
 | | Category | Total | Must Have | Should Have | Could Have | Requires Validation | Confirmed | Proposed | Requiring Validation |
 |---|---|---|---|---|---|---|---|---|---|
 | A | Performance | 7 | 0 | 6 | 1 | 0 | 0 | 3 | 4 |
-| B | Availability and Reliability | 7 | 5 | 2 | 0 | 0 | 0 | 6 | 1 |
+| B | Availability and Reliability | 8 | 6 | 2 | 0 | 0 | 0 | 7 | 1 |
 | C | Scalability | 5 | 1 | 3 | 1 | 0 | 0 | 2 | 3 |
-| D | Security | 12 | 11 | 0 | 1 | 0 | 1 | 8 | 3 |
-| E | Privacy and Data Protection | 9 | 8 | 1 | 0 | 0 | 1 | 2 | 6 |
+| D | Security | 13 | 12 | 0 | 1 | 0 | 1 | 8 | 4 |
+| E | Privacy and Data Protection | 11 | 10 | 1 | 0 | 0 | 2 | 2 | 7 |
 | F | AI Quality and Safety | 10 | 7 | 3 | 0 | 0 | 2 | 2 | 6 |
 | G | Voice and Language Quality | 7 | 3 | 3 | 0 | 1 | 0 | 0 | 7 |
 | H | Usability and Accessibility | 6 | 2 | 3 | 1 | 0 | 1 | 2 | 3 |
@@ -118,16 +138,16 @@ This distinction does not relax any control. A failed safety, security or privac
 | M | Monitoring and Observability | 5 | 3 | 2 | 0 | 0 | 0 | 5 | 0 |
 | N | Deployment and Operations | 7 | 5 | 2 | 0 | 0 | 0 | 4 | 3 |
 | O | Legal and Regulatory Considerations | 5 | 3 | 2 | 0 | 0 | 0 | 0 | 5 |
-| | **Total** | **101** | **61** | **33** | **6** | **1** | **7** | **46** | **48** |
+| | **Total** | **105** | **65** | **33** | **6** | **1** | **8** | **47** | **50** |
 
-57 requirements depend on at least one open target, and 44 can be judged without one. Of those 44, some still depend on an open question or review. 61 Must Haves reflect the sensitivity of citizen data and government information. They are controls to be fulfilled by simple means where possible, not separate systems.
+58 requirements depend on at least one open target, and 47 can be judged without one. Of those 47, some still depend on an open question or review. 65 Must Haves reflect the sensitivity of citizen data and government information. They are controls to be fulfilled by simple means where possible, not separate systems.
 
 ### 3.1 By requirement type
 
 | Type | Number | Requirements |
 |---|---|---|
-| Quality attribute | 62 | All others |
-| Functional or design constraint | 16 | NFR-PERF-003, NFR-SCALE-005, NFR-SEC-002, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-005, NFR-PRIV-007, NFR-AI-002, NFR-USE-004, NFR-INTER-003, NFR-INTER-004, NFR-DATA-001, NFR-DATA-002, NFR-DATA-006, NFR-MON-005, NFR-OPS-006 |
+| Quality attribute | 64 | All others |
+| Functional or design constraint | 18 | NFR-PERF-003, NFR-SCALE-005, NFR-SEC-002, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-005, NFR-PRIV-007, NFR-PRIV-010, NFR-PRIV-011, NFR-AI-002, NFR-USE-004, NFR-INTER-003, NFR-INTER-004, NFR-DATA-001, NFR-DATA-002, NFR-DATA-006, NFR-MON-005, NFR-OPS-006 |
 | Operational requirement | 13 | NFR-REL-007, NFR-SEC-007, NFR-SEC-012, NFR-PRIV-004, NFR-PRIV-008, NFR-AI-010, NFR-MAINT-003, NFR-BACKUP-001, NFR-BACKUP-004, NFR-MON-003, NFR-OPS-001, NFR-OPS-005, NFR-OPS-007 |
 | Release-management requirement | 4 | NFR-AI-009, NFR-OPS-002, NFR-OPS-003, NFR-OPS-004 |
 | Legal or regulatory requirement | 6 | NFR-PRIV-006, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-003, NFR-LEGAL-004, NFR-LEGAL-005 |
@@ -136,9 +156,9 @@ This distinction does not relax any control. A failed safety, security or privac
 
 | Gate | Number | Must Have | Requirements |
 |---|---|---|---|
-| Gate 1 – Before prototype development | 10 | 8 | NFR-SCALE-005, NFR-SEC-007, NFR-PRIV-008, NFR-AI-002, NFR-MAINT-001, NFR-INTER-003, NFR-DATA-001, NFR-DATA-006, NFR-OPS-005, NFR-LEGAL-004 |
-| Gate 2 – Before real citizen data | 32 | 30 | NFR-REL-005, NFR-REL-006, NFR-SEC-001, NFR-SEC-003, NFR-SEC-004, NFR-SEC-005, NFR-SEC-006, NFR-SEC-008, NFR-SEC-009, NFR-SEC-010, NFR-SEC-011, NFR-SEC-012, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-003, NFR-PRIV-004, NFR-PRIV-005, NFR-PRIV-006, NFR-PRIV-007, NFR-PRIV-009, NFR-MAINT-002, NFR-BACKUP-001, NFR-BACKUP-002, NFR-BACKUP-003, NFR-BACKUP-004, NFR-MON-005, NFR-OPS-001, NFR-OPS-002, NFR-OPS-004, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-003 |
-| Gate 3 – Before the controlled pilot | 45 | 23 | NFR-PERF-001, NFR-PERF-002, NFR-PERF-003, NFR-PERF-004, NFR-PERF-006, NFR-REL-002, NFR-REL-003, NFR-REL-004, NFR-REL-007, NFR-SCALE-001, NFR-SCALE-002, NFR-AI-001, NFR-AI-003, NFR-AI-004, NFR-AI-005, NFR-AI-006, NFR-AI-007, NFR-AI-009, NFR-AI-010, NFR-AI-011, NFR-VOICE-001, NFR-VOICE-002, NFR-VOICE-003, NFR-VOICE-004, NFR-VOICE-005, NFR-VOICE-006, NFR-USE-001, NFR-USE-002, NFR-USE-004, NFR-USE-006, NFR-MAINT-004, NFR-MAINT-005, NFR-INTER-001, NFR-DATA-002, NFR-DATA-003, NFR-DATA-004, NFR-DATA-005, NFR-DATA-007, NFR-MON-001, NFR-MON-002, NFR-MON-004, NFR-OPS-003, NFR-OPS-006, NFR-OPS-007, NFR-LEGAL-005 |
+| Gate 1 – Before prototype development | 11 | 9 | NFR-SCALE-005, NFR-SEC-007, NFR-PRIV-008, NFR-PRIV-011, NFR-AI-002, NFR-MAINT-001, NFR-INTER-003, NFR-DATA-001, NFR-DATA-006, NFR-OPS-005, NFR-LEGAL-004 |
+| Gate 2 – Before real citizen data | 34 | 32 | NFR-REL-005, NFR-REL-006, NFR-SEC-001, NFR-SEC-003, NFR-SEC-004, NFR-SEC-005, NFR-SEC-006, NFR-SEC-008, NFR-SEC-009, NFR-SEC-010, NFR-SEC-011, NFR-SEC-012, NFR-SEC-013, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-003, NFR-PRIV-004, NFR-PRIV-005, NFR-PRIV-006, NFR-PRIV-007, NFR-PRIV-009, NFR-PRIV-010, NFR-MAINT-002, NFR-BACKUP-001, NFR-BACKUP-002, NFR-BACKUP-003, NFR-BACKUP-004, NFR-MON-005, NFR-OPS-001, NFR-OPS-002, NFR-OPS-004, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-003 |
+| Gate 3 – Before the controlled pilot | 46 | 24 | NFR-PERF-001, NFR-PERF-002, NFR-PERF-003, NFR-PERF-004, NFR-PERF-006, NFR-REL-002, NFR-REL-003, NFR-REL-004, NFR-REL-007, NFR-REL-008, NFR-SCALE-001, NFR-SCALE-002, NFR-AI-001, NFR-AI-003, NFR-AI-004, NFR-AI-005, NFR-AI-006, NFR-AI-007, NFR-AI-009, NFR-AI-010, NFR-AI-011, NFR-VOICE-001, NFR-VOICE-002, NFR-VOICE-003, NFR-VOICE-004, NFR-VOICE-005, NFR-VOICE-006, NFR-USE-001, NFR-USE-002, NFR-USE-004, NFR-USE-006, NFR-MAINT-004, NFR-MAINT-005, NFR-INTER-001, NFR-DATA-002, NFR-DATA-003, NFR-DATA-004, NFR-DATA-005, NFR-DATA-007, NFR-MON-001, NFR-MON-002, NFR-MON-004, NFR-OPS-003, NFR-OPS-006, NFR-OPS-007, NFR-LEGAL-005 |
 | Gate 4 – Before public launch | 14 | 0 | NFR-PERF-005, NFR-PERF-007, NFR-REL-001, NFR-SCALE-003, NFR-SCALE-004, NFR-SEC-002, NFR-VOICE-007, NFR-USE-003, NFR-USE-005, NFR-MAINT-003, NFR-MAINT-006, NFR-INTER-002, NFR-INTER-004, NFR-MON-003 |
 
 No Must Have in the Security, Privacy or Backup category is due later than Gate 2, and no Must Have at all is due later than Gate 3.
@@ -149,7 +169,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 - Capacity for a national audience, other sectors or other states.
 - Separately operated services for each part of the product.
 - A dedicated security or operations team.
-- Human operators, call-handling staff, callbacks or handoff to a person. These are outside the product (DEC-001).
+- Human operators, call-handling staff, callbacks or handoff to a person. These are outside the product, also in the long term (DEC-001, DEC-013).
 - A staging environment, unless decided under ND-09.
 
 ## 4. Non-Functional Requirements
@@ -338,7 +358,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement Type | Quality attribute |
 | Needed By | Gate 3 – Before the controlled pilot |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
-| Source | Vision 20.1, 19; FRD FR-PIPE-059, FR-PIPE-060, FR-RECORD-020, FR-NOTIFY-004 |
+| Source | Vision 20.1, 19; FRD FR-PIPE-059, FR-PIPE-060, FR-RECORD-020, FR-NOTIFY-004, FR-NOTIFY-005 |
 | Dependencies | T-09 for limits. Open: OQ-036. |
 
 #### NFR-REL-004 — Reduced service when a part fails
@@ -367,7 +387,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | NFR ID | NFR-REL-005 |
 | Category | Availability and Reliability |
 | Requirement | Information confirmed to a user as saved shall still be present after a restart or an unexpected stop. |
-| Rationale | Citizens and the Super Admin act on the confirmation. |
+| Rationale | Citizens and the Admin act on the confirmation. |
 | Measurement | Stop the service during saving, restart it and compare confirmed items with stored items. |
 | Acceptance Criteria | Every item confirmed as saved is present. No unconfirmed item is shown as complete. |
 | Verification Method | Stop-and-restart test |
@@ -405,7 +425,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | NFR ID | NFR-REL-007 |
 | Category | Availability and Reliability |
 | Requirement | After an interruption, the service shall return to operation through a written procedure and report unfinished work. |
-| Rationale | The Super Admin may be under pressure or may not remember each step. |
+| Rationale | The Admin may be under pressure or may not remember each step. |
 | Measurement | Carry out the procedure from a stopped state and record the time and any undocumented step. |
 | Acceptance Criteria | The service returns by following only the written steps. Interrupted calls and jobs are listed. Time is compared with T-08. |
 | Verification Method | Recovery exercise |
@@ -415,6 +435,25 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Needed By | Gate 3 – Before the controlled pilot |
 | Source | Vision 13.2, 25.2; FRD FR-PIPE-061, FR-ADMIN-001, FR-CALL-010 |
 | Dependencies | T-08. |
+
+#### NFR-REL-008 — Honest Case File delivery status
+
+| Field | Description |
+|---|---|
+| NFR ID | NFR-REL-008 |
+| Category | Availability and Reliability |
+| Requirement | The result of every Case File delivery by WhatsApp or SMS shall be recorded as delivered, failed or unknown, and only a delivery confirmed by the provider shall be reported as delivered. |
+| Rationale | A citizen who is wrongly told that the Case File has arrived may rely on something they never receive. |
+| Measurement | For both routes, simulate a failed PDF, a refused message, a failed delivery, a missing status and a confirmed delivery. |
+| Acceptance Criteria | In every simulation the recorded result is correct, the Admin can see failed and unknown results, and nothing is called delivered without confirmation. |
+| Verification Method | Failure-injection test for both routes |
+| Priority | **Must Have** (proposed). Follows directly from the confirmed principle of honesty and from DEC-015. |
+| Status | Proposed |
+| Requirement Type | Quality attribute |
+| Needed By | Gate 3 – Before the controlled pilot |
+| What a Pass Shows | **Finite test.** It shows the result for the cases tested and makes no claim about all real interactions. Real use is watched, and failures found there are added to the tests. |
+| Source | Vision 18.3, 20.1; FRD FR-CASE-016, FR-WA-008, FR-WA-013, FR-NOTIFY-003, FR-NOTIFY-005, FR-ERROR-009 |
+| Dependencies | Whether a provider reports delivery is unknown. Open: OQ-004, OQ-053. |
 
 ### 4.3 Scalability
 
@@ -481,7 +520,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Category | Scalability |
 | Requirement | Administrative search and permitted message sending shall work at the volumes expected for the approved retention period. |
 | Rationale | Records accumulate until they are deleted. |
-| Measurement | Fill a test environment with artificial records for that period and repeat the admin timing test. Test messages only if WhatsApp is approved. |
+| Measurement | Fill a test environment with artificial records for that period and repeat the admin timing test. Test messages once WhatsApp access exists. |
 | Acceptance Criteria | T-04 is still met, and no message exceeds the provider's permitted rate. |
 | Verification Method | Volume test with artificial data |
 | Priority | **Could Have** (proposed). Volumes are likely to be small at first. |
@@ -489,7 +528,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement Type | Quality attribute |
 | Needed By | Gate 4 – Before public launch. Could Have. Volumes are small at first |
 | Source | Vision 19, 13.3; FRD FR-CASEADM-001, FR-WA-002, FR-RECORD-001 |
-| Dependencies | Retention periods; WhatsApp approval. Open: T-04, T-10, ND-17, OQ-004. |
+| Dependencies | Retention periods; WhatsApp access. Open: T-04, T-10, ND-17, OQ-004. |
 
 #### NFR-SCALE-005 — No expansion work in the first release
 
@@ -517,7 +556,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-SEC-001 |
 | Category | Security |
-| Requirement | Every administrative function and every citizen record shall be refused to anyone who is not signed in as the Super Admin, whichever way the request is made. |
+| Requirement | Every administrative function and every citizen record shall be refused to anyone who is not signed in as the Admin, whichever way the request is made. The one exception is the citizen's own Case File PDF, opened through a valid Case File link (NFR-SEC-013). |
 | Rationale | Hiding a page is not protection if its data can be requested directly. |
 | Measurement | List every administrative function and record access, and try each one without sign-in, with an ended session and with a changed record reference. |
 | Acceptance Criteria | Every attempt on the complete list is refused and reveals neither content nor the existence of a record. One exception fails the requirement. |
@@ -527,7 +566,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement Type | Quality attribute |
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
-| Source | Vision 13.2, 19.1; FRD FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-CASE-012, FR-RECORD-006 |
+| Source | Vision 13.2, 19.1; FRD FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-CASE-012, FR-RECORD-006, FR-NOTIFY-006 |
 | Dependencies | Security architecture (A11). Open: OQ-024. |
 
 #### NFR-SEC-002 — Prepared for roles without creating them
@@ -548,13 +587,13 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Source | Vision 13.2, 10; FRD FR-AUTH-006 |
 | Dependencies | Security architecture (A11). Open: OQ-024. |
 
-#### NFR-SEC-003 — Strong sign-in for the Super Admin
+#### NFR-SEC-003 — Strong sign-in for the Admin
 
 | Field | Description |
 |---|---|
 | NFR ID | NFR-SEC-003 |
 | Category | Security |
-| Requirement | Super Admin sign-in shall resist guessing and shall require the additional factor, if approved. |
+| Requirement | Admin sign-in shall resist guessing and shall require the additional factor, if approved. |
 | Rationale | One account gives access to everything, so its loss would be severe. |
 | Measurement | Try repeated wrong sign-ins, known leaked passwords and sign-in without the additional factor. |
 | Acceptance Criteria | Attempts are limited as set in T-13, leaked or default passwords are refused, and sign-in without the approved additional factor fails. |
@@ -565,7 +604,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
 | Source | Vision 13.2, 19.1; FRD FR-AUTH-001, FR-AUTH-002 |
-| Dependencies | ND-04 on the additional factor; recovery route. Open: T-13. |
+| Dependencies | ND-04 on the additional factor; recovery route (OQ-050). Open: T-13. |
 
 #### NFR-SEC-004 — Session protection
 
@@ -737,6 +776,25 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Source | Vision 19.5; FRD FR-ERROR-010, FR-ADMIN-009 |
 | Dependencies | Legal advice on reporting duties and times. Open: T-36, OQ-014. |
 
+#### NFR-SEC-013 — Protected Case File links
+
+| Field | Description |
+|---|---|
+| NFR ID | NFR-SEC-013 |
+| Category | Security |
+| Requirement | A Case File link shall open only the one PDF it was made for, shall not be guessable, and shall stop working when its approved validity period ends. |
+| Rationale | The PDF contains personal information, and an SMS can be forwarded or read on a shared phone. |
+| Measurement | Open valid, expired, changed, invented and withdrawn links. Use a valid link to try to reach other Case Files and administrative functions. |
+| Acceptance Criteria | Only a valid link shows content, and only its own PDF. Every other attempt shows neither content nor the existence of a Case File. One exception fails the requirement. |
+| Verification Method | Security test; inspection of the link design |
+| Priority | **Must Have** (proposed). Secure and time-limited links are confirmed by DEC-015. |
+| Status | Requiring Validation |
+| Requirement Type | Quality attribute |
+| Needed By | Gate 2 – Before real citizen data |
+| What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
+| Source | Vision 18.3, 19.1; FRD FR-NOTIFY-005, FR-NOTIFY-006, FR-AUTH-005, FR-CASE-012 |
+| Dependencies | Security architecture (A11). The access check is not decided. Open: T-41, OQ-054. |
+
 ### 4.5 Privacy and Data Protection
 
 #### NFR-PRIV-001 — Consent always decides
@@ -766,7 +824,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Category | Privacy and Data Protection |
 | Requirement | Each item of personal information that is stored or sent shall be on an approved list with its purpose. |
 | Rationale | Collecting only necessary information is a confirmed principle, and a list makes it checkable. |
-| Measurement | Compare what is stored, shown, logged and sent with the list, using test calls in which too much information is offered. |
+| Measurement | Compare what is stored, shown, logged and sent, including the Case File PDF and the SMS text, with the list, using test calls in which too much information is offered. |
 | Acceptance Criteria | Nothing outside the list is found in the complete check of stored fields or in the test calls. Identity numbers, bank details, passwords and one-time codes spoken in the test calls are not stored, shown, logged or sent. |
 | Verification Method | Inspection; test calls |
 | Priority | **Must Have** (proposed). Confirmed privacy principle. |
@@ -774,7 +832,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement Type | Functional or design constraint. Adds a complete check to a rule in the FRD |
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
-| Source | Vision 19.1; FRD FR-CONSENT-008, FR-NEED-003, FR-RECORD-009, FR-WA-010 |
+| Source | Vision 19.1; FRD FR-CONSENT-008, FR-NEED-003, FR-RECORD-009, FR-WA-010, FR-CASE-016 |
 | Dependencies | Approval of the list. Open: OQ-016, OQ-018. |
 
 #### NFR-PRIV-003 — Delete when the period ends
@@ -785,7 +843,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Category | Privacy and Data Protection |
 | Requirement | Information shall be removed from live storage when its approved period ends and from backups within the approved further period. |
 | Rationale | A retention rule has no value if old copies remain. |
-| Measurement | Create test records with ended periods and search live storage, logs, temporary storage and backups. |
+| Measurement | Create test records with ended periods and search live storage, logs, generated PDFs, temporary storage and backups. |
 | Acceptance Criteria | After T-15 the search finds no expired information, apart from items kept under an approved and recorded obligation. |
 | Verification Method | Test; periodic audit |
 | Priority | **Must Have** (proposed). Retention and deletion are confirmed principles; the periods are open. |
@@ -793,7 +851,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement Type | Quality attribute |
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
-| Source | Vision 19.4, 19.1; FRD FR-RECORD-008, FR-RECORD-016, FR-RECORD-017, FR-CONSENT-019 |
+| Source | Vision 19.4, 19.1; FRD FR-RECORD-008, FR-RECORD-016, FR-RECORD-017, FR-CONSENT-019, FR-CASE-016 |
 | Dependencies | Retention decisions; backup method. Open: T-15, OQ-007, OQ-042, OQ-044. |
 
 #### NFR-PRIV-004 — Answer data requests in time
@@ -805,7 +863,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Requirement | Each verified request for access, correction or deletion shall receive an outcome or explanation within the approved time. |
 | Rationale | A request without an answer gives the citizen no real control. |
 | Measurement | Time from a verified request to the recorded answer, for all requests. |
-| Acceptance Criteria | Every request is answered within T-16, and open requests nearing the limit are visible to the Super Admin. |
+| Acceptance Criteria | Every request is answered within T-16, and open requests nearing the limit are visible to the Admin. |
 | Verification Method | Monitoring; exercise with invented requests |
 | Priority | **Should Have** (proposed). The duty and time must be confirmed by legal review. |
 | Status | Requiring Validation |
@@ -839,7 +897,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-PRIV-006 |
 | Category | Privacy and Data Protection |
-| Requirement | A provider shall receive real citizen information only after its recording, retention, reuse, location and deletion terms have been checked and accepted. |
+| Requirement | A provider, including telephony, WhatsApp, SMS, AI and speech providers, shall receive real citizen information only after its recording, retention, reuse, location and deletion terms have been checked and accepted. |
 | Rationale | Calls pass through outside providers, and their terms differ. |
 | Measurement | Inspect the provider record and compare it with the contract and actual settings. |
 | Acceptance Criteria | No provider with a "not verified" item receives real citizen information. Every accepted risk has a date and reason. |
@@ -850,7 +908,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
 | Source | Vision 19.5, 25.2; FRD FR-RECORD-019, FR-RECORD-023, FR-CONSENT-020 |
-| Dependencies | Provider selection; legal review. Open: ND-13, OQ-021, OQ-045. |
+| Dependencies | Provider selection; legal review. The disclosure under NFR-PRIV-010 does not replace this check. Open: ND-13, OQ-045, OQ-053. |
 
 #### NFR-PRIV-007 — Extra protection for minors
 
@@ -907,7 +965,45 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Needed By | Gate 2 – Before real citizen data |
 | What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
 | Source | Vision 19.3; FRD FR-RECORD-004, FR-RECORD-012, FR-RECORD-013, FR-RECORD-014 |
-| Dependencies | Approved verification procedure. Open: OQ-008, OQ-043. |
+| Dependencies | Approved verification procedure. Access to a delivered Case File through a link is covered by NFR-SEC-013. Open: OQ-008, OQ-043. |
+
+#### NFR-PRIV-010 — Citizens know that AI and outside providers are involved
+
+| Field | Description |
+|---|---|
+| NFR ID | NFR-PRIV-010 |
+| Category | Privacy and Data Protection |
+| Requirement | Before a citizen is asked for personal circumstances, by phone or WhatsApp, they shall have been told that the assistant is automated, that outside providers may process their speech, and that their information is processed to help them. |
+| Rationale | Citizens cannot judge what to say if they do not know who or what receives it. |
+| Measurement | Check the opening of test calls and WhatsApp conversations in every offered language, including calls that are interrupted early. |
+| Acceptance Criteria | In every test conversation all three points come before the first question about personal circumstances. Test listeners can repeat them in their own words. |
+| Verification Method | Scripted conversation test; comprehension check with volunteers |
+| Priority | **Must Have** (proposed). The disclosure is confirmed by DEC-012. |
+| Status | Requiring Validation |
+| Requirement Type | Functional or design constraint |
+| Needed By | Gate 2 – Before real citizen data |
+| What a Pass Shows | **Finite test.** It shows the result for the cases tested and makes no claim about all real interactions. Real use is watched, and failures found there are added to the tests. |
+| Source | Vision 19.2; FRD FR-CALL-013, FR-CONSENT-001, FR-WA-011 |
+| Dependencies | Approved wording and legal review. Disclosure does not replace consent or the provider check in NFR-PRIV-006. Open: OQ-006, OQ-014. |
+
+#### NFR-PRIV-011 — Citizen information stays out of the scheme pipeline
+
+| Field | Description |
+|---|---|
+| NFR ID | NFR-PRIV-011 |
+| Category | Privacy and Data Protection |
+| Requirement | Information provided by citizens shall have no route into the Scheme Data Pipeline, its collected sources or the published catalogue. |
+| Rationale | Mixing the two would expose personal information and could change scheme facts on the basis of what a citizen said. |
+| Measurement | Place unique marker details in test calls, WhatsApp conversations and Case Files, then search every pipeline stage and the catalogue for them. |
+| Acceptance Criteria | No marker is found, and inspection shows no route from citizen information to the pipeline. One exception fails the requirement. |
+| Verification Method | Inspection of data flows; marker test |
+| Priority | **Must Have** (proposed). The separation is confirmed by DEC-010. |
+| Status | Confirmed |
+| Requirement Type | Functional or design constraint |
+| Needed By | Gate 1 – Before prototype development. The separation is designed in before building starts. The marker test follows when both parts exist |
+| What a Pass Shows | **Enforced control.** The control must apply in every case, and no exception is accepted. Inspection and the listed tests show that it works as tested, not that no unknown weakness exists. |
+| Source | Vision 9; FRD FR-PIPE-023, FR-RECORD-001, FR-CASE-003, FR-NEED-003 |
+| Dependencies | Data architecture (A09). Storage, retention and location are not decided. Open: OQ-007, OQ-045. |
 
 ### 4.6 AI Quality and Safety
 
@@ -1286,7 +1382,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | NFR ID | NFR-USE-003 |
 | Category | Usability and Accessibility |
 | Requirement | The admin website shall meet the approved accessibility reference for its main tasks. |
-| Rationale | The Super Admin and any later administrator should be able to work by keyboard, with enlarged text or with a screen reader. |
+| Rationale | The Admin and any later administrator should be able to work by keyboard, with enlarged text or with a screen reader. |
 | Measurement | Combine an automated check with a manual test of the main tasks. |
 | Acceptance Criteria | Every criterion of the approved reference is met or recorded as an exception with a reason. Automated results alone are not sufficient. |
 | Verification Method | Accessibility test |
@@ -1314,7 +1410,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Needed By | Gate 3 – Before the controlled pilot |
 | What a Pass Shows | **Finite test.** It shows the result for the cases tested and makes no claim about all real interactions. Real use is watched, and failures found there are added to the tests. |
 | Source | Vision 7.6, 8.2; FRD FR-VOICE-001, FR-CALL-001, FR-DISC-009 |
-| Dependencies | OQ-022 for sharing links. |
+| Dependencies | A Case File link needs internet access, so the key points are also given by voice (FR-NOTIFY-003). OQ-022, OQ-055 for sharing links. |
 
 #### NFR-USE-005 — Admin website on slow connections and small screens
 
@@ -1323,7 +1419,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | NFR ID | NFR-USE-005 |
 | Category | Usability and Accessibility |
 | Requirement | Viewing the operational overview and the administrative items that need attention shall work on a phone screen and on the approved slowest connection. |
-| Rationale | The Super Admin may need to check the system away from a computer. |
+| Rationale | The Admin may need to check the system away from a computer. |
 | Measurement | Carry out these tasks on a phone with a limited connection. |
 | Acceptance Criteria | The tasks can be completed at T-31, and no entry is lost when the connection drops. |
 | Verification Method | Test with a limited connection |
@@ -1341,7 +1437,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | NFR ID | NFR-USE-006 |
 | Category | Usability and Accessibility |
 | Requirement | Every error shown or spoken to a user shall state the effect and one possible next step in plain language. |
-| Rationale | Neither citizens nor the Super Admin can act on a technical code alone. |
+| Rationale | Neither citizens nor the Admin can act on a technical code alone. |
 | Measurement | Trigger each known error and compare the message with a checklist. |
 | Acceptance Criteria | Every message contains the effect and a next step. Citizen messages contain no technical detail. Entries already made are kept where possible. |
 | Verification Method | Error review; inspection of the message list |
@@ -1433,7 +1529,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-MAINT-005 |
 | Category | Maintainability and Extensibility |
-| Requirement | The Super Admin shall be able to add, change and publish a scheme that fits the supported structure without changing the program. |
+| Requirement | The Admin shall be able to add, change and publish a scheme that fits the supported structure without changing the program. |
 | Rationale | Scheme information changes often and must not wait for development. |
 | Measurement | Add several real schemes with different conditions through the admin website only. |
 | Acceptance Criteria | All are added, approved and used correctly by the assistant without a program change. Conditions that do not fit are recorded. |
@@ -1489,7 +1585,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-INTER-002 |
 | Category | Interoperability |
-| Requirement | Features specific to one telephony, speech, AI or messaging provider shall be kept in one identifiable part for each provider. |
+| Requirement | Features specific to one telephony, speech, AI, WhatsApp or SMS provider shall be kept in one identifiable part for each provider. |
 | Rationale | No provider is selected, and terms, prices or quality may change. |
 | Measurement | Connect a simulated replacement for each kind of provider. |
 | Acceptance Criteria | The replacement needs changes only in that provider's part and the settings. Features that would be lost are listed. |
@@ -1776,8 +1872,8 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-MON-002 |
 | Category | Monitoring and Observability |
-| Requirement | Errors, delay and use shall be shown separately for each telephony, speech, AI and messaging provider. |
-| Rationale | The Super Admin must know whether to correct the project or contact a provider. |
+| Requirement | Errors, delay and use shall be shown separately for each telephony, speech, AI, WhatsApp and SMS provider. |
+| Rationale | The Admin must know whether to correct the project or contact a provider. |
 | Measurement | Simulate an error and a slowdown for each provider. |
 | Acceptance Criteria | Each simulation appears under the correct provider within T-38. |
 | Verification Method | Failure-injection test |
@@ -1799,12 +1895,12 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Measurement | Review all alerts of a test or pilot period and count those that led to no action. |
 | Acceptance Criteria | Every kind of alert has a next step. Alerts that repeatedly lead to no action are corrected or removed. |
 | Verification Method | Review of alerts |
-| Priority | **Should Have** (proposed). Fits the capacity of a single Super Admin. |
+| Priority | **Should Have** (proposed). Fits the capacity of a single Admin. |
 | Status | Proposed |
 | Requirement Type | Operational requirement |
 | Needed By | Gate 4 – Before public launch. Alerts can be improved only after use. Failure detection is due at Gate 3 |
 | Source | Vision 25.2; FRD FR-ADMIN-006, FR-ADMIN-007, FR-PIPE-062 |
-| Dependencies | Available contact route for the Super Admin. Open: T-38, ND-12. |
+| Dependencies | Available contact route for the Admin. Open: T-38, ND-12. |
 
 #### NFR-MON-004 — Failed jobs and stale sources become visible
 
@@ -1812,7 +1908,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-MON-004 |
 | Category | Monitoring and Observability |
-| Requirement | A failed or stuck pipeline job and a source that can no longer be checked shall be reported without the Super Admin having to search for them. |
+| Requirement | A failed or stuck pipeline job and a source that can no longer be checked shall be reported without the Admin having to search for them. |
 | Rationale | Silent failure makes outdated information look current. |
 | Measurement | Cause each kind of job failure and make a test source unavailable. |
 | Acceptance Criteria | Each case is reported within T-38, and none is shown as successful. |
@@ -1925,7 +2021,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-OPS-005 |
 | Category | Deployment and Operations |
-| Requirement | The cost of telephony, speech, AI, messaging and hosting shall be visible for each period. A warning and an approved action shall apply before the budget limit is reached. |
+| Requirement | The cost of telephony, speech, AI, WhatsApp, SMS and hosting shall be visible for each period. A warning and an approved action shall apply before the budget limit is reached. |
 | Rationale | The project is financed by one person, and voice and AI costs rise with use or misuse. |
 | Measurement | Compare recorded use with provider bills and simulate reaching the warning level. |
 | Acceptance Criteria | The difference between estimate and bill is explained. The warning arrives before the limit in T-39, and the approved action works without cutting off calls in progress. |
@@ -1955,14 +2051,14 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Source | Vision 25.2, 23; FRD FR-CALL-001, FR-CALL-007 |
 | Dependencies | Telephony provider; approved limits. Open: T-05, T-39, ND-10. |
 
-#### NFR-OPS-007 — Operation when the Super Admin is absent
+#### NFR-OPS-007 — Operation when the Admin is absent
 
 | Field | Description |
 |---|---|
 | NFR ID | NFR-OPS-007 |
 | Category | Deployment and Operations |
-| Requirement | A written rule shall state what continues, what stops and what citizens hear when the Super Admin is unavailable. |
-| Rationale | The assistant does not need the Super Admin to answer calls, but one person does all administration, review and system operation. |
+| Requirement | A written rule shall state what continues, what stops and what citizens hear when the Admin is unavailable. |
+| Rationale | The assistant does not need the Admin to answer calls, but one person does all administration, review and system operation. |
 | Measurement | Simulate an absence of the approved length and follow the rule. |
 | Acceptance Criteria | Calls are handled, limited or declined as the rule states. Scheme information that becomes overdue is qualified. Access in an emergency follows ND-12. |
 | Verification Method | Exercise |
@@ -2017,7 +2113,7 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 |---|---|
 | NFR ID | NFR-LEGAL-003 |
 | Category | Legal and Regulatory Considerations |
-| Requirement | Before real use, the terms of each telephony, speech, AI and messaging provider shall be checked for public use, minors, data handling and required notices. |
+| Requirement | Before real use, the terms of each telephony, speech, AI, WhatsApp and SMS provider shall be checked for public use, minors, data handling and required notices. |
 | Rationale | A provider may restrict certain uses or require notices to callers. |
 | Measurement | Inspect the terms with a fixed checklist and record the version and date. |
 | Acceptance Criteria | Every provider in use has a completed checklist without an unresolved conflict. |
@@ -2026,8 +2122,8 @@ No Must Have in the Security, Privacy or Backup category is due later than Gate 
 | Status | Requiring Validation |
 | Requirement Type | Legal or regulatory requirement |
 | Needed By | Gate 2 – Before real citizen data |
-| Source | Vision 19.5, 13.4; FRD FR-RECORD-019, FR-WA-007 |
-| Dependencies | Provider selection. Open: OQ-004, OQ-010, OQ-045. |
+| Source | Vision 19.5, 13.4; FRD FR-RECORD-019, FR-WA-007, FR-NOTIFY-005 |
+| Dependencies | Provider selection. Open: OQ-004, OQ-010, OQ-045, OQ-053. |
 
 #### NFR-LEGAL-004 — Permission to use official material
 
@@ -2111,17 +2207,18 @@ No figure is proposed here unless the vision already names it as a proposal. Eac
 | T-38 | Time until a failure is noticed | Decide from operating hours and effect on citizens | Before the controlled pilot | NFR-MON-001, NFR-MON-002, NFR-MON-003, NFR-MON-004 |
 | T-39 | Budget limit and warning level | Project-owner decision (ND-10) | Before any paid use | NFR-OPS-005, NFR-OPS-006 |
 | T-40 | Time until a suspension, correction or rollback reaches callers | Project-owner decision, checked against what testing shows is achievable. The FRD expects a suspended scheme to leave guidance at once | Before the controlled pilot | NFR-DATA-007 |
+| T-41 | Validity period of a Case File link | Project-owner decision after a security and privacy review (OQ-054). No period is suggested | Before real citizen data | NFR-SEC-013 |
 
 ## 6. Decisions Requiring Project-Owner Approval
 
-The suggestions are starting points, not decisions. All 18 decisions remain open. The project owner will revisit them after the architecture work, which must therefore treat them as open and must not assume an answer. DEC-001 is a separate product decision. It changed the wording of ND-03, ND-08, ND-12 and ND-18 but answers none of them. If one of them is needed earlier, such as ND-10 before any paid use, the related activity waits.
+The suggestions are starting points, not decisions. ND-01 was settled when the project owner approved version 0.12 on 19 December 2026. The other 17 decisions remain open. DEC-007 to DEC-020 answer none of them. ND-04 now also names account recovery, which the draft had mentioned only as a suggestion. The project owner will revisit them after the architecture work, which must therefore treat them as open and must not assume an answer. DEC-001 is a separate product decision. It changed the wording of ND-03, ND-08, ND-12 and ND-18 but answers none of them. If one of them is needed earlier, such as ND-10 before any paid use, the related activity waits.
 
 | ID | Question | Why it matters | Suggestion | Needed | Used by |
 |---|---|---|---|---|---|
-| ND-01 | Approve, change or reject this draft | Nothing here is final until then. Formal audits of the FRD are still to be accepted by you. | Review after the FRD | Before architecture relies on it | Whole document |
+| ND-01 | Approve, change or reject this draft. **Settled on 19 December 2026: version 0.12 approved** | Nothing here is final until then. Formal audits of the FRD are still to be accepted by you. | Review after the FRD | Before architecture relies on it | Whole document |
 | ND-02 | How many citizens, calls and schemes are expected in the pilot? | It determines capacity, cost and test size. | Start with a small, named pilot group | Before capacity tests | NFR-SCALE-001 |
 | ND-03 | During which hours should the phone service work? | A percentage has no meaning without hours. The AI assistant is not tied to a person's working hours, but cost, monitoring and provider limits affect it. | Publish only the hours that can be paid for and monitored | Before the controlled pilot | NFR-REL-001 |
-| ND-04 | Must sign-in need a second proof, such as a code on your phone? | Your account opens everything. | Yes, with a safe recovery route | Before real citizen data | NFR-SEC-003 |
+| ND-04 | Must sign-in need a second proof, such as a code on your phone, and how do you regain access safely if you lose it? | Your account opens everything. | Yes, with a safe recovery route | Before real citizen data | NFR-SEC-003 |
 | ND-05 | Which accessibility reference applies to the website and the phone service? | Without one, "accessible" cannot be tested. | Decide after the legal review | Before the admin website is designed | NFR-VOICE-007, NFR-USE-003, NFR-LEGAL-005 |
 | ND-06 | Which security checklist applies, and will an outside person test it? | You should not be the only one checking your own work. | Use a published list, with an outside test before real citizen data is handled | Before real citizen data | NFR-SEC-008 |
 | ND-07 | Who prepares and checks the AI test questions, and what results are acceptable? | All AI quality targets depend on it. | Measure first, then decide; have answers checked by a second person | Before AI evaluation | NFR-AI-001, NFR-AI-003, NFR-AI-005, NFR-AI-006, NFR-AI-007, NFR-AI-009 |
@@ -2129,12 +2226,12 @@ The suggestions are starting points, not decisions. All 18 decisions remain open
 | ND-09 | How many environments are needed? | More environments cost time and money. | Test and live separated; add staging only when there is a reason | Before real citizen data | NFR-OPS-001 |
 | ND-10 | What is the monthly limit, and what happens when it is reached? | Voice and AI costs can rise quickly. | Set a limit, and stop new calls politely instead of cutting off current ones | Before any paid use | NFR-OPS-005, NFR-OPS-006 |
 | ND-11 | How much data may be lost, and how long may recovery take? | These are RPO and RTO. They determine backup effort and cost. | Decide separately for the catalogue and for citizen records | Before real citizen data | NFR-BACKUP-001, NFR-BACKUP-002, NFR-BACKUP-003, NFR-OPS-004 |
-| ND-12 | Who can administer the system if you are ill or unavailable? | The assistant may continue, but nobody could correct scheme information or react to a failure. | Name a trusted person or define a safe pause | Before the controlled pilot | NFR-MAINT-003, NFR-MON-003, NFR-OPS-007 |
+| ND-12 | Who can administer the system if you are ill or unavailable? | The assistant may continue, but nobody could correct scheme information or react to a failure. | Define a safe pause. Naming another person would add a human actor and would need a change to DEC-002 | Before the controlled pilot | NFR-MAINT-003, NFR-MON-003, NFR-OPS-007 |
 | ND-13 | In which locations may citizen data be stored or processed? | Provider choice and legal duties may depend on it. | Decide with the legal review | Before choosing providers | NFR-PRIV-006, NFR-BACKUP-003 |
 | ND-14 | Which interface formats and internal boundaries will be used? | This belongs to architecture. | Decide in A02 and A10 | During architecture | NFR-MAINT-001, NFR-INTER-001 |
 | ND-15 | How much effort should go into being able to change providers? | Full independence is expensive. | Keep provider-specific parts together; do not run two providers | During architecture | NFR-INTER-002 |
 | ND-16 | May real conversations be used to check quality? | It needs consent and a defined purpose. | Use invented conversations until this has been reviewed | Before the controlled pilot | NFR-PRIV-008, NFR-AI-010 |
-| ND-17 | What message volume is expected if WhatsApp is approved? | Provider limits and cost depend on it. | Decide together with OQ-004 | Before WhatsApp is used | NFR-SCALE-004 |
+| ND-17 | What message volume is expected on WhatsApp? | Provider limits and cost depend on it. | Decide together with OQ-004 | Before WhatsApp is used | NFR-SCALE-004 |
 | ND-18 | Must the admin website work on your phone and on a slow connection? | It affects design effort. | At least for the overview and items that need attention | Before the admin website is designed | NFR-USE-005 |
 
 ### 6.1 FRD questions that also block requirements here
@@ -2144,25 +2241,25 @@ The suggestions are starting points, not decisions. All 18 decisions remain open
 | OQ-001 | Scheme catalogue | NFR-PERF-004, NFR-SCALE-003, NFR-AI-003 |
 | OQ-002 | Speech capability | NFR-PERF-001, NFR-PERF-002, NFR-VOICE-001, NFR-VOICE-002, NFR-VOICE-004, NFR-VOICE-005 |
 | OQ-003 | Rajasthani varieties | NFR-VOICE-003 |
-| OQ-004 | WhatsApp readiness | NFR-SCALE-004, NFR-LEGAL-003 |
-| OQ-006 | Consent wording and mechanism | NFR-PRIV-001 |
-| OQ-007 | Retention periods | NFR-SEC-010, NFR-PRIV-003, NFR-BACKUP-004 |
+| OQ-004 | WhatsApp readiness | NFR-REL-008, NFR-SCALE-004, NFR-LEGAL-003 |
+| OQ-006 | Consent wording and mechanism | NFR-PRIV-001, NFR-PRIV-010 |
+| OQ-007 | Retention periods | NFR-SEC-010, NFR-PRIV-003, NFR-PRIV-011, NFR-BACKUP-004 |
 | OQ-008 | Caller recognition and verification | NFR-PRIV-009 |
 | OQ-010 | Phone number and charges | NFR-LEGAL-003 |
 | OQ-012 | Reverification policy | NFR-DATA-003 |
 | OQ-013 | Numerical targets | NFR-AI-001, NFR-AI-010 |
-| OQ-014 | Legal and privacy review | NFR-SEC-012, NFR-PRIV-001, NFR-VOICE-007, NFR-USE-003, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-005 |
+| OQ-014 | Legal and privacy review | NFR-SEC-012, NFR-PRIV-001, NFR-PRIV-010, NFR-VOICE-007, NFR-USE-003, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-005 |
 | OQ-016 | Case File contents | NFR-PRIV-002 |
 | OQ-017 | Assistance record and Case File | NFR-REL-006 |
 | OQ-018 | Information about another person or a child | NFR-PRIV-002, NFR-PRIV-007 |
-| OQ-021 | Automated assistant and provider disclosure | NFR-PRIV-006 |
+| OQ-021 | Automated assistant and provider disclosure. Resolved at product level by DEC-012 | NFR-PRIV-010 |
 | OQ-022 | Sharing links on a voice call | NFR-USE-004 |
 | OQ-024 | Managing authorized user access | NFR-SEC-001, NFR-SEC-002 |
 | OQ-025 | Rajasthani without a validated variety | NFR-VOICE-003 |
 | OQ-026 | Availability of the phone assistant | NFR-REL-001, NFR-REL-004, NFR-SCALE-002 |
 | OQ-028 | Conversation limits | NFR-PERF-003, NFR-REL-002, NFR-VOICE-006, NFR-MAINT-004 |
 | OQ-029 | Approval of the Scheme Data Pipeline | NFR-DATA-006 |
-| OQ-030 | Automated retrieval | NFR-INTER-003, NFR-LEGAL-004 |
+| OQ-030 | Official sources and automated access | NFR-INTER-003, NFR-LEGAL-004 |
 | OQ-031 | Formats and extraction quality | NFR-PERF-007, NFR-SEC-011, NFR-DATA-004 |
 | OQ-032 | Publication conditions | NFR-MAINT-005, NFR-DATA-002 |
 | OQ-034 | Change checks and doubtful information | NFR-DATA-003, NFR-MON-004 |
@@ -2174,9 +2271,14 @@ The suggestions are starting points, not decisions. All 18 decisions remain open
 | OQ-042 | Effects of withdrawal | NFR-PRIV-003, NFR-BACKUP-004 |
 | OQ-043 | Representatives and sensitive information | NFR-PRIV-009 |
 | OQ-044 | Temporary audio, transcripts and logs | NFR-PRIV-003, NFR-PRIV-005, NFR-MON-005 |
-| OQ-045 | Provider data handling | NFR-SEC-005, NFR-SEC-006, NFR-PRIV-005, NFR-PRIV-006, NFR-LEGAL-003 |
+| OQ-045 | Provider data handling | NFR-SEC-005, NFR-SEC-006, NFR-PRIV-005, NFR-PRIV-006, NFR-PRIV-011, NFR-LEGAL-003 |
 | OQ-046 | Citizen data requests | NFR-PRIV-004 |
 | OQ-048 | Scheme status definitions | NFR-DATA-007 |
+| OQ-050 | Recovery of the Admin's access | NFR-SEC-003 |
+| OQ-052 | WhatsApp conversations | No requirement for the open details yet; see Section 9.5 |
+| OQ-053 | SMS provider | NFR-REL-008, NFR-PRIV-006, NFR-LEGAL-003 |
+| OQ-054 | Case File link security | NFR-SEC-013 |
+| OQ-055 | Case File delivery in special cases | NFR-USE-004 |
 
 ## 7. Assumptions, Dependencies and Gaps
 
@@ -2184,14 +2286,14 @@ The suggestions are starting points, not decisions. All 18 decisions remain open
 
 | Assumption | If it is wrong |
 |---|---|
-| The FRD scope stays broadly as in version 1.4 | Affected requirements must be reviewed |
-| The pilot is small and one Super Admin administers the system | Capacity, monitoring and continuity need new targets |
-| Outside providers will be used for telephony, speech and AI (vision constraint) | Provider requirements change |
+| The FRD scope stays broadly as in version 1.13 | Affected requirements must be reviewed |
+| The pilot is small and one Admin administers the system | Capacity, monitoring and continuity need new targets |
+| Outside providers will be used for telephony, speech, AI, WhatsApp and SMS (vision constraint) | Provider requirements change |
 | Test speakers and volunteers can be found, including native speakers of each variety | Language quality cannot be shown, and the language cannot be offered |
 
 ### 7.2 External dependencies
 
-Telephony, speech, AI, messaging and hosting providers (none selected); official sources and their conditions; a qualified legal and privacy reviewer; native speakers and volunteers; an approved scheme catalogue.
+Telephony, speech, AI, WhatsApp, SMS and hosting providers (none selected); official sources and their conditions; a qualified legal and privacy reviewer; native speakers and volunteers; an approved scheme catalogue.
 
 ### 7.3 Security and privacy gaps
 
@@ -2200,11 +2302,12 @@ Telephony, speech, AI, messaging and hosting providers (none selected); official
 | No rule for minors, guardians or minors calling alone | No identifying information about a minor may be stored | OQ-018, OQ-040, OQ-041 |
 | No verification procedure | Earlier records cannot be used on a call | OQ-008, OQ-043 |
 | No retention or deletion periods, including backups | Deletion cannot be tested | T-15, T-35 |
-| Consent wording and evidence not approved | No optional record may be kept | OQ-006 |
+| Disclosure and consent wording and consent evidence not approved | No optional record may be kept | OQ-006 |
+| Design and validity period of the Case File link undefined | No link may be sent to a real citizen | T-41, OQ-054 |
 | Provider handling of audio and text unknown | No provider may receive real citizen information | OQ-045, ND-13 |
-| Recovery of the Super Admin account undefined | Loss of the account could block the service or open it to others | ND-04 |
+| Recovery of the Admin account undefined | Loss of the account could block administration or open the system to others | ND-04, OQ-050 |
 | No incident procedure or confirmed reporting duties | An incident could be handled too late | T-36 |
-| One person controls, reviews and approves everything | Mistakes or misuse may not be noticed by anyone else | OQ-033, ND-12 |
+| One person controls, reviews and approves everything | Mistakes or misuse may not be noticed by anyone else | OQ-033 (decided by DEC-019: compensating safeguards instead of a second approver), ND-12 |
 | Security architecture not started | Security methods cannot yet be inspected | A11 |
 
 ## 8. Matters for Legal Review
@@ -2217,7 +2320,7 @@ Telephony, speech, AI, messaging and hosting providers (none selected); official
 | Children's data | Verifiable parental consent is reported as required, with exemptions for certain bodies such as educational institutions ([AZB](https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/), [Mondaq](https://www.mondaq.com/regulatory-update-notification-of-the-digital-personal-data-protection-rules-2025/1713500)) | Who counts as a child, what consent is valid by phone, and does any exemption apply? None should be assumed |
 | Cybersecurity incidents | CERT-In directions of April 2022 are reported to require certain incidents to be reported within six hours and logs to be kept for 180 days ([Linklaters](https://www.linklaters.com/en/insights/blogs/digilinks/2022/may/india-new-and-onerous-cyber-security-framework-and-breach-reporting-obligations), [Nishith Desai](https://nishithdesai.com/research-and-articles/hotline/technology-law-analysis/cyber-security-india-revamps-rules-on-mandatory-incident-reporting-allied-compliances-5507)) | Do they apply, are they current, and how do they fit with short log retention? |
 | Accessibility | Reports differ on whether the disability-rights rules and the standard IS 17802 bind private websites. Draft changes were reported in 2026 ([AZB](https://www.azbpartners.com/bank/bridging-the-digital-divide-indias-evolving-accessibility-framework/), [Law.asia](https://law.asia/india-digital-accessibility-rules/)) | Which duties apply to the website and to a phone service? |
-| Telecommunications and messaging | Not researched | Which rules apply to the number, an AI-operated service, recording and WhatsApp messages? |
+| Telecommunications and messaging | Not researched | Which rules apply to the number, an AI-operated service, recording, WhatsApp messages and SMS? |
 | Official material | Not researched | May documents be collected automatically, kept and quoted? |
 | Government data handling and AI | Not researched. No government partnership is assumed | Do any duties apply without a partnership? Are there duties to disclose AI use? |
 
@@ -2240,37 +2343,41 @@ Workflows are derived from shared functional requirements. The architecture area
 | NFR-PERF-007 | FR-PIPE-018, FR-PIPE-063 | WF-19, WF-26 | A04, A05, A09 |
 | NFR-REL-001 | FR-CALL-001, FR-CALL-002 | WF-01 | A02, A05, A12 |
 | NFR-REL-002 | FR-ERROR-001, FR-ERROR-003, FR-CALL-012 | WF-34 | A02, A05, A12 |
-| NFR-REL-003 | FR-PIPE-059, FR-PIPE-060, FR-RECORD-020, FR-NOTIFY-004 | WF-16, WF-26, WF-30 | A02, A05, A12 |
+| NFR-REL-003 | FR-PIPE-059, FR-PIPE-060, FR-RECORD-020, FR-NOTIFY-004, FR-NOTIFY-005 | WF-16, WF-26, WF-30, WF-35 | A02, A05, A12 |
 | NFR-REL-004 | FR-ERROR-001, FR-CALL-002, FR-CALL-012 | WF-01, WF-34 | A02, A05, A12 |
 | NFR-REL-005 | FR-RECORD-001, FR-CASE-010, FR-PIPE-061, FR-ERROR-008 | WF-01, WF-02, WF-10, WF-26 | A02, A05, A12 |
 | NFR-REL-006 | FR-CASE-002, FR-PIPE-053, FR-PIPE-054, FR-CONSENT-003 | WF-10, WF-15, WF-22, WF-25 | A02, A05, A12 |
 | NFR-REL-007 | FR-PIPE-061, FR-ADMIN-001, FR-CALL-010 | WF-01, WF-14, WF-26 | A02, A05, A12 |
+| NFR-REL-008 | FR-CASE-016, FR-WA-008, FR-WA-013, FR-NOTIFY-003, FR-NOTIFY-005, FR-ERROR-009 | WF-16, WF-35 | A02, A05, A12 |
 | NFR-SCALE-001 | FR-CALL-001, FR-VOICE-001 | WF-01 | A02, A09, A12 |
 | NFR-SCALE-002 | FR-CALL-002, FR-ERROR-001 | WF-01 | A02, A09, A12 |
 | NFR-SCALE-003 | FR-DISC-001, FR-PIPE-050, FR-SCHEME-011 | WF-05, WF-12, WF-22 | A02, A09, A12 |
 | NFR-SCALE-004 | FR-CASEADM-001, FR-WA-002, FR-RECORD-001 | WF-01, WF-14, WF-16 | A02, A09, A12 |
 | NFR-SCALE-005 | FR-NEED-005 | WF-04 | A02, A09, A12 |
-| NFR-SEC-001 | FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-CASE-012, FR-RECORD-006 | WF-14, WF-29 | A11 |
+| NFR-SEC-001 | FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-CASE-012, FR-RECORD-006, FR-NOTIFY-006 | WF-14, WF-29, WF-35 | A11 |
 | NFR-SEC-002 | FR-AUTH-006 | — | A11 |
 | NFR-SEC-003 | FR-AUTH-001, FR-AUTH-002 | WF-14 | A11 |
 | NFR-SEC-004 | FR-AUTH-003, FR-AUTH-004 | — | A11 |
 | NFR-SEC-005 | FR-AUTH-001, FR-RECORD-019 | WF-14, WF-30 | A11 |
-| NFR-SEC-006 | FR-RECORD-001, FR-CASE-001, FR-RECORD-016 | WF-01, WF-10 | A11 |
+| NFR-SEC-006 | FR-RECORD-001, FR-CASE-001, FR-RECORD-016 | WF-01, WF-10, WF-35 | A11 |
 | NFR-SEC-007 | FR-AUTH-001 | WF-14 | A11 |
 | NFR-SEC-008 | FR-AUTH-005, FR-RECORD-009, FR-SCHEME-001 | WF-12, WF-14 | A11 |
 | NFR-SEC-009 | FR-PIPE-020, FR-PIPE-052, FR-VOICE-011, FR-RECORD-014 | WF-19, WF-22, WF-29 | A11 |
 | NFR-SEC-010 | FR-ADMIN-008, FR-PIPE-054, FR-PIPE-057, FR-RECORD-015 | WF-22, WF-25, WF-29 | A11 |
 | NFR-SEC-011 | FR-PIPE-005, FR-PIPE-006, FR-PIPE-010 | WF-18 | A11 |
 | NFR-SEC-012 | FR-ERROR-010, FR-ADMIN-009 | WF-27, WF-30 | A11 |
+| NFR-SEC-013 | FR-NOTIFY-005, FR-NOTIFY-006, FR-AUTH-005, FR-CASE-012 | WF-14, WF-29, WF-35 | A11 |
 | NFR-PRIV-001 | FR-CONSENT-002, FR-CONSENT-003, FR-CONSENT-017 | WF-15, WF-27, WF-28 | A09, A11 |
-| NFR-PRIV-002 | FR-CONSENT-008, FR-NEED-003, FR-RECORD-009, FR-WA-010 | WF-04, WF-14, WF-15, WF-16 | A09, A11 |
-| NFR-PRIV-003 | FR-RECORD-008, FR-RECORD-016, FR-RECORD-017, FR-CONSENT-019 | WF-15, WF-27, WF-30 | A09, A11 |
+| NFR-PRIV-002 | FR-CONSENT-008, FR-NEED-003, FR-RECORD-009, FR-WA-010, FR-CASE-016 | WF-04, WF-14, WF-15, WF-16, WF-35 | A09, A11 |
+| NFR-PRIV-003 | FR-RECORD-008, FR-RECORD-016, FR-RECORD-017, FR-CONSENT-019, FR-CASE-016 | WF-15, WF-16, WF-27, WF-30, WF-35 | A09, A11 |
 | NFR-PRIV-004 | FR-RECORD-020, FR-RECORD-021, FR-RECORD-022 | WF-30 | A09, A11 |
 | NFR-PRIV-005 | FR-RECORD-010, FR-RECORD-016, FR-RECORD-017 | — | A09, A11 |
 | NFR-PRIV-006 | FR-RECORD-019, FR-RECORD-023, FR-CONSENT-020 | WF-27, WF-30 | A09, A11 |
 | NFR-PRIV-007 | FR-CONSENT-010, FR-CONSENT-011, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-015 | WF-28 | A09, A11 |
 | NFR-PRIV-008 | FR-RECORD-018 | — | A09, A11 |
 | NFR-PRIV-009 | FR-RECORD-004, FR-RECORD-012, FR-RECORD-013, FR-RECORD-014 | WF-02, WF-29 | A09, A11 |
+| NFR-PRIV-010 | FR-CALL-013, FR-CONSENT-001, FR-WA-011 | WF-01, WF-15, WF-16 | A09, A11 |
+| NFR-PRIV-011 | FR-PIPE-023, FR-RECORD-001, FR-CASE-003, FR-NEED-003 | WF-01, WF-04, WF-10, WF-19 | A09, A11 |
 | NFR-AI-001 | FR-BENEFIT-002, FR-DOC-001, FR-APPLY-004, FR-PIPE-050 | WF-07, WF-08, WF-09, WF-22, WF-33 | A06, A08 |
 | NFR-AI-002 | FR-SOURCE-005, FR-PIPE-038, FR-PIPE-050, FR-DISC-009 | WF-05, WF-13, WF-19, WF-22 | A06, A08 |
 | NFR-AI-003 | FR-DISC-001, FR-DISC-006, FR-NEED-002 | WF-04, WF-05, WF-34 | A06, A08 |
@@ -2329,32 +2436,32 @@ Workflows are derived from shared functional requirements. The architecture area
 | NFR-OPS-007 | FR-CALL-002, FR-PIPE-064 | WF-01, WF-26 | A12 |
 | NFR-LEGAL-001 | FR-CONSENT-001, FR-RECORD-001, FR-RECORD-019 | WF-01, WF-15, WF-30 | A11 |
 | NFR-LEGAL-002 | FR-CONSENT-001, FR-RECORD-021 | WF-15, WF-30 | A11 |
-| NFR-LEGAL-003 | FR-RECORD-019, FR-WA-007 | WF-16, WF-30 | A11 |
+| NFR-LEGAL-003 | FR-RECORD-019, FR-WA-007, FR-NOTIFY-005 | WF-16, WF-30, WF-35 | A11 |
 | NFR-LEGAL-004 | FR-PIPE-006, FR-PIPE-007, FR-PIPE-009 | WF-17, WF-18 | A11 |
 | NFR-LEGAL-005 | FR-CALL-001, FR-ADMIN-001 | WF-01, WF-14 | A11 |
 
-### 9.2 By workflow (substitute for user journeys)
+### 9.2 By workflow
 
 | Workflow | Name | Directly related NFRs |
 |---|---|---|
-| WF-01 | First-time citizen call | NFR-PERF-001, NFR-PERF-002, NFR-PERF-006, NFR-REL-001, NFR-REL-004, NFR-REL-005, NFR-REL-007, NFR-SCALE-001, NFR-SCALE-002, NFR-SCALE-004, NFR-SEC-006, NFR-AI-004, NFR-AI-011, NFR-VOICE-001, NFR-VOICE-004, NFR-VOICE-005, NFR-USE-001, NFR-USE-004, NFR-USE-006, NFR-MAINT-001, NFR-INTER-002, NFR-BACKUP-001, NFR-MON-001, NFR-OPS-005, NFR-OPS-006, NFR-OPS-007, NFR-LEGAL-001, NFR-LEGAL-005 |
+| WF-01 | First-time citizen call | NFR-PERF-001, NFR-PERF-002, NFR-PERF-006, NFR-REL-001, NFR-REL-004, NFR-REL-005, NFR-REL-007, NFR-SCALE-001, NFR-SCALE-002, NFR-SCALE-004, NFR-SEC-006, NFR-PRIV-010, NFR-PRIV-011, NFR-AI-004, NFR-AI-011, NFR-VOICE-001, NFR-VOICE-004, NFR-VOICE-005, NFR-USE-001, NFR-USE-004, NFR-USE-006, NFR-MAINT-001, NFR-INTER-002, NFR-BACKUP-001, NFR-MON-001, NFR-OPS-005, NFR-OPS-006, NFR-OPS-007, NFR-LEGAL-001, NFR-LEGAL-005 |
 | WF-02 | Returning citizen | NFR-REL-005, NFR-PRIV-009, NFR-USE-006, NFR-OPS-004 |
 | WF-03 | Language selection and switching | NFR-AI-006, NFR-VOICE-001, NFR-VOICE-003, NFR-VOICE-006, NFR-VOICE-007, NFR-MAINT-006 |
-| WF-04 | Citizen requirement identification | NFR-SCALE-005, NFR-PRIV-002, NFR-AI-003, NFR-AI-007, NFR-VOICE-002, NFR-VOICE-005, NFR-VOICE-007, NFR-USE-001, NFR-MAINT-006 |
+| WF-04 | Citizen requirement identification | NFR-SCALE-005, NFR-PRIV-002, NFR-PRIV-011, NFR-AI-003, NFR-AI-007, NFR-VOICE-002, NFR-VOICE-005, NFR-VOICE-007, NFR-USE-001, NFR-MAINT-006 |
 | WF-05 | Scheme discovery | NFR-PERF-004, NFR-SCALE-003, NFR-AI-002, NFR-AI-003, NFR-AI-004, NFR-AI-007, NFR-AI-009, NFR-USE-002, NFR-USE-004 |
 | WF-06 | Eligibility guidance | NFR-AI-004, NFR-AI-005, NFR-AI-007, NFR-AI-009, NFR-VOICE-002, NFR-MAINT-002 |
 | WF-07 | Benefits guidance | NFR-AI-001 |
 | WF-08 | Required-document guidance | NFR-AI-001 |
 | WF-09 | Application procedure guidance | NFR-AI-001, NFR-AI-004, NFR-INTER-003 |
-| WF-10 | Case File creation and update | NFR-REL-005, NFR-REL-006, NFR-SEC-006, NFR-USE-006, NFR-OPS-004 |
+| WF-10 | Case File creation and update | NFR-REL-005, NFR-REL-006, NFR-SEC-006, NFR-PRIV-011, NFR-USE-006, NFR-OPS-004 |
 | WF-12 | Admin scheme creation and update | NFR-PERF-005, NFR-SCALE-003, NFR-SEC-008, NFR-USE-003, NFR-MAINT-005, NFR-INTER-004, NFR-DATA-001, NFR-DATA-002, NFR-DATA-007 |
 | WF-13 | Admin source verification | NFR-AI-002, NFR-AI-010, NFR-MAINT-004, NFR-DATA-003, NFR-DATA-006 |
-| WF-14 | Admin review of assistance records | NFR-PERF-005, NFR-REL-007, NFR-SCALE-004, NFR-SEC-001, NFR-SEC-003, NFR-SEC-005, NFR-SEC-007, NFR-SEC-008, NFR-PRIV-002, NFR-AI-010, NFR-USE-003, NFR-USE-005, NFR-MAINT-001, NFR-MAINT-002, NFR-MAINT-003, NFR-MON-001, NFR-MON-003, NFR-OPS-005, NFR-LEGAL-005 |
-| WF-15 | Consent and refusal | NFR-REL-006, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-003, NFR-MAINT-002, NFR-BACKUP-001, NFR-BACKUP-003, NFR-BACKUP-004, NFR-OPS-002, NFR-LEGAL-001, NFR-LEGAL-002 |
-| WF-16 | WhatsApp summary | NFR-REL-003, NFR-SCALE-004, NFR-PRIV-002, NFR-LEGAL-003 |
+| WF-14 | Admin review of assistance records | NFR-PERF-005, NFR-REL-007, NFR-SCALE-004, NFR-SEC-001, NFR-SEC-003, NFR-SEC-005, NFR-SEC-007, NFR-SEC-008, NFR-SEC-013, NFR-PRIV-002, NFR-AI-010, NFR-USE-003, NFR-USE-005, NFR-MAINT-001, NFR-MAINT-002, NFR-MAINT-003, NFR-MON-001, NFR-MON-003, NFR-OPS-005, NFR-LEGAL-005 |
+| WF-15 | Consent and refusal | NFR-REL-006, NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-003, NFR-PRIV-010, NFR-MAINT-002, NFR-BACKUP-001, NFR-BACKUP-003, NFR-BACKUP-004, NFR-OPS-002, NFR-LEGAL-001, NFR-LEGAL-002 |
+| WF-16 | WhatsApp conversation and summary | NFR-REL-003, NFR-REL-008, NFR-SCALE-004, NFR-PRIV-002, NFR-PRIV-003, NFR-PRIV-010, NFR-LEGAL-003 |
 | WF-17 | Registering a new source | NFR-LEGAL-004 |
 | WF-18 | Collecting an official document | NFR-SEC-011, NFR-INTER-003, NFR-DATA-004, NFR-LEGAL-004 |
-| WF-19 | Extracting and structuring information | NFR-PERF-006, NFR-PERF-007, NFR-SEC-009, NFR-AI-002, NFR-AI-004, NFR-MAINT-005, NFR-DATA-001, NFR-DATA-006 |
+| WF-19 | Extracting and structuring information | NFR-PERF-006, NFR-PERF-007, NFR-SEC-009, NFR-PRIV-011, NFR-AI-002, NFR-AI-004, NFR-MAINT-005, NFR-DATA-001, NFR-DATA-006 |
 | WF-20 | Validating a draft | NFR-DATA-002, NFR-DATA-004 |
 | WF-21 | Reviewing and correcting a draft | NFR-DATA-001 |
 | WF-22 | Approving and publishing a scheme | NFR-PERF-004, NFR-REL-006, NFR-SCALE-003, NFR-SEC-009, NFR-SEC-010, NFR-AI-001, NFR-AI-002, NFR-AI-009, NFR-MAINT-001, NFR-MAINT-002, NFR-MAINT-005, NFR-INTER-001, NFR-INTER-004, NFR-DATA-005, NFR-DATA-006, NFR-DATA-007, NFR-BACKUP-001, NFR-BACKUP-002, NFR-OPS-001, NFR-OPS-002, NFR-OPS-004 |
@@ -2364,12 +2471,13 @@ Workflows are derived from shared functional requirements. The architecture area
 | WF-26 | Handling a failed or interrupted job | NFR-PERF-006, NFR-PERF-007, NFR-REL-003, NFR-REL-005, NFR-REL-007, NFR-MAINT-003, NFR-DATA-003, NFR-MON-003, NFR-MON-004, NFR-OPS-007 |
 | WF-27 | Withdrawing consent | NFR-SEC-012, NFR-PRIV-001, NFR-PRIV-003, NFR-PRIV-006, NFR-MAINT-002, NFR-BACKUP-003, NFR-BACKUP-004, NFR-OPS-002 |
 | WF-28 | Parent, guardian or other person calling about a minor | NFR-PRIV-001, NFR-PRIV-007 |
-| WF-29 | Verifying a caller before Case File retrieval | NFR-SEC-001, NFR-SEC-009, NFR-SEC-010, NFR-PRIV-009 |
+| WF-29 | Verifying a caller before Case File retrieval | NFR-SEC-001, NFR-SEC-009, NFR-SEC-010, NFR-SEC-013, NFR-PRIV-009 |
 | WF-30 | Handling a citizen's data request | NFR-REL-003, NFR-SEC-005, NFR-SEC-012, NFR-PRIV-003, NFR-PRIV-004, NFR-PRIV-006, NFR-INTER-002, NFR-BACKUP-003, NFR-BACKUP-004, NFR-MON-002, NFR-MON-005, NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-003 |
 | WF-31 | Suspending, withdrawing and restoring a scheme | NFR-DATA-007 |
 | WF-32 | Handling a partly confirmed scheme | NFR-DATA-007, NFR-MON-004 |
 | WF-33 | Moving to a new application period or academic year | NFR-AI-001, NFR-DATA-003 |
 | WF-34 | When the assistant cannot answer reliably | NFR-PERF-001, NFR-PERF-003, NFR-REL-002, NFR-REL-004, NFR-AI-003, NFR-AI-005, NFR-AI-007, NFR-AI-010, NFR-AI-011, NFR-VOICE-001, NFR-VOICE-005, NFR-VOICE-007, NFR-USE-001, NFR-USE-006 |
+| WF-35 | Case File delivery | NFR-REL-003, NFR-REL-008, NFR-SEC-001, NFR-SEC-006, NFR-SEC-013, NFR-PRIV-002, NFR-PRIV-003, NFR-LEGAL-003 |
 
 ### 9.3 By functional area
 
@@ -2377,7 +2485,7 @@ Coverage counts only direct references. Most functional requirements need no qua
 
 | FRD area | Requirements | Referenced here | Related NFR categories |
 |---|---|---|---|
-| FR-CALL | 15 | 11 | Performance, Availability and Reliability, Scalability, AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Maintainability and Extensibility, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
+| FR-CALL | 15 | 12 | Performance, Availability and Reliability, Scalability, Privacy and Data Protection, AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Maintainability and Extensibility, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
 | FR-VOICE | 11 | 8 | Performance, Scalability, Security, AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Maintainability and Extensibility, Interoperability |
 | FR-LANG | 11 | 10 | AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Maintainability and Extensibility |
 | FR-NEED | 6 | 3 | Scalability, Privacy and Data Protection, AI Quality and Safety, Maintainability and Extensibility |
@@ -2388,25 +2496,28 @@ Coverage counts only direct references. Most functional requirements need no qua
 | FR-APPLY | 8 | 2 | AI Quality and Safety, Interoperability |
 | FR-SOURCE | 10 | 4 | AI Quality and Safety, Data Quality and Traceability, Monitoring and Observability |
 | FR-VERIFY | 9 | 2 | Maintainability and Extensibility, Data Quality and Traceability |
-| FR-CASE | 14 active, 1 withdrawn | 4 | Availability and Reliability, Security, Deployment and Operations |
+| FR-CASE | 15 active, 1 withdrawn | 6 | Availability and Reliability, Security, Privacy and Data Protection, Deployment and Operations |
 | FR-RECORD | 23 | 19 | Availability and Reliability, Scalability, Security, Privacy and Data Protection, AI Quality and Safety, Interoperability, Backup and Disaster Recovery, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
 | FR-HUMAN | 0 active, 10 withdrawn | — | Withdrawn by DEC-001 |
-| FR-WA | 10 | 3 | Scalability, Privacy and Data Protection, Legal and Regulatory Considerations |
+| FR-WA | 13 | 6 | Availability and Reliability, Scalability, Privacy and Data Protection, Legal and Regulatory Considerations |
 | FR-AUTH | 6 | 6 | Security, Maintainability and Extensibility |
 | FR-ADMIN | 8 active, 1 withdrawn | 5 | Performance, Availability and Reliability, Security, Usability and Accessibility, Maintainability and Extensibility, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
 | FR-SCHEME | 23 | 10 | Performance, Scalability, Security, AI Quality and Safety, Usability and Accessibility, Maintainability and Extensibility, Interoperability, Data Quality and Traceability |
 | FR-CASEADM | 3 active, 3 withdrawn | 2 | Performance, Scalability, Usability and Accessibility |
 | FR-CONSENT | 21 | 12 | Availability and Reliability, Privacy and Data Protection, Maintainability and Extensibility, Backup and Disaster Recovery, Deployment and Operations, Legal and Regulatory Considerations |
-| FR-NOTIFY | 2 active, 2 withdrawn | 1 | Availability and Reliability |
-| FR-ERROR | 10 | 7 | Performance, Availability and Reliability, Scalability, Security, AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Interoperability, Backup and Disaster Recovery, Monitoring and Observability, Deployment and Operations |
-| FR-PIPE | 67 | 33 | Performance, Availability and Reliability, Scalability, Security, AI Quality and Safety, Maintainability and Extensibility, Interoperability, Data Quality and Traceability, Backup and Disaster Recovery, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
+| FR-NOTIFY | 4 active, 2 withdrawn | 4 | Availability and Reliability, Security, Legal and Regulatory Considerations |
+| FR-ERROR | 10 | 8 | Performance, Availability and Reliability, Scalability, Security, AI Quality and Safety, Voice and Language Quality, Usability and Accessibility, Interoperability, Backup and Disaster Recovery, Monitoring and Observability, Deployment and Operations |
+| FR-PIPE | 68 | 33 | Performance, Availability and Reliability, Scalability, Security, Privacy and Data Protection, AI Quality and Safety, Maintainability and Extensibility, Interoperability, Data Quality and Traceability, Backup and Disaster Recovery, Monitoring and Observability, Deployment and Operations, Legal and Regulatory Considerations |
 
 ### 9.4 Security, privacy and operational constraints
 
 | Source | Covered by |
 |---|---|
-| Vision 17 AI-operated service, DEC-001 | NFR-AI-002, NFR-AI-004, NFR-AI-007, NFR-AI-011, NFR-REL-001, NFR-REL-004, NFR-OPS-007 |
+| Vision 17 AI-operated service, DEC-001, DEC-013 | NFR-AI-002, NFR-AI-004, NFR-AI-007, NFR-AI-011, NFR-REL-001, NFR-REL-004, NFR-OPS-007 |
 | Vision 19.1 privacy principles | NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-003, NFR-SEC-001, NFR-SEC-006, NFR-SEC-010 |
+| Vision 9 separate information domains, DEC-010 | NFR-PRIV-011, NFR-DATA-006 |
+| Vision 18.3 Case File delivery, DEC-014, DEC-015 | NFR-SEC-013, NFR-REL-008, NFR-PRIV-002, NFR-PRIV-003 |
+| Vision 19.2 disclosure, DEC-012 | NFR-PRIV-010, NFR-PRIV-006 |
 | Vision 19.3 caller verification | NFR-PRIV-009 |
 | Vision 19.4 retention and call audio | NFR-PRIV-003, NFR-PRIV-005, NFR-BACKUP-004 |
 | Vision 19.5 review before the pilot | NFR-LEGAL-001, NFR-LEGAL-002, NFR-LEGAL-003, NFR-PRIV-006 |
@@ -2418,9 +2529,10 @@ Coverage counts only direct references. Most functional requirements need no qua
 
 | Finding | Handling |
 |---|---|
-| The FRD and vision are drafts, so nothing derived from them is final | Stated throughout; ND-01 |
-| User journeys and architecture are missing | FRD workflows used; repeat the mapping later |
-| The task brief lists WhatsApp as a Version 1 interface, but the vision and FRD leave its readiness open | Kept open (OQ-004). Requirements apply only if it is included |
+| The FRD and vision were drafts while this document was written | Stated throughout; ND-01. The FRD, the vision and this document were approved on 19 December 2026 |
+| User journeys exist only as a draft, and the architecture is missing | FRD workflows used, with a first journey mapping in Section 9.6; check both again after approval |
+| WhatsApp is a primary Version 1 channel (DEC-004, DEC-007), but provider access is not validated | Kept open (OQ-004) |
+| WhatsApp conversations (DEC-006, FR-WA-011, FR-WA-012) have no quality requirement of their own. Reply time, message volume and answer quality in writing are not covered by a target | Recorded as a gap. This matters more now that WhatsApp is a primary channel (DEC-007). The AI quality requirements should also be checked on WhatsApp. No target is invented; decide together with OQ-052 and ND-17 |
 | The FRD says conformance levels and session limits belong here, but no values are approved | Recorded as T-12, T-14 and ND-05 |
 | Safe temporary handling during a call conflicts with collecting information for troubleshooting | NFR-MON-005 keeps content out of logs |
 | Longer security logs may conflict with early deletion | For legal review (Section 8) |
@@ -2428,7 +2540,26 @@ Coverage counts only direct references. Most functional requirements need no qua
 | Testing cannot prove that an AI will never make a wrong statement | NFR-AI-004 states this limit and adds review of live use |
 | Some operational requirements, such as those for releases, backups and secrets, have no functional requirement of their own | The closest affected functional requirement is cited. The vision constraint or risk is the main reason |
 | The outcome of a citizen data request must reach the citizen without a call from a person, and no route has been decided | Open under OQ-046; affects NFR-PRIV-004 |
+| Access only for the signed-in Admin (NFR-SEC-001) conflicted with a Case File link for citizens (DEC-015) | One narrow exception added, with its own requirement NFR-SEC-013 |
+| A citizen with a basic phone may receive the SMS but not be able to open the link, although the service must be usable without internet (NFR-USE-004) | Key points are also given by voice; the rest is open (OQ-055) |
 | No existing baseline for any quality | Baselines come before targets |
+
+### 9.6 By user journey
+
+This first mapping uses the draft journeys in docs/USER_JOURNEYS.md (CJ for the Citizen, AJ for the Admin). It lists the main quality requirements only. NFRs on architecture, operation, backup and maintenance have no journey of their own and stay mapped in Sections 9.1 and 9.4.
+
+| Journeys | Main NFRs |
+|---|---|
+| CJ-01, CJ-09 | NFR-PERF-001, NFR-PERF-003, NFR-REL-001, NFR-REL-004, NFR-VOICE-001, NFR-VOICE-005, NFR-VOICE-006, NFR-USE-001, NFR-USE-004, NFR-PRIV-010 |
+| CJ-02 to CJ-05 | NFR-AI-001 to NFR-AI-007, NFR-VOICE-002, NFR-VOICE-004, NFR-USE-002 |
+| CJ-06 | NFR-PRIV-001, NFR-PRIV-002, NFR-PRIV-004, NFR-PRIV-007, NFR-PRIV-009, NFR-REL-005, NFR-REL-008, NFR-SEC-013 |
+| CJ-07 | NFR-PRIV-001, NFR-PRIV-006, NFR-PRIV-010, NFR-SCALE-004, NFR-REL-003, NFR-REL-008, NFR-AI-001 to NFR-AI-007 |
+| CJ-08 | NFR-AI-004, NFR-AI-007, NFR-AI-011 |
+| AJ-01 | NFR-SEC-001, NFR-SEC-003, NFR-SEC-004 |
+| AJ-02, AJ-03 | NFR-DATA-001, NFR-SEC-009, NFR-SEC-011, NFR-LEGAL-004, NFR-PRIV-011 |
+| AJ-04, AJ-05 | NFR-DATA-001, NFR-DATA-002, NFR-DATA-004, NFR-DATA-006, NFR-SEC-010 |
+| AJ-06 | NFR-DATA-003, NFR-DATA-005, NFR-DATA-007 |
+| AJ-07 | NFR-MON-001 to NFR-MON-005, NFR-OPS-007, NFR-PRIV-003 |
 
 ## 10. Validation Checklist
 
@@ -2438,7 +2569,7 @@ Coverage counts only direct references. Most functional requirements need no qua
 - [ ] Every Must Have is accepted or changed.
 - [ ] The decisions in Section 6 are answered or given a date.
 - [ ] The FRD and vision are approved, and this document is checked against the approved versions.
-- [ ] User journeys exist and the mapping has been repeated.
+- [ ] User journeys are approved and the mapping in Section 9.6 has been checked against them.
 
 **Gates**
 
@@ -2448,6 +2579,7 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 
 - [ ] NFR-SEC-007 — No secrets in project files
 - [ ] NFR-PRIV-008 — Test without real citizen data
+- [ ] NFR-PRIV-011 — Citizen information stays out of the scheme pipeline
 - [ ] NFR-AI-002 — Every scheme statement has a source
 - [ ] NFR-INTER-003 — No assumed government connection
 - [ ] NFR-DATA-001 — Every published fact has provenance
@@ -2460,7 +2592,7 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 - [ ] NFR-REL-005 — Recover without losing confirmed work
 - [ ] NFR-REL-006 — Consistent related records
 - [ ] NFR-SEC-001 — No access without authorization
-- [ ] NFR-SEC-003 — Strong sign-in for the Super Admin
+- [ ] NFR-SEC-003 — Strong sign-in for the Admin
 - [ ] NFR-SEC-004 — Session protection
 - [ ] NFR-SEC-005 — Protected data transfer
 - [ ] NFR-SEC-006 — Protected stored data
@@ -2469,6 +2601,7 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 - [ ] NFR-SEC-010 — Reliable activity history
 - [ ] NFR-SEC-011 — Treat collected files as unsafe
 - [ ] NFR-SEC-012 — Incident procedure
+- [ ] NFR-SEC-013 — Protected Case File links
 - [ ] NFR-PRIV-001 — Consent always decides
 - [ ] NFR-PRIV-002 — Collect only listed information
 - [ ] NFR-PRIV-003 — Delete when the period ends
@@ -2476,6 +2609,7 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 - [ ] NFR-PRIV-006 — Verified handling by each provider
 - [ ] NFR-PRIV-007 — Extra protection for minors
 - [ ] NFR-PRIV-009 — Verification cannot be bypassed
+- [ ] NFR-PRIV-010 — Citizens know that AI and outside providers are involved
 - [ ] NFR-MAINT-002 — Important behaviour has repeatable tests
 - [ ] NFR-BACKUP-001 — Regular and complete backups
 - [ ] NFR-BACKUP-002 — Restore within the approved time
@@ -2494,6 +2628,7 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 - [ ] NFR-REL-002 — Limit waiting for an external provider
 - [ ] NFR-REL-003 — Safe repetition of failed actions
 - [ ] NFR-REL-004 — Reduced service when a part fails
+- [ ] NFR-REL-008 — Honest Case File delivery status
 - [ ] NFR-SCALE-002 — Controlled behaviour at full capacity
 - [ ] NFR-AI-001 — Accuracy of scheme information
 - [ ] NFR-AI-004 — No critical unsupported statements
@@ -2525,12 +2660,22 @@ Each list names the Must Haves due at that gate. The Should Haves of the same ga
 
 | Field | Detail |
 |---|---|
-| Approval status | DRAFT — Pending Review and Approval |
-| Approved by | — |
-| Approval date | — |
+| Approval status | APPROVED (Version 0.12) |
+| Approved by | Project Owner |
+| Approval date | 19 December 2026 |
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 – Draft | 16 December 2026 | First draft, based on FRD version 1.3 – Draft |
 | 0.2 – Draft | 16 December 2026 | Requirement types, gates and the meaning of absolute criteria added; 25 requirements reworded; five deadlines moved earlier (T-14, T-16, T-20, T-37, ND-06). All IDs, priorities, statuses, targets and decisions kept |
 | 0.3 – Draft | 16 December 2026 | Applied DEC-001: NFR-AI-008 and T-23 withdrawn, NFR-AI-011 added, and requirements that assumed a human operator reworded. OQ-005 and OQ-015 are closed in the FRD. No numeric target added and none of the 18 decisions resolved |
+| 0.4 – Draft | 16 December 2026 | Aligned with Vision 1.2 and FRD 1.5: DEC-002 added, user journeys no longer listed as missing, Section 9.6 added, recovery of the Super Admin's access linked to OQ-050, and the suggestion in ND-12 changed because naming another person would contradict DEC-002. No requirement, target or status changed and none of the 18 decisions resolved |
+| 0.5 – Draft | 16 December 2026 | Aligned with DEC-003 (WhatsApp is a V1 supporting channel), Vision 1.3 and FRD 1.6. No requirement, target or status changed |
+| 0.6 – Draft | 16 December 2026 | Aligned with DEC-004 (all supporting WhatsApp features in V1), Vision 1.4 and FRD 1.7. No requirement, target or status changed |
+| 0.7 – Draft | 16 December 2026 | Aligned with DEC-005 (phone service may start first), Vision 1.5 and FRD 1.8. No requirement, target or status changed |
+| 0.8 – Draft | 17 December 2026 | Aligned with DEC-006 (AI conversations by WhatsApp text message), Vision 1.6 and FRD 1.9. The missing quality requirements for WhatsApp conversations are recorded in Section 9.5. No requirement, target or status changed |
+| 0.9 – Draft | 17 December 2026 | Aligned with DEC-007 to DEC-015, Vision 1.7 and FRD 1.10. Added NFR-REL-008, NFR-SEC-013, NFR-PRIV-010, NFR-PRIV-011 and T-41 (without a value). Revised NFR-SEC-001 (exception for a valid Case File link), NFR-PRIV-002, NFR-PRIV-003, NFR-PRIV-006, NFR-PRIV-009, NFR-REL-003, NFR-USE-004, NFR-LEGAL-003, NFR-INTER-002, NFR-MON-002 and NFR-OPS-005. Super Admin renamed to Admin. None of the 18 decisions resolved |
+| 0.10 – Draft | 17 December 2026 | Aligned with DEC-016, Vision 1.8 and FRD 1.11. No requirement, target or status changed |
+| 0.11 – Draft | 17 December 2026 | Aligned with DEC-017, Vision 1.9 and FRD 1.12. No requirement, target or status changed |
+| 0.12 – Draft | 19 December 2026 | Aligned with DEC-018 to DEC-020, Vision 1.10 and FRD 1.13. No requirement, target or status changed |
+| 0.12 – Approved | 19 December 2026 | Version 0.12 approved by the project owner. ND-01 settled. Status and approval records updated. No requirement, priority, decision, diagram or ID changed |

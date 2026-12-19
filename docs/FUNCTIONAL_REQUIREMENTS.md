@@ -6,17 +6,18 @@
 |---|---|
 | Document Name | Functional Requirements |
 | Project Name | JANSAHAAYAK |
-| Document Version | Version 1.4 – Draft |
+| Document Version | Version 1.13 – Approved |
 | Author | Project Owner / Individual Project |
-| Document Status | DRAFT — Pending Review and Approval |
+| Document Status | APPROVED |
+| Approved by / date | Project Owner, 19 December 2026 |
 | Document Location | docs/FUNCTIONAL_REQUIREMENTS.md |
 | Date Created | 15 December 2026 |
-| Last Updated | 16 December 2026 |
-| Source Document | docs/PROJECT_VISION.md, Version 1.1 – Draft, 16 December 2026 |
+| Last Updated | 19 December 2026 |
+| Source Document | docs/PROJECT_VISION.md, Version 1.10 – Approved, 19 December 2026 |
 
 ### 1.1 Purpose
 
-This document defines what JANSAHAAYAK must do from the point of view of its users and its Super Admin. It turns the Project Vision into individually identified, testable requirements.
+This document defines what JANSAHAAYAK must do from the point of view of its users and its Admin. It turns the Project Vision into individually identified, testable requirements.
 
 ### 1.2 Relationship to the Project Vision
 
@@ -24,7 +25,7 @@ The Project Vision is the primary source of requirements. It also includes opera
 
 ### 1.3 Intended audience
 
-- The project owner, as approver and Super Admin.
+- The project owner, as approver and Admin.
 - Anyone who later prepares non-functional requirements, user journeys, architecture, test plans or the project plan.
 - Reviewers of privacy, legal, language and scheme-information matters.
 
@@ -55,7 +56,7 @@ The Project Vision explains the intended direction of JANSAHAAYAK. It does not s
 
 ### 2.2 What it defines
 
-- The functions citizens and the Super Admin can use.
+- The functions citizens and the Admin can use.
 - The expected behaviour, outcome and failure behaviour of each function.
 - Acceptance criteria, business rules, functional workflows, priorities and traceability.
 - Decisions that are still open and the requirements they affect.
@@ -83,19 +84,26 @@ Later documents should refer to requirement IDs and should not change their mean
 
 | Term | Meaning |
 |---|---|
-| Assistant | The JANSAHAAYAK voice phone assistant |
+| Assistant | The JANSAHAAYAK AI assistant, by phone or on WhatsApp |
 | Assistance journey | The steps from a citizen's stated need to clear next steps; it may cover more than one interaction |
 | Assistance record | A JANSAHAAYAK record of an interaction and its outcome, kept with consent |
 | Case File | Short form of Service-Readiness Case File |
-| Service-Readiness Case File | A JANSAHAAYAK record summarising a citizen's assistance journey and readiness; not a government document |
+| Service-Readiness Case File | A JANSAHAAYAK record summarising a citizen's assistance journey and readiness, delivered as a PDF; not a government document |
+| Citizen information | Information that a citizen provides by voice or WhatsApp, including speech and transcripts (DEC-010) |
+| Scheme information | Information about government schemes from official sources. Only this passes through the Scheme Data Pipeline (DEC-010) |
+| Case File link | The secure, time-limited link to a Case File PDF that is sent by SMS (DEC-015) |
+| Voice-only citizen | A citizen who uses voice calling and not WhatsApp |
 | Catalogue | The schemes maintained by JANSAHAAYAK; its contents are not yet decided |
 | Human support provider | Withdrawn term (DEC-001). It appears only in withdrawn entries |
+| Admin | The one administrative person and role. Earlier versions also said "Super Admin" (DEC-008) |
+| Reviewer, human review | The Admin checking scheme information. It is not a separate actor, except where legal or language review before release is meant |
+| Approved information route | The route, not yet decided (OQ-046), by which a citizen makes a request about their own information. It is data administration. It is not a way to have a question answered by a person |
 | Official channel | A government portal, office, helpline or authority responsible for a scheme |
 | Verified | Checked by a person against an identified official source, with the status recorded |
 | Raw information | Information exactly as collected from a source |
 | Processed information | Information extracted from a raw item or arranged as a draft, and not yet reviewed |
-| Reviewed information | Information that the Super Admin has compared with its source |
-| Approved information | The version the Super Admin has accepted for publication; only this may be used for scheme guidance |
+| Reviewed information | Information that the Admin has compared with its source |
+| Approved information | The version the Admin has accepted for publication; only this may be used for scheme guidance |
 | Minor | A person treated as a child under the rule that legal review still has to confirm; no age is assumed in this document |
 | Authorised adult | A person accepted under the approved rule as able to act for a minor; not yet defined |
 | Withdrawal | A citizen's decision to end consent given earlier for a purpose |
@@ -119,24 +127,27 @@ Later documents should refer to requirement IDs and should not change their mean
 | Geography | Rajasthan, India | 11.1 |
 | Schemes | Rajasthan State Government schemes, and Central Government schemes applicable to eligible citizens in Rajasthan | 11.1 |
 | Sector | Education and Scholarships only | 14.2 |
-| Citizen interface | Voice phone assistant | 13.1 |
-| Admin interface | Centralized admin website used by one Super Admin | 13.2 |
+| Citizen channels | Two primary channels: voice calling and WhatsApp conversations with the AI assistant (DEC-007). WhatsApp provider access requires validation, see Section 3.3 | 13.1, 13.3 |
+| Admin interface | Centralized admin website used by one Admin | 13.2 |
 | Languages | Hindi, English and Rajasthani; quality still has to be validated | 12.1 |
 | Guidance | Scheme discovery, eligibility, benefits, documents, application procedures and official channels | 14.2 |
 | Records | Assistance records and Service-Readiness Case Files, with consent | 18.1, 19 |
-| Service model | AI-operated. The voice assistant handles every citizen conversation, with no human operator or handoff (DEC-001) | 17.1 |
+| Case File delivery | As a PDF: a WhatsApp attachment, or an SMS link for voice-only citizens (DEC-014, DEC-015) | 18.3 |
+| Scheme collection | By the Admin and with AI assistance, with Admin review and approval (DEC-009). Sources and permissions are open | 20.2 |
+| Disclosure | Citizens are told about the AI assistant, outside speech processing and the use of their information (DEC-012) | 19.2 |
+| Applications | Link-only: official links and guidance (DEC-011) | 14.1, 24 |
+| Service model | AI-operated. The AI assistant handles every citizen conversation, by phone and by WhatsApp, with no human operator or handoff (DEC-001) | 17.1 |
+| Written information | All WhatsApp features of the vision: summaries, scheme information, links, checklists, steps, reference number and agreed follow-up (DEC-004) | 13.3 |
 | Information trust | Official sources, recorded verification status and honest uncertainty | 20.1 |
 
 ### 3.2 Proposed for the first release — approval needed
 
 | Item | Vision |
 |---|---|
-| WhatsApp supporting features | 13.3 |
 | Optional caller recognition across calls | 19.3 |
 | Twelve-month retention of call details and summaries | 19.4 |
 | Thirty-day reverification of active schemes, as an operational target | 20.4 |
 | Toll-free 1800 number as the preferred option | 13.4 |
-| Case File delivery by WhatsApp, SMS or secure digital copy | 18.3 |
 | Case File contents and reference number | 18.2, 18.3 |
 | Explicit consent supported by a voice notice | 19.2 |
 | Suspension, inactivity, withdrawal and restoration of schemes; status of single details; handling of application periods and academic years | Not defined in the vision; supports 11.2, 20.1 and 20.4 |
@@ -148,31 +159,48 @@ Later documents should refer to requirement IDs and should not change their mean
 |---|---|
 | Speech quality in Hindi, English and Rajasthani on phone calls | 12.1, 25.1 |
 | Marwari, Mewari, Dhundhari (Jaipuri), Hadoti and Shekhawati, each as an evaluation target and not a supported variety | 12.2 |
-| WhatsApp access, business verification, templates, permissions and integration | 13.3 |
+| WhatsApp provider or integration method, access, business verification, templates, permissions, message types and document delivery | 13.3 |
 | Phone number availability, provider, cost and obligations | 13.4 |
 | Rules for minors, withdrawal of consent, access by representatives and provider data handling | 16.1, 19.2, 19.3, 19.5 |
-| Automated retrieval, change detection, extraction and text recognition for scheme information | Not described in the vision; supports 13.2 and 20 |
+| Automated retrieval, change detection, extraction and text recognition for scheme information. AI assistance is decided (DEC-009); sources, permission and quality are not | 20.2 |
 | Legal and privacy review before a public pilot handles real citizens' personal information | 19.5 |
 
 ### 3.4 Out of scope for the first release
 
-See Section 12. In short: other sectors, other states, application submission, official decisions, an independent WhatsApp assistant and additional administrative roles.
+See Section 12. In short: other sectors, other states, application submission and portal integration, official decisions, human assistance, and additional administrative roles.
 
 ### 3.5 Possible future releases
 
-The vision names healthcare, social welfare, and identity and civil documentation as later sectors. It also mentions possible geographical expansion, more administrative roles and authorized application integration. None has a date, and none is a requirement in this document.
+The vision names healthcare, social welfare, and identity and civil documentation as later sectors. It also mentions possible geographical expansion, more administrative roles and authorized application integration. None has a date, and none is a requirement in this document. Human assistance is not a future release; it is excluded from the long-term vision (DEC-013).
+
+### 3.6 Two separate information domains
+
+Citizen information and scheme information are never handled as one flow (DEC-010, BR-052).
+
+| | Scheme information | Citizen information |
+|---|---|---|
+| What it is | Information about government schemes | Information provided by citizens, such as name where necessary, age, education, location, family income, messages, speech and transcripts |
+| Where it comes from | Official sources, through the Admin and AI-assisted collection | Voice calls and WhatsApp conversations |
+| What happens to it | Collection, extraction, structuring, validation, duplicate and version checks, Admin review and approval | Understanding the need, finding relevant schemes, eligibility guidance and, with consent, records and the Case File |
+| Requirements | Sections 6.10, 6.11, 6.18 and 6.23 | Sections 6.2, 6.4 to 6.6, 6.12, 6.13, 6.15, 6.20 and 6.21 |
+| Who may see it | Citizens, once the Admin has approved it | The citizen concerned, and the Admin for administration |
+
+The two meet only when the assistant compares a citizen's circumstances with approved scheme information. Storage, retention, encryption, access control and data location are not decided here. Speech and transcripts are not assumed to be kept (FR-RECORD-010, OQ-044).
 
 ---
 
 ## 4. Actors and System Users
 
+JANSAHAAYAK has exactly **two human actors**: the Citizen and the Admin (DEC-002). The other entries describe external sources, services or a channel and add no person. The AI assistant is an internal system capability and not an actor.
+
 | Actor | Type | Status |
 |---|---|---|
-| Citizen / Caller | External | Confirmed Scope |
-| Super Admin | Internal | Confirmed Scope |
-| External Government Information Sources | External | Confirmed Scope as a source; no partnership |
-| Telephony or Communication Provider | External | Requires Validation; none selected |
-| WhatsApp User | External | Proposed |
+| Citizen / Caller | Human actor | Confirmed Scope |
+| Admin | Human actor | Confirmed Scope |
+| External Government Information Sources | External source; not a human actor | Confirmed Scope as a source; no partnership |
+| Telephony or Communication Provider | External service; not a human actor | Requires Validation; none selected |
+| SMS Provider | External service; not a human actor | Needed for DEC-015; none selected |
+| WhatsApp User | The Citizen on WhatsApp; not a further actor | Primary V1 channel (DEC-007); provider access Requires Validation |
 
 ### 4.1 Citizen / Caller
 
@@ -180,16 +208,16 @@ The vision names healthcare, social welfare, and identity and civil documentatio
 |---|---|
 | Role | Person seeking education or scholarship information, for themselves or for a family member |
 | Primary goals | Find relevant schemes; understand eligibility, benefits, documents and procedure; know where to apply; be told honestly when the assistant cannot answer |
-| Interactions | Speaks with the assistant by phone. May agree to a record or an approved written summary |
+| Interactions | Speaks with the assistant by phone or writes with it on WhatsApp. Provides relevant circumstances. May agree to a record and receive a Case File |
 | Permissions and limitations | Needs no account for basic assistance. Can refuse optional retention. Has no access to the admin website and cannot hear an earlier record without approved verification. A caller may be a minor or may call about one; records for minors depend on rules not yet approved |
 
-### 4.2 Super Admin
+### 4.2 Admin
 
 | Aspect | Description |
 |---|---|
-| Role | The only administrative user, who is the project owner |
+| Role | The only administrative user, who is the project owner. Carries out both the research and the review of scheme information |
 | Primary goals | Keep scheme information accurate and traceable; manage records, Case Files and citizens' data requests; operate and monitor the system |
-| Interactions | Uses the admin website after signing in |
+| Interactions | Researches and collects scheme information, reviews what AI-assisted collection proposes, corrects it and approves or rejects it. Uses the admin website after signing in |
 | Permissions and limitations | Has access to all administrative functions. Must not mark information verified without an official source, and cannot make official government decisions. Does not answer citizen calls, make callbacks or handle citizen queries (DEC-001) |
 
 ### 4.3 Withdrawn actor
@@ -211,21 +239,21 @@ The Human Support Provider defined in versions 1.0 to 1.3 was withdrawn by DEC-0
 |---|---|
 | Role | Carries calls, and possibly messages, between citizens and JANSAHAAYAK |
 | Primary goals | Not applicable; it supplies a service |
-| Interactions | Delivers calls to the assistant and, if approved, messages to citizens |
+| Interactions | Delivers calls to the assistant and may carry SMS messages with a Case File link (DEC-015) |
 | Permissions and limitations | Not selected. Recording defaults, data handling and capability must be reviewed before use |
 
 ### 4.6 WhatsApp User
 
 | Aspect | Description |
 |---|---|
-| Role | A citizen who has agreed to receive supporting information by WhatsApp |
-| Primary goals | Keep written information after a call |
-| Interactions | Receives approved messages |
-| Permissions and limitations | Exists only if the channel is approved and validated. Does not receive conversational assistance on WhatsApp |
+| Role | A citizen who uses WhatsApp, the second primary channel |
+| Primary goals | Get guidance in a two-way conversation; keep written information and the Case File |
+| Interactions | Holds a conversation with the AI assistant, receives agreed written information and the Case File PDF |
+| Permissions and limitations | Conversations are confirmed for V1 (DEC-006, DEC-007), but provider access, message types and document delivery need validation. A phone number does not prove who is writing |
 
 ### 4.7 Roles that do not exist in the first release
 
-Data Manager, Scheme Reviewer and Auditor are potential future roles in the vision. No requirement in this document gives them access.
+Data Manager, Scheme Reviewer and Auditor are potential future roles in the vision. No requirement in this document gives them access, and the Admin performs their tasks (DEC-002).
 
 ---
 
@@ -246,18 +274,18 @@ Data Manager, Scheme Reviewer and Auditor are potential future roles in the visi
 | 9 | Application Procedure Guidance | Confirmed Scope | FR-APPLY-001 to FR-APPLY-008 | 14.2, 7.5 | Explaining official steps and channels. Submission is out of scope. |
 | 10 | Official Source Management | Confirmed Scope | FR-SOURCE-001 to FR-SOURCE-010 | 20.1, 13.2 | Recording official sources and linking them to scheme details. |
 | 11 | Scheme Information Verification | Confirmed Scope | FR-VERIFY-001 to FR-VERIFY-009 | 20 | Review, status, conflicts and reverification. The interval and the conflict procedure are proposed. |
-| 12 | Service-Readiness Case File Management | Confirmed Scope | FR-CASE-001 to FR-CASE-015 | 18 | The concept is confirmed. Contents, reference number and delivery are proposed. FR-CASE-009 is withdrawn. |
+| 12 | Service-Readiness Case File Management | Confirmed Scope | FR-CASE-001 to FR-CASE-016 | 18 | The concept, the PDF form and the delivery routes are confirmed. Contents and reference number are proposed. FR-CASE-009 is withdrawn. |
 | 13 | Citizen Assistance Record Management | Confirmed Scope | FR-RECORD-001 to FR-RECORD-023 | 19 | Records kept with consent. Retention and caller verification are unresolved. |
 | 14 | Human Assistance and Escalation | Withdrawn | FR-HUMAN-001 to FR-HUMAN-010, all withdrawn | 17 | Withdrawn by DEC-001. The IDs are kept for traceability. |
-| 15 | WhatsApp Supporting Communication | Proposed | FR-WA-001 to FR-WA-010 | 13.3 | Supporting messages only. Integration requires validation. |
-| 16 | Administrative Authentication and Access | Confirmed Scope | FR-AUTH-001 to FR-AUTH-006 | 13.2, 19.1 | Access for one Super Admin. |
-| 17 | Administrative Dashboard | Confirmed Scope | FR-ADMIN-001 to FR-ADMIN-009 | 13.2 | Operational overview for the Super Admin. FR-ADMIN-005 is withdrawn. |
+| 15 | WhatsApp Conversations and Communication | Confirmed Scope | FR-WA-001 to FR-WA-013 | 13.3 | A primary V1 channel (DEC-007) for AI conversations, written information and the Case File PDF. Delivery depends on provider access, which requires validation. |
+| 16 | Administrative Authentication and Access | Confirmed Scope | FR-AUTH-001 to FR-AUTH-006 | 13.2, 19.1 | Access for one Admin. |
+| 17 | Administrative Dashboard | Confirmed Scope | FR-ADMIN-001 to FR-ADMIN-009 | 13.2 | Operational overview for the Admin. FR-ADMIN-005 is withdrawn. |
 | 18 | Scheme and Source Administration | Confirmed Scope | FR-SCHEME-001 to FR-SCHEME-023 | 13.2, 14.3 | Maintaining the catalogue. |
 | 19 | Assistance and Case File Administration | Confirmed Scope | FR-CASEADM-001 to FR-CASEADM-006 | 13.2 | Finding and viewing assistance records and Case Files. FR-CASEADM-004 to FR-CASEADM-006 are withdrawn. |
 | 20 | Consent and Citizen Privacy Interactions | Confirmed Scope | FR-CONSENT-001 to FR-CONSENT-021 | 19 | The consent principle is confirmed. The mechanism is proposed, and its wording is unresolved. |
-| 21 | Notifications and Follow-up | Proposed | FR-NOTIFY-001 to FR-NOTIFY-004 | 13.3, 18.3 | The remaining functions depend on an approved messaging channel. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn. |
+| 21 | Notifications and Follow-up | Confirmed Scope / Requires Validation | FR-NOTIFY-001 to FR-NOTIFY-006 | 13.3, 18.3 | Case File delivery, including the SMS link, is confirmed. Follow-up depends on WhatsApp. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn. |
 | 22 | Operational Status and Error Handling | Confirmed Scope | FR-ERROR-001 to FR-ERROR-010 | 20.1, 23 | Honest handling of gaps is a confirmed principle. Most service-failure behaviour is a proposed clarification. |
-| 23 | Scheme Data Pipeline | Proposed | FR-PIPE-001 to FR-PIPE-067 | 13.2, 14.3, 20 | How official information is collected, processed, reviewed, approved, published and kept current. The vision confirms official sources, verification and scheme management, but does not describe a pipeline. Automated functions require validation. |
+| 23 | Scheme Data Pipeline | Proposed; approval Confirmed Scope | FR-PIPE-001 to FR-PIPE-068 | 13.2, 14.3, 20 | Scheme information only (DEC-010). How official information is collected, by the Admin and with AI assistance (DEC-009), processed, reviewed, approved, published and kept current. The vision confirms official sources, verification and scheme management, but does not describe a pipeline. Automated functions require validation. |
 
 ---
 
@@ -529,26 +557,27 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 3. Given any such reply, then it contains no promise or offer of a callback, a call transfer or help from a person at JANSAHAAYAK.
 4. Given a clarifying answer makes a supported reply possible, then the assistant continues with guidance.
 
-#### FR-CALL-013 — Disclose that the caller is speaking to an automated assistant
+#### FR-CALL-013 — Disclose the automated assistant and outside processing
 
 | Field | Detail |
 |---|---|
-| Description | The system shall tell the citizen that they are speaking to an automated assistant and not a person. |
+| Description | The system shall tell the citizen that they are speaking to an automated AI assistant and not a human, that external technology providers may process their speech, and that their information may be processed to provide the requested help. |
 | Actor | Citizen |
-| Trigger or precondition | The start of a call, or any time the citizen asks whether they are speaking to a person. |
-| Expected system behaviour | The assistant states that it is automated, in plain language. |
-| Expected outcome | The citizen does not mistake the assistant for a government officer or a human adviser. |
-| Alternative or failure behaviour | If the citizen does not want to continue with an automated assistant, FR-CALL-015 applies. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 20.1, 19.2 |
-| Business rules | BR-020 |
-| Dependencies and open questions | The Project Vision does not state this explicitly. It is a proposed clarification needing approval. See OQ-006, OQ-021, OQ-023. |
+| Trigger or precondition | The start of a call, before the citizen is asked to explain their need; or any time the citizen asks. |
+| Expected system behaviour | The assistant gives the disclosure in plain language. |
+| Expected outcome | The citizen does not mistake the assistant for a government officer or a human adviser, and knows that outside providers may be involved. |
+| Alternative or failure behaviour | If the citizen does not want to continue with an automated assistant or with outside processing, the assistant says that no other way of being served exists, names the official channel where one is recorded and ends the call politely. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 19.2, 13.1, 20.1 |
+| Business rules | BR-020, BR-051 |
+| Dependencies and open questions | Confirmed by DEC-012. The exact wording, the consent mechanism and provider-specific statements are open. Disclosure alone does not settle privacy or consent duties. WhatsApp is covered by FR-WA-011. See OQ-006, OQ-019, OQ-021, OQ-045. |
 
 **Acceptance criteria**
 
-1. Given a call starts, when the opening statements are complete, then the automated nature of the assistant has been stated.
+1. Given a call starts, when the opening statements are complete, then the automated nature of the assistant, possible outside processing of speech and the use of the citizen's information have been stated.
 2. Given the citizen asks whether they are speaking to a person, then the assistant says that they are not.
+3. Given no provider has been verified, then the disclosure names no provider and makes no claim about how long speech is kept.
 
 #### FR-CALL-014 — Disclose calling charges accurately
 
@@ -907,7 +936,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall offer a Rajasthani variety to citizens only after a recorded validation outcome for that variety. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A variety is proposed for citizen use. |
 | Expected system behaviour | Marwari, Mewari, Dhundhari (Jaipuri), Hadoti and Shekhawati are each treated separately, and each has its own outcome. |
 | Expected outcome | Support claims match evidence, variety by variety. |
@@ -1130,7 +1159,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 13.1, 7.7 |
-| Business rules | BR-012 |
+| Business rules | BR-012, BR-052 |
 | Dependencies and open questions | The list of circumstances cannot be fixed until the catalogue exists. See OQ-001, OQ-018. |
 
 **Acceptance criteria**
@@ -1397,7 +1426,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Confirmed Scope |
 | Vision | Sections 13.1, 20.1 |
 | Business rules | BR-004 |
-| Dependencies and open questions | How to convey web links on a voice-only call is open. See OQ-022. |
+| Dependencies and open questions | How to convey web links on a voice-only call is open. The SMS confirmed by DEC-015 is for the Case File, which may itself contain official links. See OQ-022. |
 
 **Acceptance criteria**
 
@@ -1414,11 +1443,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected system behaviour | Confirmed details are explained normally. Each relevant unconfirmed detail is named where it would have been given, with the official channel to check. |
 | Expected outcome | The citizen gets useful information and knows its gaps. |
 | Alternative or failure behaviour | If an essential detail is not confirmed, the assistant does not recommend the scheme as relevant and names only the responsible authority, where that is verified. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 20.1, 23 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 20.1, 23, 26.2 |
 | Business rules | BR-006, BR-048 |
-| Dependencies and open questions | Adds the detail level to FR-DISC-008. See OQ-032, OQ-049. |
+| Dependencies and open questions | Confirmed by DEC-018: unconfirmed details are named, and no definitive eligibility claim rests on them. Adds the detail level to FR-DISC-008. See OQ-032. |
 
 **Acceptance criteria**
 
@@ -2026,7 +2055,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 |---|---|
 | Description | The system shall decline a request to submit an application for the citizen and refer them to the official channel. |
 | Actor | Citizen |
-| Trigger or precondition | The citizen asks JANSAHAAYAK to apply, fill in a government form or track an official application. |
+| Trigger or precondition | The citizen asks JANSAHAAYAK to apply, fill in a government form, sign in to an official portal or check the status of an official application. |
 | Expected system behaviour | The assistant says that it cannot do this and explains how to proceed through the official channel. |
 | Expected outcome | The citizen understands that they must apply officially. |
 | Alternative or failure behaviour | If the citizen cannot use the official channel, the assistant names recorded official alternatives, or says that none is recorded. |
@@ -2034,12 +2063,13 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Confirmed Scope |
 | Vision | Sections 14.1, 24, 20.1 |
 | Business rules | BR-008 |
-| Dependencies and open questions | No authorized integration exists. |
+| Dependencies and open questions | V1 is link-only (DEC-011). No authorized integration exists. |
 
 **Acceptance criteria**
 
 1. Given a request to submit, then no application data is collected for submission.
 2. Given a request to submit, then the official channel is given.
+3. Given a request to sign in to a portal or to check an application status, then the assistant declines and asks for no portal user name, password or one-time code.
 
 #### FR-APPLY-008 — Explain the state of the application period
 
@@ -2073,8 +2103,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the official source behind each item of scheme information. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin adds or updates scheme information. |
+| Actor | Admin |
+| Trigger or precondition | The Admin adds or updates scheme information. |
 | Expected system behaviour | The source record identifies the publication or page, the issuing authority and where it was found. |
 | Expected outcome | Any reviewer can find the source again. |
 | Alternative or failure behaviour | If no source is given, the information stays marked unverified. |
@@ -2094,7 +2124,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall link eligibility, benefit, document, procedure and deadline information to the source that supports it. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Scheme information is recorded. |
 | Expected system behaviour | Each of these kinds of information can refer to its own source, because one scheme may rely on several. |
 | Expected outcome | A reviewer can see which source supports which detail. |
@@ -2115,7 +2145,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the publication date and update date of a source where they are available. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A source is added or reviewed. |
 | Expected system behaviour | Known dates are recorded; an unavailable date is recorded as not available. |
 | Expected outcome | Reviewers can judge how current a source is. |
@@ -2136,8 +2166,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show whether each item of scheme information is verified, unverified, outdated or conflicting. |
-| Actor | Super Admin |
-| Trigger or precondition | Scheme information is viewed by the Super Admin or used for citizen guidance. |
+| Actor | Admin |
+| Trigger or precondition | Scheme information is viewed by the Admin or used for citizen guidance. |
 | Expected system behaviour | A visible status accompanies the information and determines how it may be presented to citizens. |
 | Expected outcome | Verified information cannot be confused with other information. |
 | Alternative or failure behaviour | If no status has been set, the information is treated as unverified. |
@@ -2157,9 +2187,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin identify the scheme information and sources used in recorded guidance. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin reviews a retained assistance record or Case File. |
+| Description | The system shall let the Admin identify the scheme information and sources used in recorded guidance. |
+| Actor | Admin |
+| Trigger or precondition | The Admin reviews a retained assistance record or Case File. |
 | Expected system behaviour | The record shows which scheme information was relied on and its source references as they stood when the guidance was given. |
 | Expected outcome | A wrong or disputed answer can be investigated. |
 | Alternative or failure behaviour | If traceability is incomplete, the record shows that. |
@@ -2179,8 +2209,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark a source as missing or unavailable and see the scheme information affected. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin mark a source as missing or unavailable and see the scheme information affected. |
+| Actor | Admin |
 | Trigger or precondition | A recorded source cannot be found or opened during a review. |
 | Expected system behaviour | The source is marked unavailable with the date observed, and the information relying on it is flagged for review. |
 | Expected outcome | Lost evidence is visible and does not go unnoticed. |
@@ -2202,10 +2232,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show for each source whether it is available, temporarily unavailable, permanently unavailable, moved or no longer sufficient as evidence. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A source is checked, or a failure is recorded. |
 | Expected system behaviour | The status is shown with its date, the reason and the last successful collection or check. A single failure does not make a source permanently unavailable. |
-| Expected outcome | The Super Admin can tell a short outage from a lost source. |
+| Expected outcome | The Admin can tell a short outage from a lost source. |
 | Alternative or failure behaviour | If the cause is not known, the status is "temporarily unavailable – cause unknown" until it is reviewed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -2216,15 +2246,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given one failed check, then the source is not shown as permanently unavailable.
-2. Given the Super Admin records a source as permanently unavailable, then a reason is required and every detail relying on it is listed for review.
+2. Given the Admin records a source as permanently unavailable, then a reason is required and every detail relying on it is listed for review.
 3. Given a source becomes available again, then the details relying on it are not treated as reverified until they are reviewed.
 
 #### FR-SOURCE-008 — Update a moved source or broken link
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin replace the location of a moved source while keeping the earlier location in its history. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin replace the location of a moved source while keeping the earlier location in its history. |
+| Actor | Admin |
 | Trigger or precondition | A page or document has a new official address, or a link is broken or expired. |
 | Expected system behaviour | The new location is recorded with the basis for treating it as the same official source. Details that rely on it are listed for review. |
 | Expected outcome | References work again without loss of provenance. |
@@ -2246,9 +2276,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall pause automated collection from a source when its structure, document format or way of downloading no longer matches what is expected. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Automated collection is in use and the expected content cannot be recognised. |
-| Expected system behaviour | Collection pauses for that source, the Super Admin is informed, and manual checking is requested. It resumes only after the Super Admin confirms that collection works again. |
+| Expected system behaviour | Collection pauses for that source, the Admin is informed, and manual checking is requested. It resumes only after the Admin confirms that collection works again. |
 | Expected outcome | A changed website does not lead to wrong or silently missing updates. |
 | Alternative or failure behaviour | If it is unclear whether the structure or the content changed, the collection is treated as failed. |
 | Priority | Should Have |
@@ -2261,14 +2291,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given a page that can be reached but does not contain the expected content, then the result is not recorded as "no change".
 2. Given collection is paused, then the last successful collection date stays unchanged and the pause is visible.
-3. Given the Super Admin confirms that collection works again, then the next result is shown for review before it is relied on.
+3. Given the Admin confirms that collection works again, then the next result is shown for review before it is relied on.
 
 #### FR-SOURCE-010 — Record a source as insufficient evidence
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record that a source no longer supports a scheme detail sufficiently. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record that a source no longer supports a scheme detail sufficiently. |
+| Actor | Admin |
 | Trigger or precondition | A source is available, but its content has been shortened, replaced, become unclear or no longer contains the fact. |
 | Expected system behaviour | The affected link between source and detail is marked insufficient, with the reason. Other details supported by the same source are not affected. |
 | Expected outcome | An available but unhelpful source is not counted as support. |
@@ -2293,11 +2323,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin review scheme information next to its recorded source reference. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens an item for review. |
+| Description | The system shall let the Admin review scheme information next to its recorded source reference. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens an item for review. |
 | Expected system behaviour | The information, its source references, its current status and its last review are presented together. |
-| Expected outcome | The Super Admin can make an informed verification decision. |
+| Expected outcome | The Admin can make an informed verification decision. |
 | Alternative or failure behaviour | If the source is unavailable, FR-SOURCE-006 applies. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -2311,15 +2341,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 2. Given an item that was reviewed before, then the date and outcome of its last review are visible; otherwise "not yet reviewed" is shown.
 3. Given the item has no source reference, then the gap is shown and the item cannot be marked verified.
 4. Given the source is recorded as unavailable, then this is shown before a verification outcome can be recorded.
-5. Given a person who is not signed in as Super Admin, then the review cannot be opened.
+5. Given a person who is not signed in as Admin, then the review cannot be opened.
 
 #### FR-VERIFY-002 — Record a verification outcome
 
 | Field | Detail |
 |---|---|
 | Description | The system shall record the outcome of each verification review. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin completes a review. |
+| Actor | Admin |
+| Trigger or precondition | The Admin completes a review. |
 | Expected system behaviour | The outcome (verified, unverified, outdated or conflicting) and any note are recorded, and the visible status changes accordingly. |
 | Expected outcome | The current status always follows from a recorded decision. |
 | Alternative or failure behaviour | If the review is abandoned, the earlier status remains. |
@@ -2340,7 +2370,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the date of each verification review. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A verification outcome is recorded. |
 | Expected system behaviour | The date is kept with the outcome and the latest review date is shown with the information. |
 | Expected outcome | The age of verification is visible. |
@@ -2361,10 +2391,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall flag active scheme information that has not been reviewed within the approved review interval. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | The time since the last review exceeds the approved interval. |
 | Expected system behaviour | The item is listed as due for review. The proposed interval is 30 days. |
-| Expected outcome | Ageing information is brought to the Super Admin's attention. |
+| Expected outcome | Ageing information is brought to the Admin's attention. |
 | Alternative or failure behaviour | If the review is not done, the item remains flagged; a flag alone does not alter the recorded facts. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -2382,8 +2412,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark scheme information for immediate review when a change is identified. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin mark scheme information for immediate review when a change is identified. |
+| Actor | Admin |
 | Trigger or precondition | A new notification, or a change in deadline, benefits, eligibility or scheme status, becomes known. |
 | Expected system behaviour | The affected information is marked for review with the reason. |
 | Expected outcome | A known change is acted on outside the scheduled cycle. |
@@ -2396,7 +2426,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given the Super Admin marks an item, then it appears as needing review with its reason.
+1. Given the Admin marks an item, then it appears as needing review with its reason.
 2. Given an item is marked for review, then citizens are not given the affected detail as confirmed current information.
 
 #### FR-VERIFY-006 — Keep a history of changed information
@@ -2404,8 +2434,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall preserve the earlier value and the date of change when verified scheme information is changed. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin changes information that had been verified. |
+| Actor | Admin |
+| Trigger or precondition | The Admin changes information that had been verified. |
 | Expected system behaviour | The earlier value, the new value and the date are kept and can be viewed. |
 | Expected outcome | Changes can be reviewed, and past guidance can be understood. |
 | Alternative or failure behaviour | If the change is cancelled, no history entry is created. |
@@ -2424,8 +2454,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record a conflict between official sources while keeping every conflicting reference. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record a conflict between official sources while keeping every conflicting reference. |
+| Actor | Admin |
 | Trigger or precondition | Two or more official sources disagree on the same detail. |
 | Expected system behaviour | The conflict, the affected detail and all references are recorded, and the detail is marked conflicting. |
 | Expected outcome | The conflict is visible and no source is silently dropped. |
@@ -2445,8 +2475,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall keep an unresolved source conflict as a pending action until the Super Admin records a resolution. |
-| Actor | Super Admin |
+| Description | The system shall keep an unresolved source conflict as a pending action until the Admin records a resolution. |
+| Actor | Admin |
 | Trigger or precondition | A source conflict has been recorded. |
 | Expected system behaviour | The conflict stays visible as pending. A resolution records the decision, its basis and the updated information. |
 | Expected outcome | Conflicts are resolved by a person and not by the assistant. |
@@ -2486,7 +2516,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.12 Service-Readiness Case File Management
 
-**Area status:** Confirmed Scope. The concept is confirmed. Contents, reference number and delivery are proposed. FR-CASE-009 is withdrawn.
+**Area status:** Confirmed Scope. The concept, the PDF form and the delivery routes are confirmed. Contents and reference number are proposed. FR-CASE-009 is withdrawn.
 
 #### FR-CASE-001 — Create a Service-Readiness Case File
 
@@ -2514,7 +2544,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall link each Case File to the assistance journey it summarises. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A Case File is created. |
 | Expected system behaviour | The Case File can be traced to the interactions that belong to the same journey. |
 | Expected outcome | The Case File reflects one identifiable journey. |
@@ -2543,7 +2573,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Section 18.2 |
-| Business rules | BR-012, BR-013 |
+| Business rules | BR-012, BR-013, BR-052 |
 | Dependencies and open questions | Contents are conceptual in the vision and need approval. See OQ-016. |
 
 **Acceptance criteria**
@@ -2682,7 +2712,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let a Case File be updated when its journey continues or is corrected. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A later permitted interaction or a correction adds information. |
 | Expected system behaviour | New information is added with its date, and earlier guidance remains distinguishable from later guidance. |
 | Expected outcome | The Case File reflects the latest state without hiding what came before. |
@@ -2712,7 +2742,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Sections 18.3, 13.3 |
 | Business rules | BR-013, BR-018 |
-| Dependencies and open questions | The vision proposes this but does not list it among decisions P1–P9. See OQ-009, OQ-016. |
+| Dependencies and open questions | The vision proposes this but does not list it among decisions P1–P9. DEC-004 includes sending it by WhatsApp, but its form and lifecycle are still open. See OQ-009, OQ-016. |
 
 **Acceptance criteria**
 
@@ -2725,21 +2755,21 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let only an authorized person retrieve a Case File. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin looks for a Case File. |
-| Expected system behaviour | A signed-in Super Admin can find and open it. Anyone else is refused. |
+| Actor | Admin |
+| Trigger or precondition | The Admin looks for a Case File. |
+| Expected system behaviour | A signed-in Admin can find and open it. Anyone else is refused. The one exception is the citizen's own delivered PDF under FR-NOTIFY-006 or FR-WA-013. |
 | Expected outcome | Case Files are available for assistance and not exposed. |
 | Alternative or failure behaviour | If it is not found, that is stated without revealing other records. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 13.2, 19.1 |
 | Business rules | BR-012, BR-019, BR-043 |
-| Dependencies and open questions | Citizen access is covered by FR-RECORD-004 and is not a confirmed capability. See OQ-008, OQ-016, OQ-043. |
+| Dependencies and open questions | Asking for an earlier Case File by phone is covered by FR-RECORD-004 and is not a confirmed capability. See OQ-008, OQ-016, OQ-043, OQ-054. |
 
 **Acceptance criteria**
 
-1. Given a signed-in Super Admin, then an existing Case File can be opened.
-2. Given a person who is not signed in, then no Case File content is shown.
+1. Given a signed-in Admin, then an existing Case File can be opened.
+2. Given a person who is not signed in and has no valid Case File link, then no Case File content is shown.
 3. Given a caller asks for a Case File by phone, then FR-RECORD-004 and FR-RECORD-014 apply before anything is disclosed.
 4. Given access is refused, then the reply does not say whether the Case File exists.
 
@@ -2748,7 +2778,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall mark a Case File as incomplete when its journey ended before guidance was finished. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | The call was interrupted, or a required step was not reached. |
 | Expected system behaviour | The Case File shows that it is incomplete and which stage was reached. |
 | Expected outcome | Nobody mistakes partial guidance for a complete summary. |
@@ -2771,7 +2801,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall let a citizen who declines optional record retention continue to receive basic information without a retained Case File. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen declines retention of optional records. |
-| Expected system behaviour | The assistant continues the informational journey and explains that no reference, written copy or later continuation will be available. |
+| Expected system behaviour | The assistant continues the informational journey and explains that no reference, written copy Case File PDF or later continuation will be available. |
 | Expected outcome | Declining a record does not mean losing basic help. |
 | Alternative or failure behaviour | If a requested function needs retained information, such as a written copy, the assistant explains why. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -2794,7 +2824,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall state, wherever a Case File is described, shown or delivered, that it is a JANSAHAAYAK assistance record and not a government document. |
 | Actor | Citizen |
 | Trigger or precondition | A Case File or its summary is presented to anyone. |
-| Expected system behaviour | The statement says it is not an eligibility certificate, approval or confirmation of an application. |
+| Expected system behaviour | The statement says that it is not a government application, an eligibility certificate, an approval, proof of a scholarship or benefit, or confirmation of an application. |
 | Expected outcome | Everyone who sees or hears the Case File is told that it is not an official document. |
 | Alternative or failure behaviour | If the statement cannot be included in a delivery, the delivery is not made. |
 | Priority | Must Have |
@@ -2807,6 +2837,28 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given any Case File view or copy, then the statement is present.
 2. Given a Case File, then it carries no government emblem, title or wording suggesting official issue.
+
+#### FR-CASE-016 — Generate the Case File as a PDF
+
+| Field | Detail |
+|---|---|
+| Description | The system shall generate the Case File as a PDF document for delivery to the citizen. |
+| Actor | Citizen |
+| Trigger or precondition | A Case File exists, and the citizen has agreed to receive it. |
+| Expected system behaviour | The PDF contains the approved Case File contents and the statement required by FR-CASE-015. |
+| Expected outcome | The citizen can receive the Case File as a document. |
+| Alternative or failure behaviour | If the PDF cannot be generated, nothing is sent, the citizen is told if they can still be reached in the conversation, and the failure is visible to the Admin. |
+| Priority | Should Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 18.3, 18.4, 26.2 |
+| Business rules | BR-011, BR-012, BR-013, BR-024 |
+| Dependencies and open questions | Confirmed by DEC-014 and DEC-015. The contents are still proposed, and how long a generated PDF is kept is open. See OQ-007, OQ-016. |
+
+**Acceptance criteria**
+
+1. Given a generated PDF, then its content matches the Case File and adds nothing to the approved contents.
+2. Given a generated PDF, then it contains the statement required by FR-CASE-015 and no government emblem or title.
+3. Given generation fails, then the citizen is not told that a Case File was sent.
 
 ### 6.13 Citizen Assistance Record Management
 
@@ -2825,7 +2877,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
 | Vision | Sections 19, 13.1 |
-| Business rules | BR-011, BR-012, BR-024, BR-045 |
+| Business rules | BR-011, BR-012, BR-024, BR-045, BR-052 |
 | Dependencies and open questions | The boundary between this record and the Case File needs definition. Transcripts are covered by FR-RECORD-017. See OQ-006, OQ-007, OQ-017. |
 
 **Acceptance criteria**
@@ -2840,7 +2892,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record how each consented assistance interaction ended. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A consented interaction ends. |
 | Expected system behaviour | An outcome is recorded, for example guidance completed, no scheme found, out of scope, could not be answered reliably, declined or interrupted. |
 | Expected outcome | The result of assistance can be reviewed. |
@@ -2907,10 +2959,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record whether a consented assistance interaction leaves something open and what kind. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A consented interaction leaves something open, such as an action for the citizen, an agreed written message or a point of scheme information to check. |
 | Expected system behaviour | The open point and its reason are recorded and shown as pending. It does not create a callback or a personal consultation. |
-| Expected outcome | The Super Admin can see which records or scheme information need administrative attention. |
+| Expected outcome | The Admin can see which records or scheme information need administrative attention. |
 | Alternative or failure behaviour | If the citizen did not agree to receive messages, the record says that none may be sent. |
 | Priority | Should Have |
 | Decision status | Confirmed Scope |
@@ -2929,9 +2981,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let only an authorized person retrieve assistance records. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin looks for an assistance record. |
-| Expected system behaviour | The signed-in Super Admin can open it. Others are refused. |
+| Actor | Admin |
+| Trigger or precondition | The Admin looks for an assistance record. |
+| Expected system behaviour | The signed-in Admin can open it. Others are refused. |
 | Expected outcome | Records support assistance without being exposed. |
 | Alternative or failure behaviour | If no record is found, that is stated. |
 | Priority | Must Have |
@@ -2942,15 +2994,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given a signed-in Super Admin, then an existing record can be opened.
+1. Given a signed-in Admin, then an existing record can be opened.
 2. Given a person who is not signed in, then no record content is shown.
 
 #### FR-RECORD-007 — Correct an assistance record
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin correct inaccurate information in an assistance record. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin correct inaccurate information in an assistance record. |
+| Actor | Admin |
 | Trigger or precondition | An error is found or a citizen asks for a correction. |
 | Expected system behaviour | The correction and its date are recorded, and it remains visible that a correction was made. |
 | Expected outcome | Records can be kept accurate. |
@@ -2973,7 +3025,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let citizen information be deleted according to the approved retention and deletion policy. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An approved retention period ends, or a valid deletion request is received. |
 | Expected system behaviour | The information covered by the policy is removed and the completion of the action is recorded without keeping the deleted content. |
 | Expected outcome | Information is not kept longer than the policy allows. |
@@ -2997,7 +3049,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show only the citizen information needed for the task in lists, search results and summaries. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Assistance records, Case Files or requests are listed. |
 | Expected system behaviour | Lists show enough to identify the item. Full personal details appear only when an item is opened. |
 | Expected outcome | Citizen information is not exposed unnecessarily. |
@@ -3032,7 +3084,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given a completed ordinary call, then no full call audio is available in JANSAHAAYAK records.
-2. Given the Super Admin opens a record, then it offers no full call recording.
+2. Given the Admin opens a record, then it offers no full call recording.
 3. Given temporary audio is needed during a call, then FR-RECORD-016 applies and it is not offered as a recording.
 
 #### FR-RECORD-011 — Let a verified citizen hear their own earlier information
@@ -3129,7 +3181,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record when an assistance record or Case File is opened, disclosed, changed or deleted, and when access is refused. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | One of these events occurs. |
 | Expected system behaviour | The entry shows the date and time, the kind of event, the record concerned and who acted. It does not repeat the record's content. |
 | Expected outcome | Unusual or improper access can be noticed and examined. |
@@ -3142,7 +3194,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given the Super Admin opens a Case File, then an entry exists for it.
+1. Given the Admin opens a Case File, then an entry exists for it.
 2. Given a failed verification, then the attempt is recorded without storing the answers given.
 3. Given an entry, then it contains no income, category or other guidance content.
 
@@ -3155,7 +3207,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | The assistant handles speech during a call. |
 | Expected system behaviour | Temporary audio is used only to conduct the call and is removed afterwards. It is not available through the admin website. |
 | Expected outcome | Temporary handling does not turn into recording. |
-| Alternative or failure behaviour | If removal fails, the failure is visible to the Super Admin and is not reported as completed. |
+| Alternative or failure behaviour | If removal fails, the failure is visible to the Admin and is not reported as completed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Unresolved |
 | Vision | Operational need requiring approval; supports Section 19.4 |
@@ -3195,7 +3247,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall exclude conversation content and unnecessary personal information from operational and error logs. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An event or failure is logged. |
 | Expected system behaviour | A log entry describes the event. Where a link to a call or record is needed, a neutral reference is used. |
 | Expected outcome | Logs do not become an uncontrolled second record. |
@@ -3216,8 +3268,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record the verified data-handling terms of each provider that receives citizen information. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record the verified data-handling terms of each provider that receives citizen information. |
+| Actor | Admin |
 | Trigger or precondition | A telephony, speech recognition, speech generation, AI or messaging provider is considered or used. |
 | Expected system behaviour | The entry covers what is received, whether it is recorded or logged, retention, use for training, location and deletion options. Each point shows its evidence and the date verified, or "not verified". |
 | Expected outcome | Privacy statements and decisions rest on evidence. |
@@ -3260,8 +3312,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record the decision on a citizen's data request and give the citizen an outcome or an explanation. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record the decision on a citizen's data request and give the citizen an outcome or an explanation. |
+| Actor | Admin |
 | Trigger or precondition | A request has been recorded and identity or authority has been confirmed. |
 | Expected system behaviour | The decision is fulfilled, partly fulfilled or not fulfilled. For the last two, the approved reason is recorded and explained in plain language. |
 | Expected outcome | No request ends without an answer. |
@@ -3293,7 +3345,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 19.1, 19.5 |
 | Business rules | BR-046 |
-| Dependencies and open questions | The single Super Admin would otherwise review their own decision. The route needs a decision and legal input. See OQ-046, OQ-047. |
+| Dependencies and open questions | The single Admin would otherwise review their own decision. The route needs a decision and legal input. See OQ-046, OQ-047. |
 
 **Acceptance criteria**
 
@@ -3309,11 +3361,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | A notice, answer or message refers to data handled by a provider. |
 | Expected system behaviour | JANSAHAAYAK's own practice and the provider's practice are described separately. Unverified points are described as not confirmed. |
 | Expected outcome | Citizens are not given false assurance. |
-| Alternative or failure behaviour | If the citizen asks for a detail that is not known, the assistant says so and gives the approved contact route. |
+| Alternative or failure behaviour | If the citizen asks for a detail that is not known, the assistant says so and gives the approved information route. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 19.4, 19.5 |
-| Business rules | BR-044 |
+| Business rules | BR-044, BR-051 |
 | Dependencies and open questions | See OQ-006, OQ-021, OQ-045, OQ-047. |
 
 **Acceptance criteria**
@@ -3325,6 +3377,28 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 ### 6.14 Human Assistance and Escalation
 
 **Area status:** Withdrawn by DEC-001. JANSAHAAYAK provides no human assistance to citizens. The entries below are history only and must not be implemented. Behaviour when the assistant cannot answer is covered by FR-CALL-012, FR-CALL-015 and WF-34.
+
+**Review of the withdrawn requirements.** The table covers all 17 entries withdrawn by DEC-001, including those in other areas. Where a useful capability remained, an existing requirement already covers it, so no entry was restored and no new ID was needed.
+
+| Requirement | Purpose | Only about human support? | Capability that remains |
+|---|---|---|---|
+| FR-HUMAN-001 | Recognise that a person is needed | Partly | Recognising that the assistant cannot answer: FR-CALL-012 |
+| FR-HUMAN-002 | Offer help from a person | Yes | None. FR-CALL-015 states that no person is available |
+| FR-HUMAN-003 | Record a request for help from a person | Yes | None |
+| FR-HUMAN-004 | Record why a person is needed | Partly | Recording that a question could not be answered reliably: FR-RECORD-002 |
+| FR-HUMAN-005 | Track such a request | Yes | None. Data requests are tracked separately under FR-ADMIN-009 |
+| FR-HUMAN-006 | Callback request | Yes | None |
+| FR-HUMAN-007 | Say that no person is available now | Partly | Stating a limit honestly: FR-CALL-012 |
+| FR-HUMAN-008 | Explain what happens after a request | Partly | Explaining the citizen's own next steps: FR-CALL-006 |
+| FR-HUMAN-009 | Record the result of human help | Partly | Recording the outcome of the AI interaction: FR-RECORD-002 |
+| FR-HUMAN-010 | Record attempts to contact the citizen | Yes | None |
+| FR-CASE-009 | Show escalation details in the Case File | Yes | None |
+| FR-ADMIN-005 | List requests for human help | Yes | None. FR-ADMIN-006 covers administrative items only |
+| FR-CASEADM-004 | List open assistance cases | Partly | Open administrative items: FR-RECORD-005 and FR-ADMIN-006 |
+| FR-CASEADM-005 | Change the status of a request | Yes | None |
+| FR-CASEADM-006 | Show what is needed to resolve a case | Partly | Viewing records and Case Files: FR-CASEADM-002 and FR-CASEADM-003 |
+| FR-NOTIFY-001 | Acknowledge a request for human help | Yes | None |
+| FR-NOTIFY-002 | Report a callback status change | Yes | None. FR-NOTIFY-003 and FR-NOTIFY-004 concern written information and remain |
 
 #### FR-HUMAN-001 — Recognise when automated assistance is insufficient
 
@@ -3456,9 +3530,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Former vision reference | Operational need requiring approval; supports Sections 17.3, 13.2, 14.4 (Project Vision Version 1.0) |
 | Former acceptance criteria | 1. Given an unanswered attempt, then it is listed with its date and the request stays open until the approved limit is reached. 2. Given another person answers, then the record notes that the citizen was not reached and the request's subject is not disclosed. 3. Given contact consent was withdrawn, then no further attempt is made. |
 
-### 6.15 WhatsApp Supporting Communication
+### 6.15 WhatsApp Conversations and Communication
 
-**Area status:** Proposed. Supporting messages only. Integration requires validation.
+**Area status:** Confirmed Scope. WhatsApp is a primary V1 channel (DEC-007) and carries AI conversations, written information and the Case File PDF. Conversations are Confirmed Scope. The other features stay Requires Validation, because they depend on provider access and platform rules.
 
 #### FR-WA-001 — Offer an optional assistance summary by WhatsApp
 
@@ -3471,10 +3545,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen can keep a written summary if they want one. |
 | Alternative or failure behaviour | If the channel is not available, it is not offered. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 18.3, 26.1 |
 | Business rules | BR-011, BR-013 |
-| Dependencies and open questions | Depends on business access, number approval and messaging permission. See OQ-004, OQ-009. |
+| Dependencies and open questions | Depends on business access, number approval and messaging permission. The summary is a message and not the Case File PDF (FR-WA-013). Whether both are needed is open. See OQ-004, OQ-009, OQ-055. |
 
 **Acceptance criteria**
 
@@ -3492,7 +3566,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen has a written summary. |
 | Alternative or failure behaviour | If sending fails, FR-WA-008 applies. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 18.3 |
 | Business rules | BR-010, BR-013, BR-024, BR-040 |
 | Dependencies and open questions | Message content may need provider approval. See OQ-004, OQ-009. |
@@ -3514,7 +3588,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen can read what was explained. |
 | Alternative or failure behaviour | If the information is unverified, the message says so or the item is left out. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Section 13.3 |
 | Business rules | BR-004, BR-006, BR-011, BR-040 |
 | Dependencies and open questions | See OQ-004. |
@@ -3536,7 +3610,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen can open the correct official page. |
 | Alternative or failure behaviour | If no official link is recorded, none is sent and the citizen is told. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 13.1 |
 | Business rules | BR-004, BR-011, BR-040 |
 | Dependencies and open questions | See OQ-004, OQ-022. |
@@ -3558,7 +3632,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen has a written preparation list. |
 | Alternative or failure behaviour | If the list is incomplete, the message says so. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Section 13.3 |
 | Business rules | BR-004, BR-006, BR-011, BR-013, BR-040 |
 | Dependencies and open questions | See OQ-004. |
@@ -3582,7 +3656,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | The citizen can follow the steps later. |
 | Alternative or failure behaviour | If the procedure is under review, the message says that it must be checked officially. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Section 13.3 |
 | Business rules | BR-004, BR-008, BR-011, BR-040 |
 | Dependencies and open questions | See OQ-004. |
@@ -3597,21 +3671,21 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall obtain the citizen's agreement before sending any WhatsApp message. |
+| Description | The system shall obtain the citizen's agreement before sending any WhatsApp message other than a reply in a conversation the citizen started. |
 | Actor | Citizen |
 | Trigger or precondition | A WhatsApp message is about to be offered or sent. |
-| Expected system behaviour | The assistant says what will be sent and to which number, and asks for agreement. Follow-up messages need their own agreement. |
+| Expected system behaviour | The assistant says what will be sent and to which number, and asks for agreement. Follow-up messages need their own agreement. Writing to JANSAHAAYAK is not agreement to later messages. |
 | Expected outcome | No citizen receives an unrequested message. |
 | Alternative or failure behaviour | If agreement is unclear, nothing is sent. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 19.2 |
 | Business rules | BR-011, BR-040, BR-041 |
-| Dependencies and open questions | Required for any use of WhatsApp; provider opt-in rules need validation. See OQ-004, OQ-006. |
+| Dependencies and open questions | Required for any use of WhatsApp; provider opt-in rules need validation. The notice and consent at the start of a WhatsApp conversation are open. See OQ-004, OQ-006, OQ-052. |
 
 **Acceptance criteria**
 
-1. Given no recorded agreement, then no message is sent.
+1. Given no recorded agreement, then no message is sent except a reply in a conversation the citizen started.
 2. Given agreement to one summary, then later follow-up messages are not sent on that basis alone.
 3. Given consent for WhatsApp messages was withdrawn, then no further message is sent.
 
@@ -3622,40 +3696,41 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall record a failed WhatsApp delivery and avoid telling the citizen that it was delivered. |
 | Actor | Citizen |
 | Trigger or precondition | A message is not accepted or not delivered. |
-| Expected system behaviour | The failure is visible to the Super Admin. If the citizen is still on the call, they are told and given the information orally. |
+| Expected system behaviour | The failure is visible to the Admin. If the citizen is still on the call, they are told and given the information orally. |
 | Expected outcome | A missing message does not go unnoticed. |
 | Alternative or failure behaviour | If delivery status is not available, it is recorded as unknown. |
 | Priority | Could Have |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Section 13.3 |
+| Decision status | Requires Validation |
+| Vision | Section 13.3; clarification approved by DEC-004 |
 | Business rules | None |
-| Dependencies and open questions | Delivery reporting depends on the provider. See OQ-004, OQ-023. |
+| Dependencies and open questions | Delivery reporting depends on the provider. See OQ-004. |
 
 **Acceptance criteria**
 
-1. Given a delivery failure, then it is visible to the Super Admin.
+1. Given a delivery failure, then it is visible to the Admin.
 2. Given unknown delivery status, then it is not shown as delivered.
 
 #### FR-WA-009 — Handle messages the channel does not support
 
 | Field | Detail |
 |---|---|
-| Description | The system shall tell a WhatsApp user who sends an unsupported message how to get assistance by phone. |
+| Description | The system shall tell a WhatsApp user who sends unsupported content what they can do instead. |
 | Actor | Citizen |
-| Trigger or precondition | A citizen sends a message to a JANSAHAAYAK WhatsApp number in the approved channel. |
-| Expected system behaviour | A short reply says that the channel does not provide conversational assistance and names the phone service. |
-| Expected outcome | The citizen is not left expecting an answer from an assistant. |
+| Trigger or precondition | A citizen sends content that the channel does not support, such as a voice note, an image or a document. |
+| Expected system behaviour | A short reply says that this kind of content cannot be handled, asks the citizen to write the question as text and names the phone service. |
+| Expected outcome | The citizen is not left waiting for an answer and knows how to continue. |
 | Alternative or failure behaviour | If replying is not permitted or possible, this limit is stated in the messages that are sent. |
 | Priority | Could Have |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Section 13.3 |
+| Decision status | Requires Validation |
+| Vision | Section 13.3; clarification approved by DEC-004 and revised by DEC-006 |
 | Business rules | BR-016 |
-| Dependencies and open questions | An independent WhatsApp assistant is out of scope. See OQ-004, OQ-023. |
+| Dependencies and open questions | Text messages are the confirmed form. Whether voice notes, images or documents from citizens can be supported needs validation and a decision (DEC-007), and how received files are treated is open. See OQ-004, OQ-052. |
 
 **Acceptance criteria**
 
-1. Given an incoming question, then the reply gives no scheme guidance.
-2. Given an incoming question, then the reply, where sent, directs the citizen to the phone service.
+1. Given unsupported content, then the reply does not claim that it was read, heard or checked.
+2. Given unsupported content, then the reply, where sent, offers text messages and the phone service.
+3. Given a supported text question, then FR-WA-011 applies instead.
 
 #### FR-WA-010 — Limit citizen information in WhatsApp messages
 
@@ -3664,33 +3739,103 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall include only the citizen information necessary for the message purpose in a WhatsApp message. |
 | Actor | Citizen |
 | Trigger or precondition | A WhatsApp message is prepared. |
-| Expected system behaviour | Sensitive personal details mentioned in the call, such as income or social category, are left out unless approved as necessary. |
+| Expected system behaviour | Sensitive personal details given by the citizen in a call or message, such as income or social category, are left out of JANSAHAAYAK's messages unless approved as necessary. The Case File PDF contains only the approved Case File contents. |
 | Expected outcome | A message seen by someone else reveals as little as possible. |
 | Alternative or failure behaviour | If a message cannot be useful without sensitive details, the citizen is told and the information is given orally. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 19.1 |
 | Business rules | BR-012 |
-| Dependencies and open questions | The approved list does not exist yet. See OQ-004, OQ-014. |
+| Dependencies and open questions | The approved list does not exist yet. Which sensitive details may be asked for in a WhatsApp conversation is open. See OQ-004, OQ-014, OQ-016, OQ-052. |
 
 **Acceptance criteria**
 
 1. Given a summary message, then it contains no identity number or bank detail.
 2. Given a summary message, then each personal detail in it is on the approved list.
+3. Given a WhatsApp conversation, then no identity number, bank detail or document is asked for.
+
+#### FR-WA-011 — Hold an AI conversation by WhatsApp
+
+| Field | Detail |
+|---|---|
+| Description | The system shall let a citizen hold a two-way conversation with the AI assistant by WhatsApp. |
+| Actor | Citizen |
+| Trigger or precondition | The channel is available, and a citizen writes to the JANSAHAAYAK WhatsApp number. |
+| Expected system behaviour | The first reply gives the disclosure: an automated AI assistant and not a human, possible processing by external technology providers, and use of the information to give the requested help. The assistant then answers in a language that is ready for use, asks only for necessary facts, accepts the circumstances the citizen provides and keeps the context of the conversation. |
+| Expected outcome | The citizen receives scheme, eligibility, document and application guidance in the conversation. |
+| Alternative or failure behaviour | If the assistant cannot reply or the channel is unavailable, the citizen is not given an invented answer. Where a message can be sent, it names the phone service. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.3, 17.1, 26.2 |
+| Business rules | BR-012, BR-015, BR-018, BR-050, BR-051, BR-052 |
+| Dependencies and open questions | Confirmed by DEC-006, DEC-007 and DEC-012. Text messages are the confirmed form; other message types need validation. Delivery depends on provider access. Wording, languages, sensitive details, linking with calls and the end of a conversation are open. See OQ-004, OQ-006, OQ-021, OQ-052. |
+
+**Acceptance criteria**
+
+1. Given a citizen's text question within scope, then the assistant answers it or asks a relevant question in the same conversation.
+2. Given a first message, then the reply contains the disclosure before the citizen is asked for personal circumstances.
+3. Given an earlier record exists for the same phone number, then nothing from it is revealed on the basis of the number alone.
+4. Given the citizen answers a question, then later replies take the answer into account.
+
+#### FR-WA-012 — Apply the same guidance rules on WhatsApp as on calls
+
+| Field | Detail |
+|---|---|
+| Description | The system shall apply the rules for spoken scheme guidance equally to WhatsApp conversations. |
+| Actor | Citizen |
+| Trigger or precondition | The assistant gives guidance or states a limit in a WhatsApp conversation. |
+| Expected system behaviour | Scheme discovery, eligibility, benefit, document and application guidance use the same approved information and limits as on calls. Official portal links are given in the conversation. When no verified answer exists, the assistant says so and names the official source or channel. |
+| Expected outcome | A citizen receives guidance of the same meaning on either channel. |
+| Alternative or failure behaviour | If a rule cannot be met in a message, the assistant does not give that guidance and says so. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.3, 17.1, 17.2, 20.1 |
+| Business rules | BR-004, BR-005, BR-006, BR-008, BR-009, BR-010, BR-016, BR-050 |
+| Dependencies and open questions | Confirmed by DEC-006 and DEC-007, so that both primary channels follow the same rules. Delivery depends on provider access. See OQ-004, OQ-052. |
+
+**Acceptance criteria**
+
+1. Given the same question and facts on both channels, then the scheme facts and limits stated have the same meaning.
+2. Given an unverified detail, then it is withheld or explicitly qualified.
+3. Given an eligibility question, then the answer is presented as guidance and not as a decision.
+4. Given the citizen asks for a person, then the assistant says that no human operator is available and offers no callback or transfer.
+5. Given the citizen asks to apply by message, then the assistant declines and names the official channel.
+
+#### FR-WA-013 — Send the Case File PDF as a WhatsApp attachment
+
+| Field | Detail |
+|---|---|
+| Description | The system shall send the Case File PDF to a citizen who uses WhatsApp as a document attachment. |
+| Actor | Citizen |
+| Trigger or precondition | The PDF exists, the citizen uses WhatsApp and has agreed to receive it. |
+| Expected system behaviour | The PDF is sent in the citizen's WhatsApp conversation, with a short message that says what it is. |
+| Expected outcome | The citizen has the Case File in WhatsApp. |
+| Alternative or failure behaviour | If the attachment cannot be sent, FR-WA-008 applies, and the key points are given in the conversation. A link is not silently sent instead. |
+| Priority | Should Have |
+| Decision status | Requires Validation |
+| Vision | Sections 13.3, 18.3, 26.2 |
+| Business rules | BR-011, BR-012, BR-013, BR-024, BR-040 |
+| Dependencies and open questions | The delivery route is confirmed by DEC-014. Whether the chosen provider and the platform rules allow it must be validated. See OQ-004, OQ-014, OQ-055. |
+
+**Acceptance criteria**
+
+1. Given agreement, when the provider supports attachments, then the PDF arrives as a document and not only as a link.
+2. Given the citizen has not agreed, then no PDF is sent.
+3. Given the delivery status is failed or unknown, then the Case File is not reported as delivered.
 
 ### 6.16 Administrative Authentication and Access
 
-**Area status:** Confirmed Scope. Access for one Super Admin.
+**Area status:** Confirmed Scope. Access for one Admin.
 
 #### FR-AUTH-001 — Sign in to the admin website
 
 | Field | Detail |
 |---|---|
-| Description | The system shall require the Super Admin to sign in before any administrative function is available. |
-| Actor | Super Admin |
+| Description | The system shall require the Admin to sign in before any administrative function is available. |
+| Actor | Admin |
 | Trigger or precondition | A person opens the admin website. |
 | Expected system behaviour | The person is asked to sign in. After successful sign-in the administrative functions are shown. |
-| Expected outcome | Only the Super Admin reaches administrative functions. |
+| Expected outcome | Only the Admin reaches administrative functions. |
 | Alternative or failure behaviour | If sign-in fails, FR-AUTH-002 applies. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -3708,7 +3853,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall refuse access after an unsuccessful sign-in and show a message that does not reveal which detail was wrong. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Incorrect sign-in details are submitted. |
 | Expected system behaviour | Access is refused, a general message is shown and another attempt is possible within the approved limits. |
 | Expected outcome | Access is protected and the legitimate user knows to try again. |
@@ -3717,7 +3862,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 13.2, 19.1 |
 | Business rules | BR-019 |
-| Dependencies and open questions | Attempt limits and recovery belong to later documents. See OQ-023. |
+| Dependencies and open questions | Attempt limits belong to later documents. The recovery route is open, and there is only one administrative account. See OQ-023, OQ-050. |
 
 **Acceptance criteria**
 
@@ -3728,9 +3873,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin sign out at any time. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin chooses to sign out. |
+| Description | The system shall let the Admin sign out at any time. |
+| Actor | Admin |
+| Trigger or precondition | The Admin chooses to sign out. |
 | Expected system behaviour | Access ends and sign-in is required again. |
 | Expected outcome | Nobody using the same device afterwards can reach administrative content. |
 | Alternative or failure behaviour | If sign-out cannot be confirmed, the user is told. |
@@ -3742,8 +3887,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given the Super Admin has signed out, when a previously opened administrative page is requested, then sign-in is required.
-2. Given the Super Admin has signed out, when the user navigates back, then no citizen record or scheme administration content can be used without sign-in.
+1. Given the Admin has signed out, when a previously opened administrative page is requested, then sign-in is required.
+2. Given the Admin has signed out, when the user navigates back, then no citizen record or scheme administration content can be used without sign-in.
 3. Given sign-out succeeds, then the user sees a confirmation.
 4. Given sign-out cannot be confirmed, then the user is told and is not shown a confirmation.
 
@@ -3752,8 +3897,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall require a new sign-in after the approved period of inactivity. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin has been inactive for the approved period. |
+| Actor | Admin |
+| Trigger or precondition | The Admin has been inactive for the approved period. |
 | Expected system behaviour | Access is suspended and the user is told why they must sign in again. |
 | Expected outcome | An unattended session does not stay open. |
 | Alternative or failure behaviour | If unsaved work would be lost, the user is warned where possible. |
@@ -3773,9 +3918,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall refuse any request for administrative or citizen information from a person without authorized access. |
-| Actor | Super Admin |
-| Trigger or precondition | Someone who is not signed in as Super Admin tries to reach a protected page or record. |
+| Description | The system shall refuse any request for administrative or citizen information from a person without authorized access. A citizen who opens a valid Case File link has access to that one PDF only (FR-NOTIFY-006). |
+| Actor | Admin |
+| Trigger or precondition | Someone who is not signed in as Admin tries to reach a protected page or record. |
 | Expected system behaviour | Access is refused without showing the content or confirming that a particular record exists. |
 | Expected outcome | Citizen records are protected from unauthorized viewing. |
 | Alternative or failure behaviour | If authorization cannot be determined, access is refused. |
@@ -3783,19 +3928,19 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Confirmed Scope |
 | Vision | Sections 13.2, 19.1 |
 | Business rules | BR-012, BR-019 |
-| Dependencies and open questions | None identified. |
+| Dependencies and open questions | The only exception is the delivery confirmed by DEC-015. See OQ-054. |
 
 **Acceptance criteria**
 
-1. Given a direct link to a Case File, when it is opened without sign-in, then no content is shown.
+1. Given the address of a Case File on the admin website, when it is opened without sign-in, then no content is shown.
 2. Given access is refused, then the message does not say whether the record exists.
 
-#### FR-AUTH-006 — Keep first-release access to one Super Admin
+#### FR-AUTH-006 — Keep first-release access to one Admin
 
 | Field | Detail |
 |---|---|
-| Description | The system shall provide administrative access for one Super Admin only in the first release. |
-| Actor | Super Admin |
+| Description | The system shall provide administrative access for one Admin only in the first release. |
+| Actor | Admin |
 | Trigger or precondition | Administrative access is set up or requested. |
 | Expected system behaviour | No function offers Data Manager, Scheme Reviewer or Auditor access. |
 | Expected outcome | The first release matches the confirmed operating model. |
@@ -3813,17 +3958,17 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.17 Administrative Dashboard
 
-**Area status:** Confirmed Scope. Operational overview for the Super Admin.
+**Area status:** Confirmed Scope. Operational overview for the Admin.
 
 #### FR-ADMIN-001 — View an operational overview
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin an overview of current operational information. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the dashboard. |
+| Description | The system shall show the Admin an overview of current operational information. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens the dashboard. |
 | Expected system behaviour | The overview shows items in the areas covered by FR-ADMIN-002 to FR-ADMIN-004, FR-ADMIN-006 and FR-ADMIN-007 and gives access to each. |
-| Expected outcome | The Super Admin can see the state of the service in one place. |
+| Expected outcome | The Admin can see the state of the service in one place. |
 | Alternative or failure behaviour | If part of the information is unavailable, that part is marked and the rest is still shown. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -3840,9 +3985,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the maintained schemes with their verification status. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the scheme overview. |
+| Description | The system shall show the Admin the maintained schemes with their verification status. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens the scheme overview. |
 | Expected system behaviour | Each scheme shows its status and last review date, and can be opened. |
 | Expected outcome | The verification state of the catalogue is visible. |
 | Alternative or failure behaviour | If no schemes exist, the view says so. |
@@ -3864,9 +4009,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin reach assistance records from the dashboard. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin selects assistance records. |
+| Description | The system shall let the Admin reach assistance records from the dashboard. |
+| Actor | Admin |
+| Trigger or precondition | The Admin selects assistance records. |
 | Expected system behaviour | Recent records are listed with limited citizen information and can be opened. |
 | Expected outcome | Records are easy to find. |
 | Alternative or failure behaviour | If none exist, the view says so. |
@@ -3886,9 +4031,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin reach Case Files from the dashboard. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin selects Case Files. |
+| Description | The system shall let the Admin reach Case Files from the dashboard. |
+| Actor | Admin |
+| Trigger or precondition | The Admin selects Case Files. |
 | Expected system behaviour | Case Files are listed with their state and can be opened. |
 | Expected outcome | Case Files are easy to find. |
 | Alternative or failure behaviour | If none exist, the view says so. |
@@ -3921,11 +4066,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the actions waiting for attention. |
-| Actor | Super Admin |
+| Description | The system shall show the Admin the actions waiting for attention. |
+| Actor | Admin |
 | Trigger or precondition | Open data requests, follow-up points, source conflicts or reviews exist. |
 | Expected system behaviour | Pending items are grouped by type and can be opened. |
-| Expected outcome | The Super Admin can decide what to do next. |
+| Expected outcome | The Admin can decide what to do next. |
 | Alternative or failure behaviour | If there are none, the view says so. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -3943,7 +4088,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall highlight records that are incomplete, outdated, conflicting or affected by a failure. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A scheme, Case File, assistance record or message has such a condition. |
 | Expected system behaviour | The record is highlighted with the reason. |
 | Expected outcome | Problems are visible without opening every record. |
@@ -3964,17 +4109,17 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin a history of significant administrative actions. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the activity history. |
+| Description | The system shall show the Admin a history of significant administrative actions. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens the activity history. |
 | Expected system behaviour | The history shows what was done, when and on which item, without showing unnecessary citizen information. |
 | Expected outcome | Administrative activity can be reviewed. |
 | Alternative or failure behaviour | If an entry could not be recorded, that gap is noticeable. |
-| Priority | Should Have |
+| Priority | Must Have |
 | Decision status | Confirmed Scope |
-| Vision | Sections 13.2, 19.1 |
+| Vision | Sections 13.2, 19.1, 26.2 |
 | Business rules | BR-019 |
-| Dependencies and open questions | The list of significant actions and the retention period are not defined. Access to citizen records is covered by FR-RECORD-015, and scheme history by FR-PIPE-054 and FR-PIPE-057. See OQ-007, OQ-024. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). The list of significant actions and the retention period are not defined. Access to citizen records is covered by FR-RECORD-015, and scheme history by FR-PIPE-054 and FR-PIPE-057. See OQ-007, OQ-024. |
 
 **Acceptance criteria**
 
@@ -3987,9 +4132,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin open withdrawals, data requests, failed removals and unverified provider points. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the privacy view. |
+| Description | The system shall show the Admin open withdrawals, data requests, failed removals and unverified provider points. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens the privacy view. |
 | Expected system behaviour | Each matter shows its kind, date, status and next step, with limited citizen information. |
 | Expected outcome | Privacy obligations are not lost among other work. |
 | Alternative or failure behaviour | If there are none, the view says so. If the list cannot be loaded, the failure is shown. |
@@ -4013,10 +4158,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin add a scheme with its eligibility, benefit, document, procedure, authority and applicability information. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin add a scheme with its eligibility, benefit, document, procedure, authority and applicability information. |
+| Actor | Admin |
 | Trigger or precondition | A scheme has been selected for the catalogue. |
-| Expected system behaviour | The Super Admin enters the information. Missing parts can be left marked as missing. |
+| Expected system behaviour | The Admin enters the information. Missing parts can be left marked as missing. |
 | Expected outcome | The scheme exists in the maintained catalogue as unverified. |
 | Alternative or failure behaviour | If saving fails, the user is told and the entered information is not shown as saved. |
 | Priority | Must Have |
@@ -4034,9 +4179,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin view all recorded information on a scheme. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens a scheme. |
+| Description | The system shall let the Admin view all recorded information on a scheme. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens a scheme. |
 | Expected system behaviour | Information, sources, statuses, review dates and open issues are shown together. |
 | Expected outcome | The full state of a scheme is visible. |
 | Alternative or failure behaviour | If the scheme cannot be opened, the user is told. |
@@ -4058,9 +4203,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin change scheme information. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin edits a scheme. |
+| Description | The system shall let the Admin change scheme information. |
+| Actor | Admin |
+| Trigger or precondition | The Admin edits a scheme. |
 | Expected system behaviour | The change is saved, and changed details that had been verified lose that status until reviewed. |
 | Expected outcome | Information can be kept up to date without carrying over old verification. |
 | Alternative or failure behaviour | If saving fails, the earlier information stays in effect. |
@@ -4079,9 +4224,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin add, change or withdraw the source references of a scheme. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin manages the sources of a scheme. |
+| Description | The system shall let the Admin add, change or withdraw the source references of a scheme. |
+| Actor | Admin |
+| Trigger or precondition | The Admin manages the sources of a scheme. |
 | Expected system behaviour | References can be linked to details. Before a reference is withdrawn, the affected details are shown. |
 | Expected outcome | Source links stay accurate. |
 | Alternative or failure behaviour | If the withdrawal leaves a verified detail without a source, that detail becomes unverified. |
@@ -4100,9 +4245,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin change a verification status only as part of a recorded review. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin wants to change a status. |
+| Description | The system shall let the Admin change a verification status only as part of a recorded review. |
+| Actor | Admin |
+| Trigger or precondition | The Admin wants to change a status. |
 | Expected system behaviour | The change requires a review outcome under FR-VERIFY-002. Marking as verified requires a linked official source. |
 | Expected outcome | No information becomes verified by accident. |
 | Alternative or failure behaviour | If a requirement is not met, the change is refused with the reason. |
@@ -4114,15 +4259,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given no linked source, when the Super Admin tries to mark a detail verified, then the change is refused.
+1. Given no linked source, when the Admin tries to mark a detail verified, then the change is refused.
 2. Given a status change, then a matching review entry exists.
 
 #### FR-SCHEME-006 — Record review notes
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record notes with a scheme review. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record notes with a scheme review. |
+| Actor | Admin |
 | Trigger or precondition | A review is carried out. |
 | Expected system behaviour | The note is kept with the review and is not presented to citizens. |
 | Expected outcome | The reasoning behind a decision is preserved. |
@@ -4143,10 +4288,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show which parts of a scheme are missing. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A scheme lacks eligibility, benefit, document, procedure, authority, applicability or source information. |
 | Expected system behaviour | The missing parts are named in the scheme view and the scheme is shown as incomplete. |
-| Expected outcome | The Super Admin knows what to complete. |
+| Expected outcome | The Admin knows what to complete. |
 | Alternative or failure behaviour | If a part is officially not published, it can be recorded as such instead of missing. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -4163,9 +4308,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark scheme information as outdated. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin finds that information is no longer current. |
+| Description | The system shall let the Admin mark scheme information as outdated. |
+| Actor | Admin |
+| Trigger or precondition | The Admin finds that information is no longer current. |
 | Expected system behaviour | The information gets the outdated status with a reason and stays visible for review. |
 | Expected outcome | Old information is kept as history and not presented as current. |
 | Alternative or failure behaviour | If only part of a scheme is outdated, only that part is marked. |
@@ -4186,10 +4331,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show the open source conflicts of a scheme in the scheme view. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A scheme has a conflict recorded under FR-VERIFY-007. |
 | Expected system behaviour | The affected detail, each version and its source are shown side by side. |
-| Expected outcome | The Super Admin can review the conflict in context. |
+| Expected outcome | The Admin can review the conflict in context. |
 | Alternative or failure behaviour | If a source is unavailable, its recorded reference is still shown. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -4201,7 +4346,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given an open conflict, then each conflicting version and its source are visible in the scheme view.
 2. Given one of the sources is unavailable, then its recorded reference and version are still shown.
-3. Given an open conflict, when the Super Admin tries to mark the detail verified without recording a resolution, then this is refused.
+3. Given an open conflict, when the Admin tries to mark the detail verified without recording a resolution, then this is refused.
 4. Given a resolution is recorded under FR-VERIFY-008, then the conflict is no longer shown as open and remains in the history.
 5. Given a conflict on one detail, then the status of unrelated details is unchanged.
 
@@ -4209,33 +4354,36 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall make a scheme available for citizen guidance only after the Super Admin has released it. |
-| Actor | Super Admin |
+| Description | The system shall make a scheme version available for citizen guidance only when the Admin explicitly publishes an approved version. |
+| Actor | Admin |
 | Trigger or precondition | A scheme has been prepared and reviewed. |
-| Expected system behaviour | Release is refused when applicability in Rajasthan or the official source is not recorded. The Super Admin can withdraw a released scheme at any time. |
+| Expected system behaviour | Release is refused when applicability in Rajasthan or the official source is not recorded. Publication is a separate action from approval (DEC-020). Before publishing, the Admin sees a preview of what citizens will receive, including the details marked as unconfirmed, and confirms explicitly (DEC-019). An approved but unpublished version does not replace the published one. The Admin can withdraw a released scheme at any time. |
 | Expected outcome | Draft schemes do not reach citizens. |
 | Alternative or failure behaviour | If a released scheme is withdrawn, later calls no longer use it for guidance. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Proposed clarification requiring approval; related to Sections 14.3, 20.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 14.3, 20.1, 26.2 |
 | Business rules | BR-001, BR-002, BR-006, BR-047 |
-| Dependencies and open questions | The minimum conditions for release need approval. If the pipeline is approved, release also requires an approved version (FR-PIPE-047, FR-PIPE-050). In this requirement, "withdraw" means removing the release. The distinct statuses are in FR-SCHEME-012 to FR-SCHEME-014. See OQ-001, OQ-012, OQ-023. |
+| Dependencies and open questions | The control is confirmed by DEC-016. In this document, release means publication (DEC-020). Publication requires an approved version (FR-PIPE-047, FR-PIPE-050). In this requirement, "withdraw" means removing the release. The distinct statuses are in FR-SCHEME-012 to FR-SCHEME-014. See OQ-001, OQ-012, OQ-051. |
 
 **Acceptance criteria**
 
 1. Given an unreleased scheme, then discovery does not present it.
 2. Given a scheme without recorded Rajasthan applicability, then release is refused.
 3. Given a scheme is withdrawn, then later discovery does not present it.
+4. Given an approved version, then it is not available to the assistant until the Admin publishes it.
+5. Given the Admin starts publication, then a preview is shown and explicit confirmation is required.
+6. Given a newer version is approved but not published, then the assistant keeps using the published version.
 
 #### FR-SCHEME-011 — Find a scheme
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin find schemes by name, level of government and verification status. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin looks for a scheme. |
+| Description | The system shall let the Admin find schemes by name, level of government and verification status. |
+| Actor | Admin |
+| Trigger or precondition | The Admin looks for a scheme. |
 | Expected system behaviour | Matching schemes are listed with their status. |
-| Expected outcome | The Super Admin can find a scheme without reading through the whole catalogue. |
+| Expected outcome | The Admin can find a scheme without reading through the whole catalogue. |
 | Alternative or failure behaviour | If nothing matches, the view says so. |
 | Priority | Should Have |
 | Decision status | Proposed |
@@ -4253,12 +4401,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin suspend an approved scheme temporarily. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin suspend an approved scheme temporarily. |
+| Actor | Admin |
 | Trigger or precondition | The authority has suspended the scheme, or its information is too doubtful for guidance. |
 | Expected system behaviour | A reason is required. It shows whether the authority suspended the scheme or JANSAHAAYAK paused its own guidance. The approved version and history are kept. |
 | Expected outcome | A scheme is taken out of guidance without being lost or called discontinued. |
-| Alternative or failure behaviour | If suspension cannot be saved, the Super Admin is told and the scheme is shown as still active. |
+| Alternative or failure behaviour | If suspension cannot be saved, the Admin is told and the scheme is shown as still active. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 11.2, 13.2, 20.4 |
@@ -4276,8 +4424,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record a scheme as permanently withdrawn. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin record a scheme as permanently withdrawn. |
+| Actor | Admin |
 | Trigger or precondition | An official source states that the scheme has been discontinued, or it was included in the catalogue by mistake. |
 | Expected system behaviour | The reason is recorded. Discontinuation by the authority requires an official source. The scheme is removed from guidance, and its record is kept for the approved period. |
 | Expected outcome | A discontinued scheme is not offered, and past guidance can still be understood. |
@@ -4299,8 +4447,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark a continuing scheme as inactive when it currently has no open or announced application period. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin mark a continuing scheme as inactive when it currently has no open or announced application period. |
+| Actor | Admin |
 | Trigger or precondition | The scheme still exists, but citizens cannot apply for it at present. |
 | Expected system behaviour | The scheme stays in the catalogue and remains subject to review. Guidance may describe it as not currently open. |
 | Expected outcome | A recurring scheme between two periods is neither offered as open nor treated as discontinued. |
@@ -4322,7 +4470,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall make a suspended or inactive scheme available again only after its information has been reviewed and approved. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | The reason for suspension or inactivity no longer applies. |
 | Expected system behaviour | Details that may have changed are listed for review. Approval and restoration are recorded. |
 | Expected outcome | A scheme does not return with old information. |
@@ -4344,17 +4492,17 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark a single published detail as unverified, outdated, conflicting or unavailable without taking the whole scheme out of guidance. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin mark a single published detail as unverified, outdated, conflicting or unavailable without taking the whole scheme out of guidance. |
+| Actor | Admin |
 | Trigger or precondition | One detail is doubtful while the rest of the scheme remains supported. |
 | Expected system behaviour | The change takes effect at once for the assistant. Other details keep their own status. |
 | Expected outcome | Citizens keep access to what is confirmed and are told what is not. |
-| Alternative or failure behaviour | If the detail is essential under the approved rule, for example applicability in Rajasthan, the Super Admin is asked to suspend the scheme. |
+| Alternative or failure behaviour | If the detail is essential under the approved rule, for example applicability in Rajasthan, the Admin is asked to suspend the scheme. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 20.1, 13.2 |
 | Business rules | BR-006, BR-048 |
-| Dependencies and open questions | The list of essential details depends on OQ-032. FR-SCHEME-008 covers marking information as outdated. See OQ-032, OQ-049. |
+| Dependencies and open questions | Partial publication is allowed under DEC-018. The list of essential details depends on OQ-032. FR-SCHEME-008 covers marking information as outdated. See OQ-032, OQ-049. |
 
 **Acceptance criteria**
 
@@ -4368,10 +4516,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show which retained assistance records and Case Files relied on a scheme version found to be incorrect. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin identifies a published version or detail as incorrect. |
+| Actor | Admin |
+| Trigger or precondition | The Admin identifies a published version or detail as incorrect. |
 | Expected system behaviour | The period in which it was in use and the retained records that relied on it are shown, with limited citizen information. |
-| Expected outcome | The Super Admin knows how far the error may have reached. |
+| Expected outcome | The Admin knows how far the error may have reached. |
 | Alternative or failure behaviour | If some calls were not retained, the view says that its result may be incomplete. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -4390,7 +4538,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record whether a scheme's application period is dated, continuous, announced for the future, not announced or unknown. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Application information is entered or reviewed. |
 | Expected system behaviour | A dated period has an opening and closing date where officially stated. A continuous period needs an official basis. "Not announced" and "unknown" have no dates. |
 | Expected outcome | The assistant can describe the real situation without inventing a date. |
@@ -4412,7 +4560,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall treat a dated application period as ended once its recorded closing date has passed and list the scheme for review. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | The verified closing date has passed. |
 | Expected system behaviour | From then on the period is not offered as open. An extension counts only after it has been verified and approved. |
 | Expected outcome | Citizens are not sent to an application that has closed. |
@@ -4434,8 +4582,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin which year-specific details of a scheme exist for each academic year and which are missing. |
-| Actor | Super Admin |
+| Description | The system shall show the Admin which year-specific details of a scheme exist for each academic year and which are missing. |
+| Actor | Admin |
 | Trigger or precondition | A scheme has details that can change by year. |
 | Expected system behaviour | Eligibility, income limits, benefits, documents, application dates and other yearly conditions are shown by year with their status. |
 | Expected outcome | Gaps for the new year are visible before citizens ask. |
@@ -4480,7 +4628,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record whether a catalogue entry is an ongoing scheme, a recurring programme, a single-year scholarship, a one-time programme or a temporary announcement. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An entry is created or reviewed. |
 | Expected system behaviour | The kind is shown with the entry and affects its review. An announcement is linked to its scheme where one exists and is not presented as a separate scheme. |
 | Expected outcome | Short-lived notices and continuing schemes are not confused. |
@@ -4503,8 +4651,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record a report that published scheme information or given guidance may be wrong. |
-| Actor | Super Admin |
-| Trigger or precondition | A citizen or the Super Admin points out a possible error. |
+| Actor | Admin |
+| Trigger or precondition | A citizen or the Admin points out a possible error. |
 | Expected system behaviour | The scheme, the detail, what is said to be wrong and the date are recorded and listed for review. The reporting citizen's identity is recorded only if follow-up is wanted and consent exists. |
 | Expected outcome | Possible errors are examined and not lost. |
 | Alternative or failure behaviour | If the detail cannot be identified, the report is linked to the scheme as a whole or kept as general. |
@@ -4517,7 +4665,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given a citizen says during a call that an amount is wrong, then the assistant does not change or confirm the amount, and the report is listed for review.
-2. Given a report, then the published information is unchanged until the Super Admin acts.
+2. Given a report, then the published information is unchanged until the Admin acts.
 3. Given the citizen does not consent to retention, then the report contains no information that identifies them.
 4. Given a report is closed, then the decision and reason are recorded.
 
@@ -4529,9 +4677,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin search assistance records and Case Files. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin looks for a record. |
+| Description | The system shall let the Admin search assistance records and Case Files. |
+| Actor | Admin |
+| Trigger or precondition | The Admin looks for a record. |
 | Expected system behaviour | The search uses approved criteria such as reference, date, scheme or status, and returns limited information. |
 | Expected outcome | The right record can be found. |
 | Alternative or failure behaviour | If nothing matches, the view says so. |
@@ -4551,11 +4699,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin view the permitted call details and summary of an assistance record. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens an assistance record. |
+| Description | The system shall let the Admin view the permitted call details and summary of an assistance record. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens an assistance record. |
 | Expected system behaviour | The permitted details, the summary, outcome, consent outcome and follow-up needs are shown. |
-| Expected outcome | The Super Admin understands what happened. |
+| Expected outcome | The Admin understands what happened. |
 | Alternative or failure behaviour | If a part is missing, it is shown as missing. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -4572,11 +4720,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin view the full recorded contents of a Case File. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens a Case File. |
+| Description | The system shall let the Admin view the full recorded contents of a Case File. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens a Case File. |
 | Expected system behaviour | All recorded parts are shown with the statement required by FR-CASE-015. |
-| Expected outcome | The Super Admin sees the same guidance the citizen received. |
+| Expected outcome | The Admin sees the same guidance the citizen received. |
 | Alternative or failure behaviour | If a part is empty, the view says whether it was not discussed or is missing. |
 | Priority | Must Have |
 | Decision status | Confirmed Scope |
@@ -4636,21 +4784,21 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall tell the citizen what information is collected, why, how it is used, whether follow-up will occur, whether a summary will be sent and how to ask about their information. |
+| Description | The system shall tell the citizen what information is collected, why, how it is used, that external technology providers may process it, whether follow-up will occur, whether a Case File or summary will be sent and by which route, and how to ask about their information. |
 | Actor | Citizen |
 | Trigger or precondition | Information is about to be collected for retention. |
-| Expected system behaviour | The approved notice is spoken in the conversation language, in a form the citizen can follow, and can be repeated. |
+| Expected system behaviour | The approved notice is given in the conversation language, by voice or in writing on WhatsApp, in a form the citizen can follow, and can be repeated. |
 | Expected outcome | The citizen can make an informed choice. |
 | Alternative or failure behaviour | If the notice is not available in the language used, the assistant does not ask for retention consent in that language. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Sections 19.2, 19.1 |
-| Business rules | BR-011, BR-044 |
+| Business rules | BR-011, BR-044, BR-051 |
 | Dependencies and open questions | Wording is unresolved and requires legal review. No compliance is claimed. See OQ-006, OQ-014, OQ-018, OQ-021, OQ-045. |
 
 **Acceptance criteria**
 
-1. Given the notice is spoken, then all six content items are covered.
+1. Given the notice is spoken, then every content item named in the description is covered.
 2. Given the citizen asks for repetition, then the notice is repeated.
 3. Given the notice mentions data handled by a provider, then FR-RECORD-023 applies.
 
@@ -4683,7 +4831,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the consent outcome for each purpose the citizen was asked about. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | The citizen answered a consent question. |
 | Expected system behaviour | The outcome, date and time, purpose, notice version, conversation language and the call or other context are recorded as the approved consent-evidence rule requires. |
 | Expected outcome | It can later be shown what was agreed. |
@@ -4745,7 +4893,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 1. Given the consent question, then its optional nature was stated before the answer.
 2. Given the explanation, then it names what a record makes possible and says that basic information is available without one.
 3. Given the explanation, then it contains no statement that refusal affects eligibility or any government decision.
-4. Given the citizen asks a question before deciding, then it is answered or referred under FR-CONSENT-006, and the question is not recorded as agreement.
+4. Given the citizen asks a question before deciding, then FR-CONSENT-006 applies, and the question is not recorded as agreement.
 5. Given the citizen refuses after the explanation, then FR-CONSENT-004 applies.
 
 #### FR-CONSENT-006 — Answer questions about citizen information
@@ -4755,19 +4903,21 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Description | The system shall tell the citizen how to ask for clarification about information held about them. |
 | Actor | Citizen |
 | Trigger or precondition | The citizen asks what is held, why, or whom to contact. |
-| Expected system behaviour | The assistant answers in general terms from the approved notice and gives the approved contact route. It does not reveal specific record contents without verification. |
-| Expected outcome | The citizen knows how to raise a question. |
-| Alternative or failure behaviour | If the assistant cannot answer, the question is referred to the project owner, with the citizen's agreement. |
+| Expected system behaviour | The assistant answers in general terms from the approved notice and gives the approved information route. It does not reveal specific record contents without verification. |
+| Expected outcome | The citizen has a general answer or knows its limit, and knows how to make a request about their own information. |
+| Alternative or failure behaviour | If the assistant cannot answer, it asks for clarification where this could help. Otherwise it says that it has no verified answer, does not guess, and gives the approved information route or says that none has been approved. The question is not passed to a person, and no callback is offered (BR-050). |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Section 19.2 |
-| Business rules | BR-012, BR-018 |
-| Dependencies and open questions | The contact route is not defined. See OQ-006, OQ-008, OQ-014. |
+| Business rules | BR-012, BR-018, BR-050 |
+| Dependencies and open questions | The information route is not defined. This requirement covers general questions only; a request for access, correction or deletion falls under FR-RECORD-020 and FR-RECORD-021. Whether a contact for questions about personal data must be published needs legal review. See OQ-006, OQ-008, OQ-014, OQ-046. |
 
 **Acceptance criteria**
 
 1. Given a question about information use, then the answer is consistent with the approved notice.
 2. Given an unverified caller, then no specific record content is revealed.
+3. Given a question that the approved notice does not answer, then the assistant states the limit and invents no answer.
+4. Given such a question, then it is not recorded for a person to answer and no callback is offered.
 
 #### FR-CONSENT-007 — Handle withdrawal of consent
 
@@ -5041,7 +5191,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall apply the approved withdrawal rule to the assistance records and Case Files kept for the withdrawn purpose. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A withdrawal has been recorded and the citizen's identity or authority has been confirmed as required. |
 | Expected system behaviour | The affected records are identified, taken out of optional use at once, and then deleted or kept in limited form according to the approved rule. |
 | Expected outcome | A withdrawal also affects information already held. |
@@ -5063,7 +5213,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record what must be requested from each provider that received the citizen's information when consent is withdrawn. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A withdrawal concerns information that was shared with an authorized service provider. |
 | Expected system behaviour | The providers concerned are identified. The approved request or step for each one and its result are recorded. |
 | Expected outcome | Copies outside JANSAHAAYAK are not forgotten. |
@@ -5089,7 +5239,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Trigger or precondition | A withdrawal is received or has been completed. |
 | Expected system behaviour | During the call, the assistant confirms that the request was recorded and what stops immediately. The final outcome is given through an approved route if contact is still permitted. |
 | Expected outcome | The citizen knows the actual result. |
-| Alternative or failure behaviour | If the withdrawal could not be recorded, the citizen is told and given the approved contact route. |
+| Alternative or failure behaviour | If the withdrawal could not be recorded, the citizen is told and given the approved information route. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 19.2, 19.1 |
@@ -5105,7 +5255,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.21 Notifications and Follow-up
 
-**Area status:** Proposed. The remaining functions depend on an approved messaging channel. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn.
+**Area status:** Confirmed Scope / Requires Validation. Case File delivery by WhatsApp and SMS link is confirmed (DEC-014, DEC-015). Follow-up messages require validation. FR-NOTIFY-001 and FR-NOTIFY-002 are withdrawn.
 
 #### FR-NOTIFY-001 — Acknowledge an assistance request
 
@@ -5133,26 +5283,28 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Former vision reference | Proposed clarification requiring approval; related to Sections 17.3, 13.3 (Project Vision Version 1.0) |
 | Former acceptance criteria | 1. Given no approved channel, then the assistant does not promise status updates. 2. Given a message is sent, then consent for follow-up exists. |
 
-#### FR-NOTIFY-003 — Deliver a Case File copy on request
+#### FR-NOTIFY-003 — Deliver the Case File through the citizen's channel
 
 | Field | Detail |
 |---|---|
-| Description | The system shall deliver a Case File summary to the citizen through an approved delivery method when the citizen asks for it. |
+| Description | The system shall deliver the Case File PDF by the route confirmed for the channel the citizen uses. |
 | Actor | Citizen |
-| Trigger or precondition | A Case File exists, the citizen wants a copy and consent has been given. |
-| Expected system behaviour | The assistant offers only methods that are approved and available. The candidates are WhatsApp, SMS and a secure digital copy. |
-| Expected outcome | The citizen receives the copy they asked for. |
-| Alternative or failure behaviour | If no method is available, the assistant says so and repeats the key points orally. |
-| Priority | Could Have |
-| Decision status | Proposed |
-| Vision | Sections 18.3, 26.1 |
+| Trigger or precondition | A Case File exists, and the citizen has agreed to receive it. |
+| Expected system behaviour | A citizen who uses WhatsApp receives the PDF as a document attachment (FR-WA-013). A voice-only citizen receives an SMS with a Case File link (FR-NOTIFY-005). No other method is offered. |
+| Expected outcome | The citizen receives the Case File. |
+| Alternative or failure behaviour | If the route is not available or the citizen cannot use it, the assistant says so and repeats the key points by voice or in writing. |
+| Priority | Should Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 18.3, 26.2 |
 | Business rules | BR-011, BR-013, BR-024, BR-040 |
-| Dependencies and open questions | The delivery mechanism is unresolved. WhatsApp-specific behaviour is in FR-WA-001 and FR-WA-002. See OQ-009, OQ-014. |
+| Dependencies and open questions | Confirmed by DEC-014 and DEC-015, which replace the earlier open list of methods. Citizens who use both channels or cannot open a link are an open case. See OQ-009, OQ-014, OQ-055. |
 
 **Acceptance criteria**
 
-1. Given no approved method, then no copy is promised.
-2. Given a delivered copy, then it contains the statement required by FR-CASE-015.
+1. Given the citizen has not agreed, then no Case File is delivered.
+2. Given a delivered Case File, then it contains the statement required by FR-CASE-015.
+3. Given a WhatsApp conversation, then the Case File is sent as a PDF attachment and not only as a link.
+4. Given the route is unavailable, then no delivery is promised.
 
 #### FR-NOTIFY-004 — Send follow-up information with consent
 
@@ -5165,15 +5317,59 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Expected outcome | Citizens receive only the follow-up they agreed to. |
 | Alternative or failure behaviour | If agreement has been withdrawn, nothing is sent. |
 | Priority | Could Have |
-| Decision status | Proposed |
+| Decision status | Requires Validation |
 | Vision | Sections 13.3, 19.2 |
 | Business rules | BR-011, BR-012, BR-040, BR-041 |
-| Dependencies and open questions | Which follow-up messages are justified in the first release needs approval. See OQ-004, OQ-006, OQ-009. |
+| Dependencies and open questions | The feature is in V1 (DEC-004). Which kinds of follow-up message are justified still needs approval. See OQ-004, OQ-006, OQ-009. |
 
 **Acceptance criteria**
 
 1. Given no agreement to follow-up, then no follow-up message is sent.
 2. Given a follow-up message, then it states how to stop further messages.
+
+#### FR-NOTIFY-005 — Send a Case File link by SMS
+
+| Field | Detail |
+|---|---|
+| Description | The system shall send a voice-only citizen an SMS with a secure, time-limited link to the Case File PDF. |
+| Actor | Citizen |
+| Trigger or precondition | The PDF exists, and the citizen has confirmed the phone number and agreed to the SMS. |
+| Expected system behaviour | The SMS names JANSAHAAYAK, contains the link and says that it expires. It contains no personal details from the Case File. |
+| Expected outcome | A citizen without WhatsApp can open the Case File. |
+| Alternative or failure behaviour | If the SMS is not accepted or not delivered, FR-ERROR-009 applies. If the citizen cannot open links, the key points are repeated by voice. |
+| Priority | Should Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 18.3, 26.2 |
+| Business rules | BR-011, BR-012, BR-013, BR-024, BR-040 |
+| Dependencies and open questions | Confirmed by DEC-015. No SMS provider is selected. The link design and expiry belong to later architecture and security stages. See OQ-014, OQ-053, OQ-054, OQ-055. |
+
+**Acceptance criteria**
+
+1. Given the citizen has not agreed or the number is not confirmed, then no SMS is sent.
+2. Given a sent SMS, then it contains no eligibility detail, income, category or identity number.
+3. Given the delivery status does not confirm delivery, then the citizen and the Admin are not told that the SMS was delivered.
+
+#### FR-NOTIFY-006 — Control access through a Case File link
+
+| Field | Detail |
+|---|---|
+| Description | The system shall give access through a Case File link only to that one PDF, and only while the link is valid. |
+| Actor | Citizen |
+| Trigger or precondition | Someone opens a Case File link. |
+| Expected system behaviour | A valid link opens the one PDF after any approved access check. An expired, invalid or withdrawn link shows no content and does not say whether a Case File exists. |
+| Expected outcome | A link that is forwarded, guessed or opened late reveals as little as possible. |
+| Alternative or failure behaviour | If the citizen opens an expired link, the page says that it is no longer valid and how to contact the service. |
+| Priority | Should Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 18.3, 19.1, 26.2 |
+| Business rules | BR-012, BR-018, BR-043 |
+| Dependencies and open questions | DEC-015 confirms that the link is secure and time-limited. The validity period, access check, withdrawal of a link and renewal are open; no period is assumed. See OQ-054. |
+
+**Acceptance criteria**
+
+1. Given a link after its approved validity period, then no Case File content is shown.
+2. Given a changed link address, then no other citizen's Case File is shown.
+3. Given a valid link, then it gives no access to the admin website, other records or other Case Files.
 
 ### 6.22 Operational Status and Error Handling
 
@@ -5184,9 +5380,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall tell the user when a function they need is temporarily unavailable. |
-| Actor | Citizen, Super Admin |
+| Actor | Citizen, Admin |
 | Trigger or precondition | A function needed for the current task is unavailable. |
-| Expected system behaviour | The citizen hears, or the Super Admin sees, which function is unavailable and what they can still do. |
+| Expected system behaviour | The citizen hears, or the Admin sees, which function is unavailable and what they can still do. |
 | Expected outcome | The user can decide how to continue. |
 | Alternative or failure behaviour | If the whole service is unavailable to callers, FR-CALL-002 applies. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -5280,7 +5476,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 20.1, 13.2 |
 | Business rules | BR-004 |
-| Dependencies and open questions | Depends on the Super Admin recording it; automatic checking is not assumed. The status comes from FR-SOURCE-007. See OQ-023. |
+| Dependencies and open questions | Depends on the Admin recording it; automatic checking is not assumed. The status comes from FR-SOURCE-007. See OQ-023. |
 
 **Acceptance criteria**
 
@@ -5336,9 +5532,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall tell the user when a record could not be created, updated or retrieved. |
-| Actor | Citizen, Super Admin |
+| Actor | Citizen, Admin |
 | Trigger or precondition | A record operation fails. |
-| Expected system behaviour | The citizen is told that the record or request was not saved and what to do instead. The Super Admin sees that the operation failed. |
+| Expected system behaviour | The citizen is told that the record or request was not saved and what to do instead. The Admin sees that the operation failed. |
 | Expected outcome | Nobody relies on a record that does not exist. |
 | Alternative or failure behaviour | If it is not known whether saving succeeded, the user is told that it is not confirmed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -5357,22 +5553,23 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin when a message by an approved method other than WhatsApp was not delivered. |
-| Actor | Citizen, Super Admin |
-| Trigger or precondition | An SMS or secure copy, if approved, is not delivered. |
+| Description | The system shall show the Admin when an SMS with a Case File link was not delivered. |
+| Actor | Citizen, Admin |
+| Trigger or precondition | An SMS with a Case File link is not accepted or not delivered. |
 | Expected system behaviour | The failure is visible with its date and the affected case. The content remains available for another attempt. |
-| Expected outcome | The Super Admin can decide on an alternative. |
+| Expected outcome | The Admin can decide on an alternative. |
 | Alternative or failure behaviour | If the delivery status cannot be determined, it is shown as unknown. |
-| Priority | Could Have |
+| Priority | Should Have |
 | Decision status | Proposed |
 | Vision | Proposed clarification requiring approval; related to Sections 13.3, 18.3 |
 | Business rules | None |
-| Dependencies and open questions | WhatsApp failures are covered by FR-WA-008. See OQ-004, OQ-009, OQ-023. |
+| Dependencies and open questions | WhatsApp failures are covered by FR-WA-008. What the citizen is told after the call has ended, and whether sending is repeated, is open. See OQ-009, OQ-023, OQ-053, OQ-054. |
 
 **Acceptance criteria**
 
 1. Given a failed delivery, then it is visible with the related case.
 2. Given unknown status, then it is not shown as delivered.
+3. Given a failed delivery while the citizen is still on the call, then the citizen is told and hears the key points.
 
 #### FR-ERROR-010 — Hide internal technical detail from citizens
 
@@ -5397,7 +5594,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 ### 6.23 Scheme Data Pipeline
 
-**Area status:** Proposed. How official information is collected, processed, reviewed, approved, published and kept current. The vision confirms official sources, verification and scheme management, but does not describe a pipeline. Automated functions require validation.
+**Area status:** Proposed, except approval, publication and their safeguards (FR-PIPE-025, FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 to FR-PIPE-057), which are confirmed (DEC-016 to DEC-020). How official information is collected, processed, reviewed, approved, published and kept current. The vision confirms official sources, verification and scheme management, but does not describe a pipeline. Automated functions require validation. The pipeline handles scheme information only; citizen information never enters it (DEC-010). Collection is both Admin-led and AI-assisted (DEC-009).
 
 **Stage: Source discovery and registration**
 
@@ -5405,9 +5602,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin register an official source before information is collected from it. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin has identified a government website, portal, notification, circular or document that may contain scheme information. |
+| Description | The system shall let the Admin register an official source before information is collected from it. |
+| Actor | Admin |
+| Trigger or precondition | The Admin has identified a government website, portal, notification, circular or document that may contain scheme information. |
 | Expected system behaviour | The registration records the source name, its location, its type, the issuing department or authority where known, and why it is considered official. |
 | Expected outcome | Every collected item comes from a known source. |
 | Alternative or failure behaviour | If the issuing authority is not known, the source can be saved as "authority not confirmed", but information supported only by it cannot be approved for publication. |
@@ -5427,8 +5624,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin assign a source category to each registered source. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin assign a source category to each registered source. |
+| Actor | Admin |
 | Trigger or precondition | A source is registered or edited. |
 | Expected system behaviour | The category is one of: notification or order, department website, scheme or scholarship portal, application portal, or other official publication. |
 | Expected outcome | Reviewers can apply the proposed source order. |
@@ -5449,8 +5646,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin associate a registered source with one or more schemes. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin associate a registered source with one or more schemes. |
+| Actor | Admin |
 | Trigger or precondition | A source is known to concern a scheme. |
 | Expected system behaviour | The association is visible from both the source and the scheme. A source may be registered before any scheme is known. |
 | Expected outcome | It is clear which schemes a change in a source may affect. |
@@ -5471,10 +5668,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall warn the Super Admin when a source with the same location is already registered. |
-| Actor | Super Admin |
+| Description | The system shall warn the Admin when a source with the same location is already registered. |
+| Actor | Admin |
 | Trigger or precondition | A source is being registered or its location changed. |
-| Expected system behaviour | The existing registration is shown, and the Super Admin decides whether to use it or continue. |
+| Expected system behaviour | The existing registration is shown, and the Admin decides whether to use it or continue. |
 | Expected outcome | The same source is not maintained twice by accident. |
 | Alternative or failure behaviour | If the locations differ only slightly, the possible match is still shown and nothing is merged automatically. |
 | Priority | Should Have |
@@ -5486,7 +5683,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given an identical location, when registration is attempted, then the existing source is shown before saving.
-2. Given the Super Admin continues with a reason, then both registrations are kept and the reason is recorded.
+2. Given the Admin continues with a reason, then both registrations are kept and the reason is recorded.
 3. Given a similar but not identical location, then it is shown as a possible match and nothing is merged.
 
 **Stage: Data collection and ingestion**
@@ -5495,9 +5692,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin add an official document by manual upload. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin holds a document obtained from a registered official source. |
+| Description | The system shall let the Admin add an official document by manual upload. |
+| Actor | Admin |
+| Trigger or precondition | The Admin holds a document obtained from a registered official source. |
 | Expected system behaviour | The document is linked to its registered source and kept as raw information, unchanged. |
 | Expected outcome | The catalogue can be populated without automated retrieval. |
 | Alternative or failure behaviour | If the upload fails or is interrupted, no partial item is shown as collected. |
@@ -5518,8 +5715,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall retrieve publicly accessible information from a registered source automatically only when retrieval is recorded as permitted for that source. |
-| Actor | Super Admin |
-| Trigger or precondition | Automated retrieval is approved for the product, and the source is recorded as permitted. |
+| Actor | Admin |
+| Trigger or precondition | The source is recorded as permitted, and retrieval is due or requested. |
 | Expected system behaviour | The retrieved content is kept as raw information and enters the same steps as an uploaded document. |
 | Expected outcome | Updates need less manual work without weaker controls. |
 | Alternative or failure behaviour | If permission is refused, unknown or withdrawn, no retrieval takes place and manual collection is used. |
@@ -5527,7 +5724,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Requires Validation |
 | Vision | Operational need requiring approval; supports Sections 20.1, 13.2 |
 | Business rules | BR-026 |
-| Dependencies and open questions | Automated retrieval is not assumed to be allowed by any particular website, or to be part of the first release. See OQ-029, OQ-030, OQ-036, OQ-039. |
+| Dependencies and open questions | AI-assisted collection beside the Admin's own research is decided (DEC-009). Automated retrieval is still not assumed to be allowed by any particular website, or to be ready for the start of V1. See OQ-029, OQ-030, OQ-036, OQ-039. |
 
 **Acceptance criteria**
 
@@ -5540,7 +5737,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record for each source whether automated retrieval is permitted, not permitted or unknown. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A source is registered, or its conditions of use are reviewed. |
 | Expected system behaviour | The default is unknown. A change to permitted requires the basis and the date of the decision. |
 | Expected outcome | Automated retrieval never rests on an assumption. |
@@ -5562,7 +5759,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall stop collection when a source requires a login, a human check or another access restriction that has not been authorized. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Automated collection meets an access restriction. |
 | Expected system behaviour | Collection stops for that source. The restriction is recorded and manual collection is suggested. |
 | Expected outcome | No website restriction is bypassed. |
@@ -5577,14 +5774,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given a source asks for a login, then collection stops and no login details are submitted.
 2. Given a source presents a human check, then no attempt is made to complete it automatically.
-3. Given collection stopped for this reason, then the reason is visible to the Super Admin and automatic retries do not continue.
+3. Given collection stopped for this reason, then the reason is visible to the Admin and automatic retries do not continue.
 
 #### FR-PIPE-009 — Record collection details and document metadata
 
 | Field | Detail |
 |---|---|
 | Description | The system shall record where, when and how each raw item was collected, together with its available document details. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An item is uploaded or retrieved. |
 | Expected system behaviour | The source location, collection date and time, collection method, document title, issuing authority and publication date are recorded. Unavailable details are recorded as not available. |
 | Expected outcome | The origin of every item can be shown later. |
@@ -5606,10 +5803,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall refuse to process a document in an unsupported format and state the reason. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A collected document is of an unsupported, empty, damaged or protected kind. |
 | Expected system behaviour | The item is marked as not processable with the reason. Manual entry from the document remains possible. |
-| Expected outcome | The Super Admin knows what to do with the document. |
+| Expected outcome | The Admin knows what to do with the document. |
 | Alternative or failure behaviour | If the format cannot be identified, the document is treated as unsupported. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -5628,7 +5825,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record a failed collection attempt without treating the existing information as reconfirmed. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A registered source cannot be reached, or the expected page or document is not there. |
 | Expected system behaviour | The failure, its date and its apparent reason are recorded. The last successful collection date stays unchanged. |
 | Expected outcome | An inaccessible source does not look like an unchanged source. |
@@ -5650,10 +5847,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show whether a processed item is intended to create a new scheme or update an existing one. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft is produced from collected information. |
 | Expected system behaviour | The draft is marked as new scheme or update, and an update names the scheme concerned. |
-| Expected outcome | The Super Admin knows what approval would change. |
+| Expected outcome | The Admin knows what approval would change. |
 | Alternative or failure behaviour | If this cannot be determined, the draft is marked undecided and cannot be approved until it is settled. |
 | Priority | Should Have |
 | Decision status | Proposed |
@@ -5672,9 +5869,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin record the result of checking a source for changes. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin has looked at a source, for example during scheduled reverification. |
+| Description | The system shall let the Admin record the result of checking a source for changes. |
+| Actor | Admin |
+| Trigger or precondition | The Admin has looked at a source, for example during scheduled reverification. |
 | Expected system behaviour | The result is recorded as unchanged, changed, new document found, withdrawn or could not be checked, with the date. |
 | Expected outcome | Change monitoring works even without automation. |
 | Alternative or failure behaviour | If the source could not be checked, the review remains due. |
@@ -5695,16 +5892,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall identify when a permitted, monitored source contains a new document or content that differs from the last collected version. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A new collection of the source has succeeded. |
 | Expected system behaviour | The new content is compared with the last collected version. A difference creates an item for review that shows both versions. |
-| Expected outcome | Likely changes reach the Super Admin sooner. |
+| Expected outcome | Likely changes reach the Admin sooner. |
 | Alternative or failure behaviour | If the comparison cannot be made, a manual check is requested. |
 | Priority | Could Have |
 | Decision status | Requires Validation |
 | Vision | Operational need requiring approval; supports Section 20.4 |
 | Business rules | BR-022, BR-026 |
-| Dependencies and open questions | Reliability must be measured. A manual check under FR-PIPE-013 remains necessary. See OQ-029, OQ-030, OQ-034, OQ-036. |
+| Dependencies and open questions | Part of the AI assistance decided by DEC-009. Reliability must be measured. A manual check under FR-PIPE-013 remains necessary. See OQ-029, OQ-030, OQ-034, OQ-036. |
 
 **Acceptance criteria**
 
@@ -5718,7 +5915,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show which recorded scheme details may be affected by a changed source. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A possible change has been identified and scheme details are linked to the source. |
 | Expected system behaviour | Details linked to the changed part are listed, including eligibility, benefit amount, deadline, document requirement and availability. |
 | Expected outcome | Review can start with the details at risk. |
@@ -5740,7 +5937,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let a source document be marked as withdrawn, superseded or no longer published, and list the scheme details that rely on it. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An official withdrawal is found, or a document is no longer at its recorded location. |
 | Expected system behaviour | An official withdrawal or replacement is distinguished from a document that has only disappeared. |
 | Expected outcome | A missing document is neither ignored nor taken as proof that the scheme has ended. |
@@ -5777,7 +5974,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given a changed benefit amount is detected, when a citizen asks before approval, then the new amount is not given as approved guidance.
 2. Given a detection, then the published value and its approval record are unchanged.
-3. Given the Super Admin marks the detail for immediate review, then the assistant does not present the published value as confirmed and current.
+3. Given the Admin marks the detail for immediate review, then the assistant does not present the published value as confirmed and current.
 
 **Stage: Document and webpage extraction**
 
@@ -5786,7 +5983,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall extract readable text and tables from supported documents and collected webpages. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A supported raw item is ready for processing. |
 | Expected system behaviour | The extracted content is kept separately from the raw item, with its order and table relationships preserved as far as possible. |
 | Expected outcome | The content can be reviewed and used to prepare scheme information. |
@@ -5808,10 +6005,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall propose scheme facts found in extracted content for human review. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Extraction has produced readable content. |
 | Expected system behaviour | Proposals may cover the scheme name and description, eligibility, benefits, documents, procedure, deadlines, academic year, responsible department and official links. Each proposal points to the text it came from. |
-| Expected outcome | The Super Admin reviews proposals instead of starting from an empty form. |
+| Expected outcome | The Admin reviews proposals instead of starting from an empty form. |
 | Alternative or failure behaviour | If no fact of a given kind is found, it is shown as not found. |
 | Priority | Should Have |
 | Decision status | Requires Validation |
@@ -5830,7 +6027,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall not propose a scheme fact that has no supporting text in the collected content. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Scheme facts are proposed by an automated function. |
 | Expected system behaviour | A value that is absent, unreadable or implied only by general knowledge is left empty and marked. |
 | Expected outcome | Automated processing does not add unsupported facts to the catalogue. |
@@ -5852,7 +6049,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall attempt text recognition on a scanned document when no readable text is present. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A supported document contains images of text. |
 | Expected system behaviour | Recognised text is marked as recognised from an image. Passages of doubtful quality are highlighted where the quality can be determined. |
 | Expected outcome | Scanned notifications can be used, with their risk visible. |
@@ -5874,7 +6071,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall state which parts of a document were not extracted. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Extraction ends with unreadable pages, missing parts or an error. |
 | Expected system behaviour | The result is recorded as complete, partial or failed. For a partial result, the affected pages or sections are named. |
 | Expected outcome | A partial result is not mistaken for a complete one. |
@@ -5898,15 +6095,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show for each item of pipeline information whether it is raw, processed, reviewed or approved. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Information enters or moves through the pipeline. |
-| Expected system behaviour | Raw is the item as collected. Processed is extracted or structured content. Reviewed has been checked by the Super Admin. Approved has been accepted for publication. A later stage never overwrites an earlier one. |
+| Expected system behaviour | Raw is the item as collected. Processed is extracted or structured content. Reviewed has been checked by the Admin. Approved has been accepted for publication. A later stage never overwrites an earlier one. |
 | Expected outcome | Nobody mistakes unreviewed content for approved guidance. |
 | Alternative or failure behaviour | If the stage cannot be determined, the item is treated as not reviewed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Section 20.1 |
-| Business rules | BR-029 |
+| Business rules | BR-029, BR-052 |
 | Dependencies and open questions | This stage is separate from the verification status in FR-SOURCE-004, which applies to individual details. See OQ-029, OQ-037. |
 
 **Acceptance criteria**
@@ -5921,7 +6118,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall organise extracted or manually entered information into a common scheme draft. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Usable information on a scheme exists. |
 | Expected system behaviour | The draft covers scheme identity, level of government, applicability, eligibility, benefits, documents, procedure, application period, academic year, authority, official links and source references. |
 | Expected outcome | Every scheme can be reviewed in the same way. |
@@ -5943,16 +6140,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show which parts of a scheme draft are mandatory for publication and which are optional. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft is prepared or reviewed. |
 | Expected system behaviour | Mandatory parts that are missing are named. A part that the official source does not publish can be recorded as "not officially published", with the source checked. |
-| Expected outcome | The Super Admin knows what still prevents publication. |
+| Expected outcome | The Admin knows what still prevents publication. |
 | Alternative or failure behaviour | If the approved list of mandatory parts changes, drafts are checked again. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Section 14.3 |
-| Business rules | BR-029 |
-| Dependencies and open questions | The mandatory list needs approval. See OQ-029, OQ-032. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 14.3, 26.2 |
+| Business rules | BR-029, BR-048 |
+| Dependencies and open questions | Confirmed by DEC-018, which requires essential details to be verified before publication. The list of essential details is to be defined. See OQ-032. |
 
 **Acceptance criteria**
 
@@ -5965,7 +6162,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall keep the academic year or period to which year-specific information applies. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Eligibility, income limits, benefits, documents or application dates apply to a particular year or period. |
 | Expected system behaviour | The value is kept with its year. A new year's value does not overwrite the earlier one. |
 | Expected outcome | Last year's information is not taken for this year's. |
@@ -5987,7 +6184,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall present dates, amounts, names and repeated terms in a consistent form while keeping the original wording. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Information is placed in a structured draft. |
 | Expected system behaviour | The consistent form is shown next to the original text. Surplus spaces, page headers and repeated fragments may be removed from the processed copy only. |
 | Expected outcome | Schemes can be compared without loss of official wording. |
@@ -6012,7 +6209,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall check each scheme draft for missing mandatory parts and invalid values. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft is created, changed or submitted for approval. |
 | Expected system behaviour | Each problem is listed with the affected part and the reason. Checks include impossible dates, a closing date before its opening date, and amounts without a unit or period. |
 | Expected outcome | Obvious errors are found before review ends. |
@@ -6035,7 +6232,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall identify scheme details with no source reference and official links that are incomplete or unreachable. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft is validated or its links are checked. |
 | Expected system behaviour | Missing references, malformed links and links that could not be reached are listed separately. |
 | Expected outcome | Citizens are not directed to broken or unsupported locations. |
@@ -6057,7 +6254,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall identify details in the same draft that contradict each other. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft contains more than one statement on the same condition, amount or date. |
 | Expected system behaviour | The contradicting values and their sources are shown together for review. |
 | Expected outcome | Contradictions are settled by a person. |
@@ -6079,7 +6276,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall flag a draft detail that does not appear to match its linked source text. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft detail has linked source text. |
 | Expected system behaviour | The value and the source text are compared, and an apparent mismatch is shown to the reviewer. |
 | Expected outcome | Extraction and typing errors are easier to find. |
@@ -6100,12 +6297,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show automated check results separately from the Super Admin's verification outcome. |
-| Actor | Super Admin |
+| Description | The system shall show automated check results separately from the Admin's verification outcome. |
+| Actor | Admin |
 | Trigger or precondition | A draft has been checked automatically or reviewed by a person. |
 | Expected system behaviour | The two results have different names and are shown side by side. |
 | Expected outcome | A passed check is not taken for verification. |
-| Alternative or failure behaviour | If an automated check and a human decision disagree, the Super Admin records a reason before approval. |
+| Alternative or failure behaviour | If an automated check and a human decision disagree, the Admin records a reason before approval. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 20.1, 13.2 |
@@ -6116,14 +6313,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 1. Given all automated checks passed and no human review, then the verification status is unverified.
 2. Given a human review, then its outcome, reviewer and date are shown separately from automated results.
-3. Given an automated check failed and the Super Admin wants to continue, then a reason is required where overriding is allowed under FR-PIPE-049.
+3. Given an automated check failed and the Admin wants to continue, then a reason is required where overriding is allowed under FR-PIPE-049.
 
 #### FR-PIPE-033 — Identify possible duplicate schemes
 
 | Field | Detail |
 |---|---|
 | Description | The system shall show possible duplicates when a scheme draft resembles an existing scheme or another draft. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft is created or its identity details change. |
 | Expected system behaviour | Possible matches are shown with what is similar and what differs, including the same scheme published by several departments or portals. |
 | Expected outcome | The catalogue does not contain the same scheme twice by accident. |
@@ -6144,12 +6341,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin decide whether possible duplicates are the same scheme, related schemes or different schemes. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin decide whether possible duplicates are the same scheme, related schemes or different schemes. |
+| Actor | Admin |
 | Trigger or precondition | A possible duplicate has been identified. |
 | Expected system behaviour | The decision and reason are recorded. Schemes judged to be the same are combined only after this decision, and the source references of both are kept. |
 | Expected outcome | Combining is deliberate and no evidence is lost. |
-| Alternative or failure behaviour | If the Super Admin is not sure, the items remain separate and the decision remains pending. |
+| Alternative or failure behaviour | If the Admin is not sure, the items remain separate and the decision remains pending. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 13.2, 20.1 |
@@ -6168,7 +6365,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show whether a collected document is identical to, or a possible newer version of, a document already held. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A document is collected from any source. |
 | Expected system behaviour | An identical document is not processed again, but its additional location is recorded. A possible newer version is linked to the earlier one. |
 | Expected outcome | Repeated copies cause no repeated work, and new versions are not overlooked. |
@@ -6190,9 +6387,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let a notification be linked to an existing scheme without replacing the scheme's continuing information. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A notification announces dates, amendments or yearly conditions for a scheme. |
-| Expected system behaviour | The Super Admin records whether it changes the continuing scheme, applies to one year or only announces an application period. |
+| Expected system behaviour | The Admin records whether it changes the continuing scheme, applies to one year or only announces an application period. |
 | Expected outcome | A temporary notice does not overwrite a permanent scheme. |
 | Alternative or failure behaviour | If its effect is unclear, it stays linked and unresolved, and nothing in the scheme is changed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -6212,11 +6409,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall mark a draft as having a source conflict when new information disagrees with information from another official source. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A draft detail differs from another official source for the same scheme, group and period. |
 | Expected system behaviour | The conflict is recorded under FR-VERIFY-007 with all versions and references, and the detail cannot be published as verified. |
 | Expected outcome | Conflicts found by the pipeline follow the same route as those found by hand. |
-| Alternative or failure behaviour | If it may be an update rather than a conflict, the dates of both sources are shown and the Super Admin decides. |
+| Alternative or failure behaviour | If it may be an update rather than a conflict, the dates of both sources are shown and the Admin decides. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 20.1, 20.3 |
@@ -6236,7 +6433,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall link every important scheme fact to the source item that supports it. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A fact is extracted, entered or corrected. |
 | Expected system behaviour | The link identifies the document or webpage, its title, address, publication date where available, collection date and the fact's verification status. A fact may have several sources. |
 | Expected outcome | Every published fact can be checked. |
@@ -6258,9 +6455,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the page, section, heading, table or text passage that supports a fact, where this can be determined. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A fact is linked to a source item. |
-| Expected system behaviour | The most precise available location is recorded automatically or by the Super Admin. |
+| Expected system behaviour | The most precise available location is recorded automatically or by the Admin. |
 | Expected outcome | Checking does not require reading the whole document again. |
 | Alternative or failure behaviour | If no precise location is available, that is stated. |
 | Priority | Should Have |
@@ -6272,18 +6469,18 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given a fact extracted from a document with pages, then its page number is shown.
-2. Given a fact entered by hand, then the Super Admin can enter its location.
+2. Given a fact entered by hand, then the Admin can enter its location.
 3. Given the location is not determined, then "location not recorded" is shown and no location is invented.
 
 #### FR-PIPE-040 — Inspect the evidence for a scheme detail
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin open the original evidence behind any scheme detail. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin is viewing a draft or a published scheme. |
+| Description | The system shall let the Admin open the original evidence behind any scheme detail. |
+| Actor | Admin |
+| Trigger or precondition | The Admin is viewing a draft or a published scheme. |
 | Expected system behaviour | The evidence is shown as it was collected, at the recorded location where possible, with its collection date. |
-| Expected outcome | The Super Admin can judge whether the source supports the detail. |
+| Expected outcome | The Admin can judge whether the source supports the detail. |
 | Alternative or failure behaviour | If the collected copy is no longer held, the reference and the reason are shown. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -6302,7 +6499,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall mark a fact without supporting evidence as unsupported and prevent it from becoming verified. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A fact has no linked evidence, or its only evidence is withdrawn. |
 | Expected system behaviour | The mark is visible in the draft and the scheme view. |
 | Expected outcome | Unsupported facts cannot silently become verified information. |
@@ -6315,7 +6512,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 **Acceptance criteria**
 
-1. Given an unsupported fact, when the Super Admin tries to mark it verified, then this is refused with the reason.
+1. Given an unsupported fact, when the Admin tries to mark it verified, then this is refused with the reason.
 2. Given the only evidence of a verified fact is withdrawn, then the fact loses its verified status.
 3. Given evidence is added, then the fact is unverified until it is reviewed.
 
@@ -6325,17 +6522,17 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin review each draft value together with its source evidence and any published value. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin review each draft value together with its source evidence and any published value. |
+| Actor | Admin |
 | Trigger or precondition | A draft is ready for review. |
-| Expected system behaviour | For each value the Super Admin can see the original wording, the draft value, automated check results and the currently published value if there is one. |
+| Expected system behaviour | For each value the Admin can see the original wording, the draft value, automated check results and the currently published value if there is one. |
 | Expected outcome | The decision rests on the source and not on the draft alone. |
 | Alternative or failure behaviour | If the evidence cannot be opened, the value cannot be marked as reviewed against its source. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 20.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.2, 20.1, 26.2 |
 | Business rules | BR-027, BR-028 |
-| Dependencies and open questions | See OQ-029. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). |
 
 **Acceptance criteria**
 
@@ -6347,8 +6544,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin correct a wrong value or add a missing one in a draft. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin correct a wrong value or add a missing one in a draft. |
+| Actor | Admin |
 | Trigger or precondition | Review shows an error or a gap. |
 | Expected system behaviour | The corrected value is saved with its source. The originally extracted value stays visible in the history. |
 | Expected outcome | Extraction errors do not reach the catalogue. |
@@ -6369,8 +6566,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin reject a single value or a whole draft, with a reason. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin reject a single value or a whole draft, with a reason. |
+| Actor | Admin |
 | Trigger or precondition | Review shows that information is wrong, irrelevant or outside the first-release scope. |
 | Expected system behaviour | The rejected information is kept in the history but is not available for approval. |
 | Expected outcome | Wrong information is stopped and the decision can be understood. |
@@ -6391,8 +6588,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin request that a collected item be processed again. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin request that a collected item be processed again. |
+| Actor | Admin |
 | Trigger or precondition | Extraction was poor, incomplete or wrong. |
 | Expected system behaviour | The item is processed again from the raw copy. The earlier result and human corrections remain available. |
 | Expected outcome | A better result can be obtained without losing work. |
@@ -6406,16 +6603,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 **Acceptance criteria**
 
 1. Given reprocessing succeeds, then the new result is a new draft version and is not reviewed.
-2. Given the Super Admin had corrected values, then they are not overwritten silently; differences are shown.
+2. Given the Admin had corrected values, then they are not overwritten silently; differences are shown.
 3. Given reprocessing fails, then the earlier draft is unchanged and the failure is recorded.
 
 #### FR-PIPE-046 — Keep unresolved review points open
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin mark a review point as unresolved and keep it visible until it is settled. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin cannot decide on a value, for example because the source is ambiguous. |
+| Description | The system shall let the Admin mark a review point as unresolved and keep it visible until it is settled. |
+| Actor | Admin |
+| Trigger or precondition | The Admin cannot decide on a value, for example because the source is ambiguous. |
 | Expected system behaviour | The point, its reason and the affected value are listed as pending. |
 | Expected outcome | Uncertain points are not forgotten or hidden. |
 | Alternative or failure behaviour | If the rest of the draft is approved, the unresolved value is published only as unconfirmed, or is left out, according to the approved rule. |
@@ -6423,7 +6620,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 20.3, 13.2 |
 | Business rules | BR-007, BR-029 |
-| Dependencies and open questions | Review notes are covered by FR-SCHEME-006. Whether partial publication is allowed needs a decision. See OQ-011, OQ-029, OQ-032. |
+| Dependencies and open questions | Review notes are covered by FR-SCHEME-006. Controlled partial publication is allowed (DEC-018). An open point on an essential detail means that detail is not verified, so approval is refused under FR-PIPE-049. See OQ-011, OQ-029, OQ-032. |
 
 **Acceptance criteria**
 
@@ -6437,30 +6634,32 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall make a scheme draft available for publication only through an explicit approval by the Super Admin. |
-| Actor | Super Admin |
+| Description | The system shall make a scheme draft available for publication only through an explicit approval by the Admin. |
+| Actor | Admin |
 | Trigger or precondition | A draft has been reviewed and meets the approval conditions. |
-| Expected system behaviour | The Super Admin sees a summary of what will change and confirms. The approval records who approved what, when and from which draft. |
+| Expected system behaviour | The Admin sees a summary of what will change, completes the review checklist and confirms (DEC-019). Approval does not publish the version (DEC-020). The approval records who approved what, when and from which draft. |
 | Expected outcome | Publication is always the result of a recorded human decision. |
 | Alternative or failure behaviour | If the draft changed after the summary was shown, approval is refused and the new summary is shown. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 20.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.2, 20.1, 26.2 |
 | Business rules | BR-029, BR-030, BR-039 |
-| Dependencies and open questions | One person currently collects, reviews and approves. Whether a further safeguard is needed is open. See OQ-029, OQ-032, OQ-033. |
+| Dependencies and open questions | Confirmed by DEC-016. One Admin collects, reviews, approves and publishes. No second human approver is required in V1; the compensating safeguards of DEC-019 apply instead (OQ-033). Approval and publication are separate steps (DEC-020, OQ-051). The content of the review checklist is not defined. See OQ-032. |
 
 **Acceptance criteria**
 
-1. Given a reviewed draft that meets the conditions, when the Super Admin approves it, then an approval with person, date and draft version is recorded.
-2. Given a person who is not signed in as Super Admin, when approval is attempted, then it is refused.
+1. Given a reviewed draft that meets the conditions, when the Admin approves it, then an approval with person, date and draft version is recorded.
+2. Given a person who is not signed in as Admin, when approval is attempted, then it is refused.
 3. Given the draft changes after approval, then the approval does not cover the changed version.
+4. Given the review checklist is incomplete, when approval is attempted, then it is refused.
+5. Given a version is approved, then it is not available to citizens until the Admin publishes it under FR-SCHEME-010.
 
 #### FR-PIPE-048 — Reject a scheme update
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin refuse approval of a submitted draft and return it for correction or close it. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin refuse approval of a submitted draft and return it for correction or close it. |
+| Actor | Admin |
 | Trigger or precondition | A draft is awaiting approval. |
 | Expected system behaviour | The decision and reason are recorded, and the draft shows whether it was returned or closed. |
 | Expected outcome | An unsuitable update does not reach citizens. |
@@ -6482,16 +6681,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall refuse approval of a draft that does not meet the approved publication conditions. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin attempts to approve a draft. |
-| Expected system behaviour | Approval is refused when a mandatory part is missing, Rajasthan applicability or the sector is not established, an official source is missing, the issuing authority of the only source is not confirmed, a required human review is incomplete, or an open conflict would be published as verified. Every reason is listed. |
+| Actor | Admin |
+| Trigger or precondition | The Admin attempts to approve a draft. |
+| Expected system behaviour | Approval is refused when a mandatory part is missing, Rajasthan applicability or the sector is not established, an official source is missing, the issuing authority of the only source is not confirmed, a required human review is incomplete, an open conflict would be published as verified, an essential detail is not verified, an unverified eligibility-critical detail would be presented as confirmed, an unconfirmed detail is not identified as such, or the review checklist is incomplete (DEC-018, DEC-019). Every reason is listed. |
 | Expected outcome | Incomplete or disputed information is not published by mistake. |
 | Alternative or failure behaviour | If a failed check is one that the approved rules allow to be overridden, a recorded reason is required. The conditions named above cannot be overridden. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 20.1, 14.3 |
-| Business rules | BR-001, BR-002, BR-028, BR-029, BR-032 |
-| Dependencies and open questions | The full list of conditions needs approval. See OQ-029, OQ-032. |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 20.1, 14.3, 26.2 |
+| Business rules | BR-001, BR-002, BR-028, BR-029, BR-032, BR-048 |
+| Dependencies and open questions | The control is confirmed by DEC-016, and the publication conditions by DEC-018. Which details are essential or eligibility-critical, and which other checks may be overridden, are still to be defined in the requirements. See OQ-032. |
 
 **Acceptance criteria**
 
@@ -6500,22 +6699,25 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 3. Given a draft with two unmet conditions, then both are listed.
 4. Given a required review is incomplete, then approval is refused even if all automated checks passed.
 5. Given all conditions are met, then approval is possible.
+6. Given an essential detail is not verified, when approval is attempted, then it is refused.
+7. Given an unverified eligibility-critical detail would be presented as confirmed, then approval is refused.
+8. Given every detail presented as confirmed is verified, essential details are verified and every unconfirmed detail is identified, then approval is possible although some details are unconfirmed.
 
 #### FR-PIPE-050 — Give citizens only approved scheme information
 
 | Field | Detail |
 |---|---|
-| Description | The system shall use only the current approved version of a scheme for citizen guidance. |
+| Description | The system shall use only the current approved and published version of a scheme for citizen guidance. |
 | Actor | Citizen |
 | Trigger or precondition | The assistant looks for scheme information. |
-| Expected system behaviour | Raw, processed, reviewed-but-not-approved, rejected and superseded information is never retrieved or presented as scheme guidance. |
+| Expected system behaviour | Raw, processed, reviewed-but-not-approved, rejected and superseded information, and approved but unpublished versions, are never retrieved or presented as scheme guidance. |
 | Expected outcome | Citizens receive only information that passed review and approval. |
 | Alternative or failure behaviour | If a scheme has no approved version, FR-ERROR-004 applies. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Section 20.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 20.1, 26.2 |
 | Business rules | BR-006, BR-029 |
-| Dependencies and open questions | Works together with the release control in FR-SCHEME-010. See OQ-029, OQ-032. |
+| Dependencies and open questions | Confirmed by DEC-017. Approval and publication are separate steps (DEC-020). Works together with the release control in FR-SCHEME-010. See OQ-032. |
 
 **Acceptance criteria**
 
@@ -6524,13 +6726,14 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 3. Given an approved scheme with an unverified detail, then FR-VERIFY-009 applies to that detail.
 4. Given it cannot be determined whether a version is approved, then it is not used.
 5. Given a year-specific detail is held in the current approved version with its earlier year, then it is not superseded information, and FR-SCHEME-021 governs whether it may be mentioned.
+6. Given a newer version is approved but not yet published, then guidance uses the current published version.
 
 #### FR-PIPE-051 — Review changes to a published scheme separately
 
 | Field | Detail |
 |---|---|
 | Description | The system shall prepare changes to a published scheme in a separate draft until they are approved. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A change to a published scheme is started by hand or by the pipeline. |
 | Expected system behaviour | The approved version stays in use during review. If a published detail is found to be doubtful, its status is changed at once without waiting for the draft. |
 | Expected outcome | A half-finished change never reaches citizens, and a known problem is not left standing. |
@@ -6552,20 +6755,20 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall not allow an automated function to verify, approve, publish or restore scheme information. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Any automated extraction, checking or recommendation has finished. |
-| Expected system behaviour | Automated functions can only propose, flag or prevent. Each verification, approval and restoration requires an action by the signed-in Super Admin. |
+| Expected system behaviour | Automated functions can only propose, flag or prevent. Each verification, approval and restoration requires an action by the signed-in Admin. |
 | Expected outcome | Responsibility for published information stays with a person. |
 | Alternative or failure behaviour | If an approval cannot be attributed to a signed-in person, it is invalid and the information is not published. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 20.1, 13.2 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 20.1, 13.2, 26.2 |
 | Business rules | BR-030 |
-| Dependencies and open questions | See OQ-029. |
+| Dependencies and open questions | Confirmed by DEC-017. |
 
 **Acceptance criteria**
 
-1. Given an automated recommendation to approve, then the draft remains unapproved until the Super Admin acts.
+1. Given an automated recommendation to approve, then the draft remains unapproved until the Admin acts.
 2. Given every automated check passed, then no scheme is published as a result.
 3. Given any published version, then a person is recorded as its approver.
 
@@ -6576,16 +6779,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall keep each earlier approved version of a scheme when a new version is approved. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | An update to a published scheme is approved. |
 | Expected system behaviour | Every version shows its approval date, approver, source references and the period in which it was in use. |
 | Expected outcome | It can be established what citizens were told at a given time. |
 | Alternative or failure behaviour | If the earlier version cannot be kept, the new version is not published. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 20.1, 22.2 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 20.1, 22.2, 26.2 |
 | Business rules | BR-036, BR-039 |
-| Dependencies and open questions | Complements FR-VERIFY-006, which covers single values. See OQ-029, OQ-037. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). Complements FR-VERIFY-006, which covers single values. See OQ-037. |
 
 **Acceptance criteria**
 
@@ -6598,16 +6801,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record the person or automated function behind each change to a scheme detail, and the date and time. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A detail is proposed, corrected, approved, rejected or restored. |
 | Expected system behaviour | The entry names the detail, the earlier and new value, the origin of the change and the approver where there is one. |
 | Expected outcome | The history explains how each value came about. |
 | Alternative or failure behaviour | If the entry cannot be recorded, the change is not completed. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 19.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.2, 19.1, 26.2 |
 | Business rules | BR-039 |
-| Dependencies and open questions | See OQ-029. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). |
 
 **Acceptance criteria**
 
@@ -6620,16 +6823,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show the differences between two versions of a scheme. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin selects two versions, or a draft and the approved version. |
+| Actor | Admin |
+| Trigger or precondition | The Admin selects two versions, or a draft and the approved version. |
 | Expected system behaviour | Added, changed and removed details are shown with both values and their sources. |
-| Expected outcome | The Super Admin can see every effect of a change in one place. |
+| Expected outcome | The Admin can see every effect of a change in one place. |
 | Alternative or failure behaviour | If there is no difference, that is stated. |
-| Priority | Should Have |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 22.2 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.2, 22.2, 26.2 |
 | Business rules | BR-039 |
-| Dependencies and open questions | See OQ-029. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). |
 
 **Acceptance criteria**
 
@@ -6641,17 +6844,17 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin replace an incorrect published version with an earlier approved one. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin replace an incorrect published version with an earlier approved one. |
+| Actor | Admin |
 | Trigger or precondition | A published update is found to be wrong. |
-| Expected system behaviour | The Super Admin sees what would change, gives a reason and confirms. The restored content becomes a new current version, and the incorrect one is kept and marked. |
+| Expected system behaviour | The Admin sees what would change, gives a reason and confirms. The restored content becomes a new current version, and the incorrect one is kept and marked. |
 | Expected outcome | Wrong information is taken out of use without rewriting history. |
 | Alternative or failure behaviour | If the earlier version is itself outdated, or its source is no longer valid, the affected details are restored as unconfirmed. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 20.1 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 13.2, 20.1, 26.2 |
 | Business rules | BR-029, BR-030, BR-034, BR-036, BR-039 |
-| Dependencies and open questions | What is done for citizens who already received incorrect guidance is open. See OQ-029, OQ-035. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). What is done for citizens who already received incorrect guidance is open. See OQ-035. |
 
 **Acceptance criteria**
 
@@ -6666,16 +6869,16 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall prevent approval and change history entries from being edited or removed through ordinary administrative functions. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A history entry exists. |
 | Expected system behaviour | Entries can be viewed. A mistake is corrected by adding a new entry. |
 | Expected outcome | The history can be relied on in a later review. |
 | Alternative or failure behaviour | If an approved retention rule requires removal, the removal itself is recorded. |
-| Priority | Should Have (recommended as Must Have once approved or validated) |
-| Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 19.1, 13.2 |
+| Priority | Must Have |
+| Decision status | Confirmed Scope |
+| Vision | Sections 19.1, 13.2, 26.2 |
 | Business rules | BR-039 |
-| Dependencies and open questions | See OQ-029, OQ-037. |
+| Dependencies and open questions | Confirmed by DEC-019 as a compensating safeguard for the single Admin (OQ-033). How the records are made immutable belongs to the security design. See OQ-037. |
 
 **Acceptance criteria**
 
@@ -6690,10 +6893,10 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall record each failed pipeline job with the stage at which it failed and an understandable reason. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Collection, extraction, structuring or validation ends with an error. |
 | Expected system behaviour | The job is marked failed with its source, stage, date and reason. Its failure does not change published information. |
-| Expected outcome | The Super Admin knows what failed and what to do next. |
+| Expected outcome | The Admin knows what failed and what to do next. |
 | Alternative or failure behaviour | If the reason is not known, it is shown as unknown with the stage. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -6712,9 +6915,9 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall let a failed job be tried again from the last successful stage or from the beginning. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A job has failed and its cause may be temporary or has been corrected. |
-| Expected system behaviour | The Super Admin can retry. Automatic retries, if approved, stop at the approved limit. Each attempt is recorded. |
+| Expected system behaviour | The Admin can retry. Automatic retries, if approved, stop at the approved limit. Each attempt is recorded. |
 | Expected outcome | Temporary failures do not require starting over. |
 | Alternative or failure behaviour | If the approved limit is reached, the job is listed for manual handling. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
@@ -6734,7 +6937,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall ensure that repeating a job does not create duplicate schemes, drafts or documents. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | A job is retried, started twice or repeated after an interruption. |
 | Expected system behaviour | The repeated job updates or replaces its own unfinished result, or is reported as already completed. |
 | Expected outcome | The catalogue remains consistent after recovery. |
@@ -6756,7 +6959,7 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall identify a job that stopped before finishing and prevent its partial result from being treated as complete. |
-| Actor | Super Admin |
+| Actor | Admin |
 | Trigger or precondition | Processing stops unexpectedly, for example because of a connection or service failure. |
 | Expected system behaviour | The job is marked interrupted, and completed stages are kept. |
 | Expected outcome | An interruption leaves no hidden half-finished result. |
@@ -6777,15 +6980,15 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall let the Super Admin complete, postpone or close a job that cannot be processed automatically. |
-| Actor | Super Admin |
+| Description | The system shall let the Admin complete, postpone or close a job that cannot be processed automatically. |
+| Actor | Admin |
 | Trigger or precondition | A job has reached its retry limit or needs a human decision. |
-| Expected system behaviour | The Super Admin can enter the information by hand from the source, postpone the job with a reason or close it with a reason. |
+| Expected system behaviour | The Admin can enter the information by hand from the source, postpone the job with a reason or close it with a reason. |
 | Expected outcome | No failed item stays without an owner or next step. |
 | Alternative or failure behaviour | If the job is closed without a result, the affected scheme still shows that its check was not completed. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
-| Vision | Operational need requiring approval; supports Sections 13.2, 17.2 |
+| Vision | Operational need requiring approval; supports Section 13.2 |
 | Business rules | BR-038 |
 | Dependencies and open questions | See OQ-029. |
 
@@ -6801,11 +7004,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the current stage and status of each pipeline job. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin opens the pipeline view. |
+| Description | The system shall show the Admin the current stage and status of each pipeline job. |
+| Actor | Admin |
+| Trigger or precondition | The Admin opens the pipeline view. |
 | Expected system behaviour | Each job shows its source, related scheme if known, stage, status and dates. Status is waiting, running, completed, partial, failed, interrupted or needs manual handling. |
-| Expected outcome | The Super Admin understands the state of the pipeline without technical logs. |
+| Expected outcome | The Admin understands the state of the pipeline without technical logs. |
 | Alternative or failure behaviour | If the status cannot be obtained, it is shown as unknown with the time of the last known status. |
 | Priority | Should Have (recommended as Must Have once approved or validated) |
 | Decision status | Proposed |
@@ -6824,8 +7027,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 | Field | Detail |
 |---|---|
 | Description | The system shall show for each source the last attempt, its result and the last successful collection or check. |
-| Actor | Super Admin |
-| Trigger or precondition | The Super Admin views the source register or the pipeline. |
+| Actor | Admin |
+| Trigger or precondition | The Admin views the source register or the pipeline. |
 | Expected system behaviour | The last attempt and the last success are separate. Sources whose latest attempt failed are highlighted. |
 | Expected outcome | A source that has silently stopped working is noticed. |
 | Alternative or failure behaviour | If a source has never been collected or checked, that is stated. |
@@ -6845,11 +7048,11 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the open validation problems of all drafts. |
-| Actor | Super Admin |
+| Description | The system shall show the Admin the open validation problems of all drafts. |
+| Actor | Admin |
 | Trigger or precondition | One or more drafts have validation problems. |
 | Expected system behaviour | Problems are listed with the scheme, affected part, kind of problem and whether it blocks approval. |
-| Expected outcome | The Super Admin can correct problems in a sensible order. |
+| Expected outcome | The Admin can correct problems in a sensible order. |
 | Alternative or failure behaviour | If there are none, the view says so. |
 | Priority | Should Have |
 | Decision status | Proposed |
@@ -6867,8 +7070,8 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the drafts waiting for review and those waiting for approval as separate lists. |
-| Actor | Super Admin |
+| Description | The system shall show the Admin the drafts waiting for review and those waiting for approval as separate lists. |
+| Actor | Admin |
 | Trigger or precondition | Drafts exist that are not yet approved, rejected or closed. |
 | Expected system behaviour | Each entry shows the scheme, whether it is new or an update, the waiting time and any open conflict. |
 | Expected outcome | Work waiting for a decision is visible. |
@@ -6889,12 +7092,12 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 
 | Field | Detail |
 |---|---|
-| Description | The system shall show the Super Admin the source changes that have been recorded or detected and not yet dealt with. |
-| Actor | Super Admin |
+| Description | The system shall show the Admin the source changes that have been recorded or detected and not yet dealt with. |
+| Actor | Admin |
 | Trigger or precondition | A manual check or an automated detection has reported a change. |
 | Expected system behaviour | Each change shows the source, date, kind of change, schemes that may be affected and how it was found. |
 | Expected outcome | A known change is not left without action. |
-| Alternative or failure behaviour | If the Super Admin decides that a change is irrelevant, it is closed with a reason. |
+| Alternative or failure behaviour | If the Admin decides that a change is irrelevant, it is closed with a reason. |
 | Priority | Should Have |
 | Decision status | Proposed |
 | Vision | Operational need requiring approval; supports Sections 13.2, 20.4 |
@@ -6906,6 +7109,28 @@ Acceptance criteria that rely on an approved limit, period, list or quality leve
 1. Given a detected change, then it stays listed until a review or a reasoned closure is recorded.
 2. Given a change is closed as irrelevant, then the reason can be viewed.
 3. Given only manual checks are in use, then changes found by hand appear in the same list.
+
+#### FR-PIPE-068 — Suggest possible official sources and documents with AI assistance
+
+| Field | Detail |
+|---|---|
+| Description | The system shall suggest official sources or documents that may contain relevant scheme information, for the Admin to check. |
+| Actor | Admin |
+| Trigger or precondition | AI-assisted discovery is used, within the sources and access methods permitted. |
+| Expected system behaviour | Each suggestion shows where it was found and why it may be relevant. It is only a suggestion until the Admin registers the source under FR-PIPE-001. |
+| Expected outcome | The Admin needs less searching and stays in control of what counts as an official source. |
+| Alternative or failure behaviour | If nothing suitable is found or access is not permitted, the Admin continues with their own research. |
+| Priority | Could Have |
+| Decision status | Requires Validation |
+| Vision | Section 20.2; supports Sections 13.2, 14.3 |
+| Business rules | BR-004, BR-025, BR-026, BR-030 |
+| Dependencies and open questions | DEC-009 confirms that AI may assist with discovery. Permitted sources, methods and quality are not decided. No website is assumed to allow automated access. See OQ-029, OQ-030. |
+
+**Acceptance criteria**
+
+1. Given a suggestion, then it is not used for guidance or approval before the Admin has registered the source and reviewed the information.
+2. Given a source without recorded permission, then it is not searched automatically.
+3. Given the Admin rejects a suggestion, then nothing is added to the catalogue.
 
 ---
 
@@ -6951,7 +7176,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Guidance must be traceable. |
 | Vision | 20.1, 23 |
-| Related requirements | FR-LANG-011, FR-DISC-001, FR-DISC-009, FR-ELIG-007, FR-BENEFIT-001 to FR-BENEFIT-003, FR-DOC-001 to FR-DOC-003, FR-APPLY-001 to FR-APPLY-003, FR-APPLY-005, FR-SOURCE-001, FR-SOURCE-002, FR-SOURCE-005, FR-SOURCE-006, FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-001, FR-CASE-007, FR-WA-003 to FR-WA-006, FR-SCHEME-004, FR-SCHEME-005, FR-SCHEME-013, FR-ERROR-005, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-009, FR-PIPE-020, FR-PIPE-029, FR-PIPE-038, FR-PIPE-041 |
+| Related requirements | FR-LANG-011, FR-DISC-001, FR-DISC-009, FR-ELIG-007, FR-BENEFIT-001 to FR-BENEFIT-003, FR-DOC-001 to FR-DOC-003, FR-APPLY-001 to FR-APPLY-003, FR-APPLY-005, FR-SOURCE-001, FR-SOURCE-002, FR-SOURCE-005, FR-SOURCE-006, FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-001, FR-CASE-007, FR-WA-003 to FR-WA-006, FR-WA-012, FR-SCHEME-004, FR-SCHEME-005, FR-SCHEME-013, FR-ERROR-005, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-009, FR-PIPE-020, FR-PIPE-029, FR-PIPE-038, FR-PIPE-041, FR-PIPE-068 |
 
 ### BR-005 — Eligibility is guidance only
 
@@ -6961,7 +7186,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Only the responsible authority can decide. |
 | Vision | 7.3, 20.1, 24 |
-| Related requirements | FR-DISC-005, FR-ELIG-002 to FR-ELIG-008, FR-BENEFIT-003, FR-CASE-004 |
+| Related requirements | FR-DISC-005, FR-ELIG-002 to FR-ELIG-008, FR-BENEFIT-003, FR-CASE-004, FR-WA-012 |
 
 ### BR-006 — Verification status governs presentation
 
@@ -6971,7 +7196,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Verified and unverified information must be distinguishable. |
 | Vision | 20.1 |
-| Related requirements | FR-DISC-001, FR-DISC-003, FR-DISC-008, FR-DISC-010, FR-DISC-011, FR-BENEFIT-004, FR-DOC-006, FR-APPLY-004, FR-APPLY-006, FR-SOURCE-004, FR-SOURCE-006, FR-VERIFY-001, FR-VERIFY-002, FR-VERIFY-009, FR-CASE-007, FR-WA-003, FR-WA-005, FR-ADMIN-002, FR-ADMIN-007, FR-SCHEME-002, FR-SCHEME-003, FR-SCHEME-005, FR-SCHEME-007, FR-SCHEME-010, FR-SCHEME-016, FR-ERROR-004, FR-PIPE-032, FR-PIPE-041, FR-PIPE-050 |
+| Related requirements | FR-DISC-001, FR-DISC-003, FR-DISC-008, FR-DISC-010, FR-DISC-011, FR-BENEFIT-004, FR-DOC-006, FR-APPLY-004, FR-APPLY-006, FR-SOURCE-004, FR-SOURCE-006, FR-VERIFY-001, FR-VERIFY-002, FR-VERIFY-009, FR-CASE-007, FR-WA-003, FR-WA-005, FR-WA-012, FR-ADMIN-002, FR-ADMIN-007, FR-SCHEME-002, FR-SCHEME-003, FR-SCHEME-005, FR-SCHEME-007, FR-SCHEME-010, FR-SCHEME-016, FR-ERROR-004, FR-PIPE-032, FR-PIPE-041, FR-PIPE-050 |
 
 ### BR-007 — Conflicts are not silently resolved
 
@@ -6987,11 +7212,11 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 
 | Field | Detail |
 |---|---|
-| Description | JANSAHAAYAK does not submit applications unless an authorized API or officially supported workflow is available and approved. None is available now. |
+| Description | V1 is link-only. JANSAHAAYAK does not submit applications, sign in to application portals for citizens or retrieve an application status. A later integration would need authorized access and a new decision. |
 | Status | Confirmed Scope |
-| Rationale | Confirmed product boundary. |
+| Rationale | Decision DEC-011. |
 | Vision | 14.1, 24 |
-| Related requirements | FR-APPLY-001, FR-APPLY-002, FR-APPLY-007, FR-WA-006 |
+| Related requirements | FR-APPLY-001, FR-APPLY-002, FR-APPLY-007, FR-WA-006, FR-WA-012 |
 
 ### BR-009 — No government impersonation
 
@@ -7001,7 +7226,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | It is an individual project. |
 | Vision | 20.5, 24 |
-| Related requirements | FR-CALL-003, FR-CALL-004 |
+| Related requirements | FR-CALL-003, FR-CALL-004, FR-WA-012 |
 
 ### BR-010 — No guarantee of approval or acceptance
 
@@ -7011,7 +7236,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Outcomes depend on official decisions. |
 | Vision | 20.1, 24 |
-| Related requirements | FR-CALL-006, FR-CALL-012, FR-CALL-015, FR-NEED-004, FR-DISC-005, FR-DISC-006, FR-ELIG-003, FR-ELIG-008, FR-DOC-007, FR-WA-002, FR-ERROR-004 |
+| Related requirements | FR-CALL-006, FR-CALL-012, FR-CALL-015, FR-NEED-004, FR-DISC-005, FR-DISC-006, FR-ELIG-003, FR-ELIG-008, FR-DOC-007, FR-WA-002, FR-WA-012, FR-ERROR-004 |
 
 ### BR-011 — Consent before retention and follow-up
 
@@ -7021,7 +7246,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Consent is a confirmed condition of record keeping. Its wording and mechanism are unresolved. |
 | Vision | 19, 19.1, 19.2 |
-| Related requirements | FR-CALL-005, FR-CALL-010, FR-CASE-001, FR-CASE-002, FR-CASE-005, FR-CASE-010, FR-CASE-014, FR-RECORD-001, FR-RECORD-003, FR-RECORD-005, FR-RECORD-008, FR-RECORD-017, FR-WA-001, FR-WA-003 to FR-WA-007, FR-CONSENT-001 to FR-CONSENT-005, FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-007, FR-ERROR-008 |
+| Related requirements | FR-CALL-005, FR-CALL-010, FR-CASE-001, FR-CASE-002, FR-CASE-005, FR-CASE-010, FR-CASE-014, FR-CASE-016, FR-RECORD-001, FR-RECORD-003, FR-RECORD-005, FR-RECORD-008, FR-RECORD-017, FR-WA-001, FR-WA-003 to FR-WA-007, FR-WA-013, FR-CONSENT-001 to FR-CONSENT-005, FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-003 to FR-NOTIFY-005, FR-ERROR-007, FR-ERROR-008 |
 
 ### BR-012 — Minimum necessary information
 
@@ -7031,7 +7256,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Confirmed privacy principle. |
 | Vision | 19.1 |
-| Related requirements | FR-CALL-005, FR-VOICE-002, FR-VOICE-003, FR-VOICE-006, FR-VOICE-007, FR-NEED-003, FR-NEED-004, FR-NEED-006, FR-ELIG-001, FR-DOC-004, FR-CASE-003, FR-CASE-005, FR-CASE-012, FR-CASE-014, FR-RECORD-001, FR-RECORD-004, FR-RECORD-006, FR-RECORD-007, FR-RECORD-009, FR-RECORD-011, FR-RECORD-014, FR-RECORD-017, FR-RECORD-018, FR-WA-010, FR-AUTH-005, FR-ADMIN-003, FR-SCHEME-023, FR-CASEADM-001, FR-CASEADM-002, FR-CONSENT-004, FR-CONSENT-006, FR-CONSENT-008 to FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-018, FR-NOTIFY-004 |
+| Related requirements | FR-CALL-005, FR-VOICE-002, FR-VOICE-003, FR-VOICE-006, FR-VOICE-007, FR-NEED-003, FR-NEED-004, FR-NEED-006, FR-ELIG-001, FR-DOC-004, FR-CASE-003, FR-CASE-005, FR-CASE-012, FR-CASE-014, FR-CASE-016, FR-RECORD-001, FR-RECORD-004, FR-RECORD-006, FR-RECORD-007, FR-RECORD-009, FR-RECORD-011, FR-RECORD-014, FR-RECORD-017, FR-RECORD-018, FR-WA-010, FR-WA-011, FR-WA-013, FR-AUTH-005, FR-ADMIN-003, FR-SCHEME-023, FR-CASEADM-001, FR-CASEADM-002, FR-CONSENT-004, FR-CONSENT-006, FR-CONSENT-008 to FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016, FR-CONSENT-018, FR-NOTIFY-004 to FR-NOTIFY-006 |
 
 ### BR-013 — Case File identity
 
@@ -7041,7 +7266,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Prevents citizens and others from relying on it as an official document. |
 | Vision | 18.4 |
-| Related requirements | FR-DOC-004, FR-DOC-005, FR-DOC-007, FR-CASE-001, FR-CASE-003 to FR-CASE-008, FR-CASE-011, FR-CASE-013, FR-CASE-015, FR-WA-001, FR-WA-002, FR-WA-005, FR-ADMIN-004, FR-CASEADM-003, FR-NOTIFY-003 |
+| Related requirements | FR-DOC-004, FR-DOC-005, FR-DOC-007, FR-CASE-001, FR-CASE-003 to FR-CASE-008, FR-CASE-011, FR-CASE-013, FR-CASE-015, FR-CASE-016, FR-WA-001, FR-WA-002, FR-WA-005, FR-WA-013, FR-ADMIN-004, FR-CASEADM-003, FR-NOTIFY-003, FR-NOTIFY-005 |
 
 ### BR-014 — Limits of human assistance
 
@@ -7061,7 +7286,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Language quality must be measured and not assumed. |
 | Vision | 12.2, 12.3 |
-| Related requirements | FR-LANG-001 to FR-LANG-008, FR-LANG-010, FR-LANG-011 |
+| Related requirements | FR-LANG-001 to FR-LANG-008, FR-LANG-010, FR-LANG-011, FR-WA-011 |
 
 ### BR-016 — Out-of-scope requests
 
@@ -7071,7 +7296,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Confirmed Scope |
 | Rationale | Honesty about limits is a confirmed principle. |
 | Vision | 14.1, 23 |
-| Related requirements | FR-CALL-011, FR-NEED-005, FR-WA-009 |
+| Related requirements | FR-CALL-011, FR-NEED-005, FR-WA-009, FR-WA-012 |
 
 ### BR-017 — Retention limits
 
@@ -7091,13 +7316,13 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Phones are shared and numbers change. The rule belongs to the proposed caller-recognition model. |
 | Vision | 19.3 |
-| Related requirements | FR-CASE-011, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-013, FR-RECORD-020, FR-CONSENT-006 |
+| Related requirements | FR-CASE-011, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-013, FR-RECORD-020, FR-WA-011, FR-CONSENT-006, FR-NOTIFY-006 |
 
 ### BR-019 — Administrative access
 
 | Field | Detail |
 |---|---|
-| Description | Only the signed-in Super Admin can use administrative functions and view citizen information in the first release. |
+| Description | Only the signed-in Admin can use administrative functions and view citizen information in the first release. |
 | Status | Confirmed Scope |
 | Rationale | Confirmed operating model. |
 | Vision | 13.2, 19.1 |
@@ -7151,7 +7376,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Requires Validation |
 | Rationale | The vision sets this review as a prerequisite. |
 | Vision | 19.5, 25.2 |
-| Related requirements | FR-CASE-001, FR-RECORD-001, FR-RECORD-003, FR-RECORD-019, FR-WA-002, FR-CONSENT-002, FR-CONSENT-011, FR-NOTIFY-003 |
+| Related requirements | FR-CASE-001, FR-CASE-016, FR-RECORD-001, FR-RECORD-003, FR-RECORD-019, FR-WA-002, FR-WA-013, FR-CONSENT-002, FR-CONSENT-011, FR-NOTIFY-003, FR-NOTIFY-005 |
 
 ### BR-025 — Registered sources only
 
@@ -7161,7 +7386,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Official status must be established before information is relied on. |
 | Vision | 20.1 |
-| Related requirements | FR-SOURCE-008, FR-PIPE-001, FR-PIPE-002, FR-PIPE-004, FR-PIPE-005 |
+| Related requirements | FR-SOURCE-008, FR-PIPE-001, FR-PIPE-002, FR-PIPE-004, FR-PIPE-005, FR-PIPE-068 |
 
 ### BR-026 — Permitted collection only
 
@@ -7171,7 +7396,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Public availability does not by itself mean that automated retrieval is allowed. |
 | Vision | 20.1, 24 |
-| Related requirements | FR-SOURCE-009, FR-PIPE-006 to FR-PIPE-008, FR-PIPE-014, FR-PIPE-059 |
+| Related requirements | FR-SOURCE-009, FR-PIPE-006 to FR-PIPE-008, FR-PIPE-014, FR-PIPE-059, FR-PIPE-068 |
 
 ### BR-027 — Extracted information is unverified
 
@@ -7197,9 +7422,9 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 
 | Field | Detail |
 |---|---|
-| Description | Only the current version approved by the Super Admin may be used for scheme guidance. Raw, processed, reviewed-but-not-approved, rejected and superseded information may not. |
-| Status | Proposed |
-| Rationale | Prevents unreviewed information from reaching citizens. |
+| Description | Only the current version approved and then published by the Admin may be used for scheme guidance. Raw, processed, reviewed-but-not-approved, rejected and superseded information may not. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-016. Prevents unreviewed information from reaching citizens. |
 | Vision | 20.1 |
 | Related requirements | FR-SCHEME-012, FR-SCHEME-015, FR-SCHEME-021, FR-PIPE-012, FR-PIPE-017, FR-PIPE-023 to FR-PIPE-025, FR-PIPE-028, FR-PIPE-037, FR-PIPE-044, FR-PIPE-046 to FR-PIPE-051, FR-PIPE-056, FR-PIPE-066 |
 
@@ -7208,16 +7433,16 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Field | Detail |
 |---|---|
 | Description | No automated function, including an AI-based one, may verify, approve, publish or restore scheme information. |
-| Status | Proposed |
-| Rationale | Responsibility for published information stays with a person. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-017. Responsibility for published information stays with a person. |
 | Vision | 20.1, 13.2 |
-| Related requirements | FR-PIPE-017, FR-PIPE-032, FR-PIPE-047, FR-PIPE-052, FR-PIPE-056 |
+| Related requirements | FR-PIPE-017, FR-PIPE-032, FR-PIPE-047, FR-PIPE-052, FR-PIPE-056, FR-PIPE-068 |
 
 ### BR-031 — No automatic merging
 
 | Field | Detail |
 |---|---|
-| Description | Possible duplicate schemes are combined only after a recorded decision by the Super Admin. |
+| Description | Possible duplicate schemes are combined only after a recorded decision by the Admin. |
 | Status | Proposed |
 | Rationale | Schemes with similar names can have different conditions. |
 | Vision | 7.1, 20.1 |
@@ -7268,8 +7493,8 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Field | Detail |
 |---|---|
 | Description | Restoring an earlier version creates a new current version. The incorrect version and the reason for replacing it are kept. |
-| Status | Proposed |
-| Rationale | It must remain possible to establish what citizens were told. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-019. It must remain possible to establish what citizens were told. |
 | Vision | 20.1 |
 | Related requirements | FR-SCHEME-017, FR-PIPE-053, FR-PIPE-056 |
 
@@ -7298,8 +7523,8 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Field | Detail |
 |---|---|
 | Description | Entries on verification, approval, rejection, change and restoration cannot be edited through ordinary administrative functions. Removal under an approved retention rule is itself recorded. |
-| Status | Proposed |
-| Rationale | The history supports later review and accountability. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-019. The history supports later review and accountability. |
 | Vision | 13.2, 19.1 |
 | Related requirements | FR-SOURCE-008, FR-RECORD-015, FR-RECORD-021, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-017, FR-SCHEME-023, FR-PIPE-034, FR-PIPE-043, FR-PIPE-044, FR-PIPE-047, FR-PIPE-048, FR-PIPE-053 to FR-PIPE-057 |
 
@@ -7311,7 +7536,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Gives practical effect to the confirmed consent rule (BR-011). |
 | Vision | 19.1, 19.2 |
-| Related requirements | FR-RECORD-003, FR-WA-002 to FR-WA-007, FR-CONSENT-002, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-015, FR-CONSENT-017, FR-NOTIFY-003, FR-NOTIFY-004 |
+| Related requirements | FR-RECORD-003, FR-WA-002 to FR-WA-007, FR-WA-013, FR-CONSENT-002, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-015, FR-CONSENT-017, FR-NOTIFY-003 to FR-NOTIFY-005 |
 
 ### BR-041 — Withdrawal stops optional use
 
@@ -7341,7 +7566,7 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 | Status | Proposed |
 | Rationale | Extends the caller-ID rule (BR-018) to references and representatives. |
 | Vision | 19.1, 19.3 |
-| Related requirements | FR-CASE-012, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-015, FR-RECORD-020 |
+| Related requirements | FR-CASE-012, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-015, FR-RECORD-020, FR-NOTIFY-006 |
 
 ### BR-044 — Provider statements need evidence
 
@@ -7387,11 +7612,11 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 
 | Field | Detail |
 |---|---|
-| Description | The status of one scheme detail does not change the status of another. A scheme with an unconfirmed detail may stay in guidance only if its essential details are confirmed. |
-| Status | Proposed |
-| Rationale | Removes doubtful information without hiding reliable information. |
+| Description | The status of one scheme detail does not change the status of another. A scheme with unconfirmed details may be published or stay in guidance only if its essential details are verified, no unverified eligibility-critical detail is presented as confirmed and every unconfirmed detail is identified (DEC-018). |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-018. Removes doubtful information without hiding reliable information. |
 | Vision | 20.1 |
-| Related requirements | FR-DISC-008, FR-DISC-010, FR-DOC-006, FR-SCHEME-008, FR-SCHEME-016 |
+| Related requirements | FR-DISC-008, FR-DISC-010, FR-DOC-006, FR-SCHEME-008, FR-SCHEME-016, FR-PIPE-025, FR-PIPE-049 |
 
 ### BR-049 — Return to guidance needs review
 
@@ -7407,11 +7632,31 @@ A business rule applies wherever a related requirement is used. Breaking a confi
 
 | Field | Detail |
 |---|---|
-| Description | The AI voice assistant handles every citizen conversation. No human operator, callback, call transfer or handoff is offered, promised or provided. When the assistant cannot answer reliably, it says so and gives the official source or channel where one is recorded. |
+| Description | The AI assistant handles every citizen conversation, by phone and by WhatsApp. No human operator, callback, call transfer or handoff is offered, promised or provided. When the assistant cannot answer reliably, it says so and gives the official source or channel where one is recorded. |
 | Status | Confirmed Scope |
-| Rationale | Decision DEC-001. The Super Admin's review of scheme information and decisions on data requests are administration and not citizen assistance. |
+| Rationale | Decision DEC-001. The Admin's review of scheme information and decisions on data requests are administration and not citizen assistance. |
 | Vision | 17.1, 17.2, 17.4, 26.2 |
-| Related requirements | FR-CALL-002, FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-ERROR-001 |
+| Related requirements | FR-CALL-002, FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-WA-011, FR-WA-012, FR-CONSENT-006, FR-ERROR-001 |
+
+### BR-051 — Citizens are told about AI and outside processing
+
+| Field | Detail |
+|---|---|
+| Description | On both channels, citizens are told that they are interacting with an automated AI assistant, that external technology providers may process their speech, and that their information may be processed to give the requested help. Disclosure does not replace consent. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-012. |
+| Vision | 19.2 |
+| Related requirements | FR-CALL-013, FR-RECORD-023, FR-WA-011, FR-CONSENT-001 |
+
+### BR-052 — Citizen and scheme information are kept apart
+
+| Field | Detail |
+|---|---|
+| Description | Citizen information never enters the Scheme Data Pipeline or the catalogue, and scheme information is never changed by what a citizen says. They meet only when circumstances are compared with approved scheme information. |
+| Status | Confirmed Scope |
+| Rationale | Decision DEC-010. |
+| Vision | 9 |
+| Related requirements | FR-NEED-003, FR-CASE-003, FR-RECORD-001, FR-WA-011, FR-PIPE-023 |
 
 ---
 
@@ -7444,6 +7689,8 @@ These workflows show how requirements work together. They are not detailed user 
 - The citizen refuses retention and continues with basic information.
 - The citizen asks for a person; the assistant explains that no human operator is available (FR-CALL-015).
 - The assistant cannot answer reliably, and WF-34 applies.
+
+**Case File.** With the citizen's agreement, WF-35 delivers the Case File by SMS link.
 
 **Failure paths**
 
@@ -7702,16 +7949,16 @@ These workflows show how requirements work together. They are not detailed user 
 
 | Field | Detail |
 |---|---|
-| Initiating event | The Super Admin has signed in and has scheme information to add or change |
-| Primary actor | Super Admin |
+| Initiating event | The Admin has signed in and has scheme information to add or change |
+| Primary actor | Admin |
 | Expected outcome | The catalogue is updated, and unverified information is not treated as verified. |
 | Decision status | Confirmed Scope; release step Proposed |
 | Related requirements | FR-SCHEME-001 to FR-SCHEME-004, FR-SCHEME-007, FR-SCHEME-010, FR-SCHEME-011, FR-VERIFY-006, FR-SOURCE-001, FR-SOURCE-002 |
 
 **Main steps**
 
-1. The Super Admin adds or opens a scheme.
-2. The Super Admin enters information and links official sources.
+1. The Admin adds or opens a scheme.
+2. The Admin enters information and links official sources.
 3. Missing parts are identified.
 4. The information is reviewed.
 5. The scheme is released for guidance, if that step is approved.
@@ -7731,15 +7978,15 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | Information is new, changed, due for review or disputed |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | Every status follows from a recorded review. |
 | Decision status | Confirmed Scope; interval and conflict procedure Proposed |
 | Related requirements | FR-SOURCE-003 to FR-SOURCE-006, FR-VERIFY-001 to FR-VERIFY-005, FR-VERIFY-007 to FR-VERIFY-009, FR-SCHEME-005, FR-SCHEME-006, FR-SCHEME-008, FR-SCHEME-009 |
 
 **Main steps**
 
-1. The Super Admin opens the information with its source.
-2. The Super Admin compares them.
+1. The Admin opens the information with its source.
+2. The Admin compares them.
 3. The outcome, date and note are recorded.
 4. The status is updated.
 
@@ -7757,17 +8004,17 @@ These workflows show how requirements work together. They are not detailed user 
 
 | Field | Detail |
 |---|---|
-| Initiating event | The Super Admin has signed in |
-| Primary actor | Super Admin |
+| Initiating event | The Admin has signed in |
+| Primary actor | Admin |
 | Expected outcome | Records are reviewed without unnecessary exposure of citizen information. |
 | Decision status | Confirmed Scope |
 | Related requirements | FR-AUTH-001, FR-AUTH-005, FR-ADMIN-001, FR-ADMIN-003, FR-ADMIN-004, FR-ADMIN-006, FR-CASEADM-001 to FR-CASEADM-003, FR-RECORD-002, FR-RECORD-005 to FR-RECORD-007, FR-RECORD-009, FR-CASE-012 |
 
 **Main steps**
 
-1. The Super Admin opens the overview or searches.
-2. The Super Admin opens a record or Case File.
-3. The Super Admin corrects information or marks an open administrative point. The citizen is not called.
+1. The Admin opens the overview or searches.
+2. The Admin opens a record or Case File.
+3. The Admin corrects information or marks an open administrative point. The citizen is not called.
 
 **Alternative paths**
 
@@ -7806,17 +8053,25 @@ These workflows show how requirements work together. They are not detailed user 
 - The answer is unclear and is treated as refusal.
 - The outcome cannot be recorded, so the information is not retained.
 
-### 8.16 WF-16 — WhatsApp summary
+### 8.16 WF-16 — WhatsApp conversation and summary
 
 | Field | Detail |
 |---|---|
-| Initiating event | Guidance is complete, and WhatsApp is approved and available |
+| Initiating event | WhatsApp is available, and the citizen writes to JANSAHAAYAK or guidance on a call is complete |
 | Primary actor | Citizen |
-| Expected outcome | The citizen has the agreed written information, or knows that it was not sent. |
-| Decision status | Proposed; integration Requires Validation |
-| Related requirements | FR-WA-001 to FR-WA-010, FR-NOTIFY-003, FR-NOTIFY-004 |
+| Expected outcome | The citizen has guidance in the conversation, the agreed written information or the Case File PDF, or knows what was not possible. |
+| Decision status | Conversation Confirmed Scope; written information and PDF attachment Requires Validation |
+| Related requirements | FR-WA-001 to FR-WA-013, FR-CASE-016, FR-NOTIFY-003, FR-NOTIFY-004 |
 
-**Main steps**
+**Main steps: conversation**
+
+1. The citizen writes to JANSAHAAYAK.
+2. The assistant gives the disclosure and the approved notice.
+3. The citizen explains the need and answers necessary questions.
+4. The assistant explains relevant schemes, eligibility, documents and steps from approved information, and shares official portal links. Without a verified answer it states its limit and names the official source or channel.
+5. With the citizen's agreement, the Case File is generated and sent as a PDF attachment (WF-35).
+
+**Main steps: summary after a call**
 
 1. The assistant offers a summary and says what it contains.
 2. The citizen agrees and confirms the number.
@@ -7831,21 +8086,22 @@ These workflows show how requirements work together. They are not detailed user 
 **Failure paths**
 
 - The message is not delivered.
-- The citizen replies with a question and is directed to the phone service.
+- The citizen sends content that is not supported and is asked to write the question or call.
+- The assistant cannot reply, and no answer is invented.
 
 ### 8.17 WF-17 — Registering a new source
 
 | Field | Detail |
 |---|---|
-| Initiating event | The Super Admin finds an official source that is not registered |
-| Primary actor | Super Admin |
+| Initiating event | The Admin finds an official source that is not registered |
+| Primary actor | Admin |
 | Expected outcome | The source is registered and can be used for collection. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-001 to FR-PIPE-004, FR-PIPE-007 |
 
 **Main steps**
 
-1. The Super Admin enters the name, location, type and basis for official status.
+1. The Admin enters the name, location, type and basis for official status.
 2. Possible duplicates are shown.
 3. A category and, where known, the authority are assigned.
 4. The source is linked to schemes where known.
@@ -7866,14 +8122,14 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A registered source contains information to be collected |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | An unchanged raw item with its origin is held, or the failure is recorded. |
 | Decision status | Proposed; automated retrieval Requires Validation |
 | Related requirements | FR-PIPE-005 to FR-PIPE-011, FR-PIPE-035 |
 
 **Main steps**
 
-1. The Super Admin uploads the document, or permitted retrieval runs.
+1. The Admin uploads the document, or permitted retrieval runs.
 2. Collection details are recorded.
 3. The format is checked.
 4. The document is compared with those already held.
@@ -7895,7 +8151,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A supported raw item is ready |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | A processed, unverified draft exists, or manual entry is offered. |
 | Decision status | Proposed; extraction functions Require Validation |
 | Related requirements | FR-PIPE-018 to FR-PIPE-024, FR-PIPE-026, FR-PIPE-027, FR-PIPE-036, FR-PIPE-038, FR-PIPE-039 |
@@ -7910,7 +8166,7 @@ These workflows show how requirements work together. They are not detailed user 
 **Alternative paths**
 
 - The document is scanned and needs text recognition.
-- The Super Admin enters the information by hand.
+- The Admin enters the information by hand.
 
 **Failure paths**
 
@@ -7922,7 +8178,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A draft is created or changed |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | Problems are visible, and nothing is marked verified automatically. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-025, FR-PIPE-028 to FR-PIPE-034, FR-PIPE-037, FR-PIPE-065 |
@@ -7949,14 +8205,14 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A validated draft is waiting for review |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | The draft is reviewed, or its open points are listed. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-040 to FR-PIPE-046, FR-PIPE-066, FR-SCHEME-006, FR-VERIFY-001, FR-VERIFY-002 |
 
 **Main steps**
 
-1. The Super Admin opens the draft with its evidence.
+1. The Admin opens the draft with its evidence.
 2. Each value is compared with its source.
 3. Wrong values are corrected, and missing ones are added with a source.
 4. Outcomes and notes are recorded.
@@ -7977,16 +8233,16 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A reviewed draft is submitted for approval |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | Only the approved version reaches citizens, with a person recorded as approver. |
-| Decision status | Proposed |
+| Decision status | Approval and publication Confirmed Scope as two separate steps (DEC-016, DEC-020); version history, comparison and restoration Confirmed Scope (DEC-019); other steps Proposed |
 | Related requirements | FR-PIPE-047 to FR-PIPE-050, FR-PIPE-052 to FR-PIPE-054, FR-SCHEME-010 |
 
 **Main steps**
 
 1. The approval conditions are checked.
-2. The Super Admin sees what will change.
-3. The Super Admin approves the draft.
+2. The Admin sees what will change.
+3. The Admin approves the draft.
 4. The approval and the new version are recorded.
 5. The assistant uses the approved version once the scheme is released.
 
@@ -8004,7 +8260,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A manual check or permitted monitoring finds a possible change |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | The scheme is updated through approval, and no detected change is published directly. |
 | Decision status | Proposed; automated detection Requires Validation |
 | Related requirements | FR-PIPE-012 to FR-PIPE-017, FR-PIPE-036, FR-PIPE-051, FR-PIPE-055, FR-PIPE-067, FR-VERIFY-005, FR-SOURCE-009 |
@@ -8032,7 +8288,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | New information disagrees with another official source |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | No value is chosen silently. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-030, FR-PIPE-037, FR-PIPE-046, FR-VERIFY-007, FR-VERIFY-008, FR-SCHEME-009, FR-ERROR-006 |
@@ -8041,7 +8297,7 @@ These workflows show how requirements work together. They are not detailed user 
 
 1. The conflict is recorded with all references.
 2. The affected detail is blocked from publication as verified.
-3. The Super Admin examines the sources, their dates and their scope.
+3. The Admin examines the sources, their dates and their scope.
 4. A resolution and its basis are recorded.
 
 **Alternative paths**
@@ -8057,7 +8313,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A published update is found to be wrong |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | The incorrect information is out of use and the history is complete. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-051, FR-PIPE-053 to FR-PIPE-057, FR-VERIFY-005, FR-SCHEME-017, FR-SCHEME-023 |
@@ -8066,7 +8322,7 @@ These workflows show how requirements work together. They are not detailed user 
 
 1. The affected details are marked doubtful at once.
 2. The versions are compared.
-3. The Super Admin selects the earlier approved version and gives a reason.
+3. The Admin selects the earlier approved version and gives a reason.
 4. The restoration is confirmed and recorded.
 
 **Alternative paths**
@@ -8082,7 +8338,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A pipeline job fails or stops |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | The job is recovered or closed without duplicates or changes to published information. |
 | Decision status | Proposed |
 | Related requirements | FR-PIPE-058 to FR-PIPE-064 |
@@ -8090,7 +8346,7 @@ These workflows show how requirements work together. They are not detailed user 
 **Main steps**
 
 1. The failure, stage and reason are recorded.
-2. The Super Admin sees the job in the pipeline view.
+2. The Admin sees the job in the pipeline view.
 3. The job is retried from a safe stage.
 4. The result continues through validation and review.
 
@@ -8204,7 +8460,7 @@ These workflows show how requirements work together. They are not detailed user 
 
 1. The request is recorded and confirmed.
 2. Identity or authority is confirmed.
-3. The Super Admin decides under the approved policy.
+3. The Admin decides under the approved policy.
 4. The action is carried out and recorded.
 5. The citizen receives the outcome or an explanation.
 
@@ -8224,14 +8480,14 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | A scheme is suspended, between periods or discontinued, or its information is too doubtful |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | Citizens receive the correct status, and the history is kept. |
 | Decision status | Proposed |
 | Related requirements | FR-SCHEME-012 to FR-SCHEME-016, FR-DISC-003, FR-DISC-011 |
 
 **Main steps**
 
-1. The Super Admin opens the scheme and selects the suitable status.
+1. The Admin opens the scheme and selects the suitable status.
 2. A reason and, where required, an official source are recorded.
 3. The scheme leaves guidance at once.
 4. When the reason ends, the information is reviewed.
@@ -8252,7 +8508,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | One detail of a published scheme becomes doubtful |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | Reliable details stay available, and the doubtful one is named as such. |
 | Decision status | Proposed |
 | Related requirements | FR-SCHEME-016, FR-SOURCE-007, FR-SOURCE-008, FR-SOURCE-010, FR-DISC-008, FR-DISC-010, FR-DOC-006, FR-PIPE-051 |
@@ -8277,7 +8533,7 @@ These workflows show how requirements work together. They are not detailed user 
 | Field | Detail |
 |---|---|
 | Initiating event | An application period ends, or information for a new academic year is published |
-| Primary actor | Super Admin |
+| Primary actor | Admin |
 | Expected outcome | The current year has its own verified details, and the earlier year is preserved. |
 | Decision status | Proposed |
 | Related requirements | FR-SCHEME-014, FR-SCHEME-018 to FR-SCHEME-022, FR-APPLY-004, FR-APPLY-008, FR-PIPE-026, FR-PIPE-036 |
@@ -8328,6 +8584,35 @@ These workflows show how requirements work together. They are not detailed user 
 - No official channel is recorded, and the assistant says so.
 - The citizen's replies stay unclear up to the approved limit.
 
+### 8.35 WF-35 — Case File delivery
+
+| Field | Detail |
+|---|---|
+| Initiating event | A Case File exists, and the citizen is offered or asks for it |
+| Primary actor | Citizen |
+| Expected outcome | The citizen has the Case File as a PDF, or knows that it was not delivered. |
+| Decision status | Delivery routes Confirmed Scope; WhatsApp attachment Requires Validation; link design open |
+| Related requirements | FR-CASE-001, FR-CASE-015, FR-CASE-016, FR-NOTIFY-003, FR-NOTIFY-005, FR-NOTIFY-006, FR-WA-008, FR-WA-013, FR-ERROR-009 |
+
+**Main steps**
+
+1. The assistant says what the Case File contains and how it will be delivered.
+2. The citizen agrees and confirms the number.
+3. The PDF is generated.
+4. A WhatsApp user receives it as an attachment. A voice-only citizen receives an SMS with a secure, time-limited link.
+5. The delivery status is recorded where it is available.
+
+**Alternative paths**
+
+- The citizen declines, and nothing is sent.
+- The citizen cannot open a link and hears the key points again.
+
+**Failure paths**
+
+- The PDF cannot be generated, so nothing is sent.
+- The message is not delivered or its status is unknown, and it is not reported as delivered.
+- The link has expired or is invalid, and no content is shown.
+
 ---
 
 ## 9. Functional Priorities
@@ -8338,7 +8623,7 @@ These workflows show how requirements work together. They are not detailed user 
 |---|---|
 | Must Have | Confirmed Scope only, and the first release could not give safe, honest or usable assistance without it. |
 | Should Have | Either confirmed but not essential, or important but not yet approved, validated or decided. |
-| Could Have | Optional functions that the core service can work without, mostly dependent on an unapproved channel or unvalidated capability. |
+| Could Have | Optional functions that the core service can work without, mostly dependent on an unapproved or unvalidated channel or capability. |
 | Out of Scope | Excluded from the first release. Listed in Section 12 and given no requirement ID. |
 
 Some Should Have requirements carry the note "recommended as Must Have once approved or validated". They are important for safety or basic use, but cannot be called committed while their decision is open. The project owner decides whether to raise them.
@@ -8347,27 +8632,27 @@ Some Should Have requirements carry the note "recommended as Must Have once appr
 
 | Priority | Confirmed Scope | Proposed | Requires Validation | Unresolved | Total |
 |---|---|---|---|---|---|
-| Must Have | 100 | 0 | 0 | 0 | 100 |
-| Should Have, recommended as Must Have later | 0 | 109 | 3 | 12 | 124 |
-| Should Have | 6 | 32 | 7 | 2 | 47 |
-| Could Have | 0 | 12 | 5 | 0 | 17 |
-| **Total** | 106 | 153 | 15 | 14 | 288 |
+| Must Have | 117 | 0 | 0 | 0 | 117 |
+| Should Have, recommended as Must Have later | 0 | 94 | 5 | 12 | 111 |
+| Should Have | 9 | 32 | 8 | 2 | 51 |
+| Could Have | 0 | 1 | 15 | 0 | 16 |
+| **Total** | 126 | 127 | 28 | 14 | 295 |
 
-The table counts the 288 active requirements. 17 further requirements are withdrawn (DEC-001), so 305 IDs have been issued in total.
+The table counts the 295 active requirements. 17 further requirements are withdrawn (DEC-001), so 312 IDs have been issued in total.
 
 ### 9.3 Requirements by priority
 
 | Priority | Requirements |
 |---|---|
-| Must Have | FR-CALL-001, FR-CALL-003, FR-CALL-006, FR-CALL-011, FR-CALL-012, FR-CALL-015, FR-VOICE-001 to FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-007, FR-LANG-009 to FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008, FR-DISC-009, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-007, FR-SOURCE-001 to FR-SOURCE-005, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-CASE-001, FR-CASE-002, FR-CASE-010, FR-CASE-012, FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-006, FR-RECORD-009, FR-RECORD-010, FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007 to FR-SCHEME-009, FR-CASEADM-002, FR-CASEADM-003, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010 |
-| Should Have, recommended as Must Have later | FR-CALL-002, FR-CALL-004, FR-CALL-005, FR-CALL-007, FR-CALL-009, FR-CALL-013, FR-VOICE-006, FR-LANG-003, FR-LANG-004, FR-NEED-006, FR-DISC-010, FR-DISC-011, FR-DOC-004, FR-APPLY-008, FR-SOURCE-006 to FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-003, FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-014, FR-RECORD-004, FR-RECORD-008, FR-RECORD-012 to FR-RECORD-021, FR-RECORD-023, FR-WA-007, FR-WA-010, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-009, FR-SCHEME-010, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-015 to FR-SCHEME-023, FR-CONSENT-001, FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016 to FR-CONSENT-021, FR-ERROR-001, FR-ERROR-008, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-007 to FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-020, FR-PIPE-022 to FR-PIPE-026, FR-PIPE-028, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036 to FR-PIPE-038, FR-PIPE-040 to FR-PIPE-044, FR-PIPE-046 to FR-PIPE-054, FR-PIPE-056 to FR-PIPE-060, FR-PIPE-062 to FR-PIPE-064, FR-PIPE-066 |
-| Should Have | FR-CALL-008, FR-CALL-010, FR-CALL-014, FR-VOICE-007 to FR-VOICE-009, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-CASE-013, FR-RECORD-005, FR-RECORD-007, FR-RECORD-011, FR-RECORD-022, FR-ADMIN-007, FR-ADMIN-008, FR-SCHEME-006, FR-SCHEME-011, FR-SCHEME-014, FR-CASEADM-001, FR-CONSENT-013, FR-CONSENT-015, FR-ERROR-002, FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018, FR-PIPE-019, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-061, FR-PIPE-065, FR-PIPE-067 |
-| Could Have | FR-LANG-006, FR-RECORD-003, FR-WA-001 to FR-WA-006, FR-WA-008, FR-WA-009, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
+| Must Have | FR-CALL-001, FR-CALL-003, FR-CALL-006, FR-CALL-011 to FR-CALL-013, FR-CALL-015, FR-VOICE-001 to FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-007, FR-LANG-009 to FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008 to FR-DISC-010, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-007, FR-SOURCE-001 to FR-SOURCE-005, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-CASE-001, FR-CASE-002, FR-CASE-010, FR-CASE-012, FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-006, FR-RECORD-009, FR-RECORD-010, FR-WA-011, FR-WA-012, FR-AUTH-001, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-008, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007 to FR-SCHEME-010, FR-CASEADM-002, FR-CASEADM-003, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010, FR-PIPE-025, FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 to FR-PIPE-057 |
+| Should Have, recommended as Must Have later | FR-CALL-002, FR-CALL-004, FR-CALL-005, FR-CALL-007, FR-CALL-009, FR-VOICE-006, FR-LANG-003, FR-LANG-004, FR-NEED-006, FR-DISC-011, FR-DOC-004, FR-APPLY-008, FR-SOURCE-006 to FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-003, FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-014, FR-RECORD-004, FR-RECORD-008, FR-RECORD-012 to FR-RECORD-021, FR-RECORD-023, FR-WA-007, FR-WA-010, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-009, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-015 to FR-SCHEME-023, FR-CONSENT-001, FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-012, FR-CONSENT-014, FR-CONSENT-016 to FR-CONSENT-021, FR-ERROR-001, FR-ERROR-008, FR-PIPE-001, FR-PIPE-003, FR-PIPE-005, FR-PIPE-007 to FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-020, FR-PIPE-022 to FR-PIPE-024, FR-PIPE-026, FR-PIPE-028, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036 to FR-PIPE-038, FR-PIPE-040, FR-PIPE-041, FR-PIPE-043, FR-PIPE-044, FR-PIPE-046, FR-PIPE-048, FR-PIPE-051, FR-PIPE-058 to FR-PIPE-060, FR-PIPE-062 to FR-PIPE-064, FR-PIPE-066 |
+| Should Have | FR-CALL-008, FR-CALL-010, FR-CALL-014, FR-VOICE-007 to FR-VOICE-009, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-CASE-013, FR-CASE-016, FR-RECORD-005, FR-RECORD-007, FR-RECORD-011, FR-RECORD-022, FR-WA-013, FR-ADMIN-007, FR-SCHEME-006, FR-SCHEME-011, FR-SCHEME-014, FR-CASEADM-001, FR-CONSENT-013, FR-CONSENT-015, FR-NOTIFY-003, FR-NOTIFY-005, FR-NOTIFY-006, FR-ERROR-002, FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-ERROR-009, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018, FR-PIPE-019, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-061, FR-PIPE-065, FR-PIPE-067 |
+| Could Have | FR-LANG-006, FR-RECORD-003, FR-WA-001 to FR-WA-006, FR-WA-008, FR-WA-009, FR-NOTIFY-004, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021, FR-PIPE-068 |
 | Withdrawn | FR-CASE-009, FR-HUMAN-001 to FR-HUMAN-010, FR-ADMIN-005, FR-CASEADM-004 to FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002 |
 
 ### 9.4 Proposed clarifications requiring approval
 
-These 35 requirements go beyond the vision's direct wording. None is committed until approved (OQ-023).
+These 31 requirements go beyond the vision's direct wording. None is committed until approved (OQ-023).
 
 | Requirement | Title | Recommendation |
 |---|---|---|
@@ -8377,7 +8662,6 @@ These 35 requirements go beyond the vision's direct wording. None is committed u
 | FR-CALL-008 | Handle citizen interruptions | Should Have |
 | FR-CALL-009 | Handle repeated unclear responses | Should Have (recommended as Must Have once approved or validated) |
 | FR-CALL-010 | Handle a dropped call | Should Have |
-| FR-CALL-013 | Disclose that the caller is speaking to an automated assistant | Should Have (recommended as Must Have once approved or validated) |
 | FR-VOICE-006 | Confirm important information | Should Have (recommended as Must Have once approved or validated) |
 | FR-VOICE-007 | Avoid unnecessary repeated questions | Should Have |
 | FR-VOICE-008 | Explain what happens next during the journey | Should Have |
@@ -8388,15 +8672,12 @@ These 35 requirements go beyond the vision's direct wording. None is committed u
 | FR-SOURCE-006 | Handle missing or unavailable source documents | Should Have (recommended as Must Have once approved or validated) |
 | FR-VERIFY-006 | Keep a history of changed information | Should Have (recommended as Must Have once approved or validated) |
 | FR-CASE-013 | Identify incomplete Case Files | Should Have |
-| FR-WA-008 | Handle WhatsApp delivery failure | Could Have |
-| FR-WA-009 | Handle messages the channel does not support | Could Have |
 | FR-AUTH-002 | Handle failed sign-in | Should Have (recommended as Must Have once approved or validated) |
 | FR-AUTH-003 | Sign out | Should Have (recommended as Must Have once approved or validated) |
 | FR-AUTH-004 | End an inactive session | Should Have (recommended as Must Have once approved or validated) |
 | FR-ADMIN-006 | Identify pending actions | Should Have (recommended as Must Have once approved or validated) |
 | FR-ADMIN-007 | Identify records requiring attention | Should Have |
 | FR-SCHEME-006 | Record review notes | Should Have |
-| FR-SCHEME-010 | Control whether a scheme is available to the assistant | Should Have (recommended as Must Have once approved or validated) |
 | FR-SCHEME-011 | Find a scheme | Should Have |
 | FR-CONSENT-007 | Handle withdrawal of consent | Should Have (recommended as Must Have once approved or validated) |
 | FR-ERROR-001 | Inform users of an unavailable service | Should Have (recommended as Must Have once approved or validated) |
@@ -8405,7 +8686,7 @@ These 35 requirements go beyond the vision's direct wording. None is committed u
 | FR-ERROR-005 | Handle an unavailable official channel | Should Have |
 | FR-ERROR-007 | Handle an incomplete or abandoned journey | Should Have |
 | FR-ERROR-008 | Handle failed record creation or retrieval | Should Have (recommended as Must Have once approved or validated) |
-| FR-ERROR-009 | Handle failed message delivery | Could Have |
+| FR-ERROR-009 | Handle failed message delivery | Should Have |
 
 ### 9.5 Proposed implementation stages
 
@@ -8415,21 +8696,23 @@ This is a suggested order and needs approval (OQ-049). It does not change the V1
 |---|---|---|---|
 | 1. Working prototype | Shows the core voice guidance on a small, manually prepared and approved catalogue. Uses test callers and test data only. | 111 | FR-CALL-001 to FR-CALL-004, FR-CALL-006, FR-CALL-009, FR-CALL-011 to FR-CALL-013, FR-CALL-015, FR-VOICE-001 to FR-VOICE-006, FR-VOICE-010, FR-VOICE-011, FR-LANG-001, FR-LANG-002, FR-LANG-005, FR-LANG-010, FR-LANG-011, FR-NEED-001 to FR-NEED-005, FR-DISC-001 to FR-DISC-006, FR-DISC-008 to FR-DISC-010, FR-ELIG-001 to FR-ELIG-008, FR-BENEFIT-001 to FR-BENEFIT-005, FR-DOC-001, FR-DOC-003, FR-DOC-006, FR-DOC-007, FR-APPLY-001 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-006, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-007, FR-VERIFY-009, FR-RECORD-010, FR-RECORD-016, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-SCHEME-001 to FR-SCHEME-005, FR-SCHEME-007, FR-SCHEME-008, FR-SCHEME-010, FR-SCHEME-016, FR-SCHEME-018, FR-SCHEME-019, FR-SCHEME-021, FR-CONSENT-008, FR-ERROR-004, FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-005, FR-PIPE-009, FR-PIPE-023 to FR-PIPE-025, FR-PIPE-028, FR-PIPE-038, FR-PIPE-041 to FR-PIPE-043, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 |
 | 2. Controlled public pilot | Adds records, consent, privacy controls and full catalogue controls. May start only after legal and privacy review. | 122 | FR-CALL-005, FR-CALL-007, FR-CALL-010, FR-CALL-014, FR-LANG-007, FR-LANG-009, FR-NEED-006, FR-DISC-011, FR-DOC-004, FR-SOURCE-007, FR-SOURCE-008, FR-SOURCE-010, FR-VERIFY-004 to FR-VERIFY-006, FR-VERIFY-008, FR-CASE-001 to FR-CASE-004, FR-CASE-006, FR-CASE-007, FR-CASE-010, FR-CASE-012 to FR-CASE-015, FR-RECORD-001, FR-RECORD-002, FR-RECORD-004, FR-RECORD-006 to FR-RECORD-009, FR-RECORD-012, FR-RECORD-014, FR-RECORD-015, FR-RECORD-017 to FR-RECORD-023, FR-AUTH-004, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-006 to FR-ADMIN-009, FR-SCHEME-009, FR-SCHEME-012 to FR-SCHEME-015, FR-SCHEME-017, FR-SCHEME-020, FR-SCHEME-022, FR-SCHEME-023, FR-CASEADM-001 to FR-CASEADM-003, FR-CONSENT-001 to FR-CONSENT-007, FR-CONSENT-009 to FR-CONSENT-021, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007, FR-ERROR-008, FR-PIPE-003, FR-PIPE-007, FR-PIPE-008, FR-PIPE-010, FR-PIPE-011, FR-PIPE-013, FR-PIPE-016, FR-PIPE-017, FR-PIPE-026, FR-PIPE-029, FR-PIPE-032, FR-PIPE-034, FR-PIPE-036, FR-PIPE-037, FR-PIPE-040, FR-PIPE-044, FR-PIPE-046, FR-PIPE-048, FR-PIPE-051, FR-PIPE-053, FR-PIPE-054, FR-PIPE-056 to FR-PIPE-064, FR-PIPE-066 |
-| 3. Complete V1 | Completes the approved first-release scope, including Rajasthani to the validated extent. | 34 | FR-CALL-008, FR-VOICE-007 to FR-VOICE-009, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-RECORD-005, FR-SCHEME-006, FR-SCHEME-011, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018 to FR-PIPE-020, FR-PIPE-022, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-065, FR-PIPE-067 |
-| 4. Optional or deferrable | Depends on an unapproved channel, caller recognition or unvalidated automation. Not needed by the core service. | 21 | FR-LANG-006, FR-RECORD-003, FR-RECORD-011, FR-RECORD-013, FR-WA-001 to FR-WA-010, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021 |
+| 3. Complete V1 | Completes the approved first-release scope, including Rajasthani to the validated extent. | 53 | FR-CALL-008, FR-VOICE-007 to FR-VOICE-009, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-DISC-007, FR-DOC-002, FR-DOC-005, FR-SOURCE-009, FR-CASE-005, FR-CASE-008, FR-CASE-011, FR-CASE-016, FR-RECORD-005, FR-WA-001 to FR-WA-013, FR-SCHEME-006, FR-SCHEME-011, FR-NOTIFY-003 to FR-NOTIFY-006, FR-ERROR-009, FR-PIPE-002, FR-PIPE-004, FR-PIPE-012, FR-PIPE-018 to FR-PIPE-020, FR-PIPE-022, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-035, FR-PIPE-039, FR-PIPE-045, FR-PIPE-055, FR-PIPE-065, FR-PIPE-067 |
+| 4. Optional or deferrable | Depends on caller recognition or unvalidated automation. Not needed by the core service. | 9 | FR-LANG-006, FR-RECORD-003, FR-RECORD-011, FR-RECORD-013, FR-PIPE-006, FR-PIPE-014, FR-PIPE-015, FR-PIPE-021, FR-PIPE-068 |
 
-Before stage 2, every question marked as blocking a public pilot in Section 13 must be resolved. If a feature in stage 4 is started earlier, the controls connected with it move with it: for example, consent and information limits for WhatsApp messages, or additional verification for earlier records.
+WhatsApp is a primary V1 channel (DEC-007), and Case File delivery is confirmed (DEC-014, DEC-015). Both are listed in stage 3, because provider access is not validated. The phone service may start before WhatsApp is ready (DEC-005), but V1 is complete only with both channels. AI-assisted collection is decided (DEC-009); its automated functions stay in stages 3 and 4 until sources, permission and quality are validated.
+
+Before stage 2, every question marked as blocking a public pilot in Section 13 must be resolved. If a feature in stage 3 or 4 is started earlier, the controls connected with it move with it: for example, consent and information limits for WhatsApp messages, or additional verification for earlier records.
 
 ### 9.6 Proposed priority changes
 
-The Must Have list was reviewed. None of these changes has been applied; each needs approval (OQ-049). No control for security, privacy, consent, source verification or approval is proposed for a lower priority.
+The Must Have list was reviewed. Only the change to FR-ADMIN-008 has been applied, by DEC-019. Each other change needs approval (OQ-049). No control for security, privacy, consent, source verification or approval is proposed for a lower priority.
 
 | Requirement | Title | Current priority | Proposed priority | Reason |
 |---|---|---|---|---|
 | FR-ADMIN-003 | View assistance records from the dashboard | Must Have | Should Have | The same records can be reached through FR-CASEADM-001 and FR-CASEADM-002. |
 | FR-ADMIN-004 | View Case Files from the dashboard | Must Have | Should Have | The same Case Files can be reached through FR-CASEADM-001 and FR-CASEADM-003. |
 | FR-CASE-010 | Update an existing Case File | Must Have | Should Have | Updates from a later call depend on caller recognition, which is not approved. |
-| FR-ADMIN-008 | View the history of administrative activity | Should Have | Must Have | Administrative activity must be reviewable before real citizens' data is handled. |
+| FR-ADMIN-008 | View the history of administrative activity | Should Have | Must Have (applied by DEC-019) | Administrative activity must be reviewable before real citizens' data is handled. |
 | FR-RECORD-007 | Correct an assistance record | Should Have | Must Have | Inaccurate personal information must be correctable before a public pilot. |
 | FR-CALL-010 | Handle a dropped call | Should Have | Should Have, recommended as Must Have once approved | A dropped call must not bypass consent. |
 | FR-ERROR-005 | Handle an unavailable official channel | Should Have | Should Have, recommended as Must Have once approved | Citizens must not be sent to a channel known to be unavailable. |
@@ -8456,7 +8739,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CALL-010 | Handle a dropped call | Citizen Phone Call Handling | 13.1, 19.3 (PC) | BR-011 | Proposed | Should Have |
 | FR-CALL-011 | Respond to unsupported requests during a call | Citizen Phone Call Handling | 14.1, 15.1, 23 | BR-001, BR-002, BR-016 | Confirmed Scope | Must Have |
 | FR-CALL-012 | Stop safely when assistance cannot continue | Citizen Phone Call Handling | 17.2, 20.1 | BR-010, BR-050 | Confirmed Scope | Must Have |
-| FR-CALL-013 | Disclose that the caller is speaking to an automated assistant | Citizen Phone Call Handling | 20.1, 19.2 (PC) | BR-020 | Proposed | Should Have |
+| FR-CALL-013 | Disclose the automated assistant and outside processing | Citizen Phone Call Handling | 19.2, 13.1, 20.1 | BR-020, BR-051 | Confirmed Scope | Must Have |
 | FR-CALL-014 | Disclose calling charges accurately | Citizen Phone Call Handling | 13.4 | BR-021 | Proposed | Should Have |
 | FR-CALL-015 | Respond to a request to speak to a person | Citizen Phone Call Handling | 17.1, 17.2 | BR-010, BR-050 | Confirmed Scope | Must Have |
 | FR-VOICE-001 | Hold a spoken conversation | Voice Conversation Management | 13.1, 12.3, 8.2 | — | Confirmed Scope | Must Have |
@@ -8483,7 +8766,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-LANG-011 | Preserve meaning across languages | Language Selection and Handling | 12.3, 12.2 | BR-004, BR-015 | Confirmed Scope | Must Have |
 | FR-NEED-001 | Identify the purpose of the request | Citizen Requirement Understanding | 13.1 | — | Confirmed Scope | Must Have |
 | FR-NEED-002 | Identify whether the request is about education or scholarships | Citizen Requirement Understanding | 13.1, 14.2 | BR-002 | Confirmed Scope | Must Have |
-| FR-NEED-003 | Collect contextual information needed for guidance | Citizen Requirement Understanding | 13.1, 7.7 | BR-012 | Confirmed Scope | Must Have |
+| FR-NEED-003 | Collect contextual information needed for guidance | Citizen Requirement Understanding | 13.1, 7.7 | BR-012, BR-052 | Confirmed Scope | Must Have |
 | FR-NEED-004 | Handle incomplete information | Citizen Requirement Understanding | 7.3, 17.2, 20.1 | BR-010, BR-012 | Confirmed Scope | Must Have |
 | FR-NEED-005 | Identify out-of-scope requests | Citizen Requirement Understanding | 14.1, 15.1, 11.3 | BR-001, BR-002, BR-016 | Confirmed Scope | Must Have |
 | FR-NEED-006 | Establish whom the request is for | Citizen Requirement Understanding | 16.1, 7.2 (PC) | BR-012, BR-042 | Proposed | Should Have |
@@ -8496,7 +8779,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-DISC-007 | Present several relevant schemes manageably | Scheme Discovery | 13.1, 23 (PC) | — | Proposed | Should Have |
 | FR-DISC-008 | Handle incomplete or outdated scheme information in discovery | Scheme Discovery | 20.1, 14.3 | BR-006, BR-022, BR-048 | Confirmed Scope | Must Have |
 | FR-DISC-009 | Direct the citizen to the official source | Scheme Discovery | 13.1, 20.1 | BR-004 | Confirmed Scope | Must Have |
-| FR-DISC-010 | Explain a scheme with partly confirmed information | Scheme Discovery | 20.1, 23 (ON) | BR-006, BR-048 | Proposed | Should Have |
+| FR-DISC-010 | Explain a scheme with partly confirmed information | Scheme Discovery | 20.1, 23, 26.2 | BR-006, BR-048 | Confirmed Scope | Must Have |
 | FR-DISC-011 | Respond to a question about a suspended, inactive or withdrawn scheme | Scheme Discovery | 11.2, 20.1 (ON) | BR-006, BR-047 | Proposed | Should Have |
 | FR-ELIG-001 | Collect information needed to explain eligibility | Eligibility Guidance | 13.1, 7.3 | BR-012 | Confirmed Scope | Must Have |
 | FR-ELIG-002 | Compare stated facts with documented criteria | Eligibility Guidance | 7.3, 18.2 | BR-005 | Confirmed Scope | Must Have |
@@ -8547,7 +8830,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-VERIFY-009 | Prevent unverified information being presented as confirmed | Scheme Information Verification | 20.1 | BR-006 | Confirmed Scope | Must Have |
 | FR-CASE-001 | Create a Service-Readiness Case File | Service-Readiness Case File Management | 18.1, 14.1, 19 | BR-011, BR-013, BR-024 | Confirmed Scope | Must Have |
 | FR-CASE-002 | Associate the Case File with its assistance journey | Service-Readiness Case File Management | 18.1, 18.2 | BR-011 | Confirmed Scope | Must Have |
-| FR-CASE-003 | Record the stated need and relevant schemes | Service-Readiness Case File Management | 18.2 | BR-012, BR-013 | Proposed | Should Have |
+| FR-CASE-003 | Record the stated need and relevant schemes | Service-Readiness Case File Management | 18.2 | BR-012, BR-013, BR-052 | Proposed | Should Have |
 | FR-CASE-004 | Record eligibility guidance discussed | Service-Readiness Case File Management | 18.2 | BR-005, BR-013 | Proposed | Should Have |
 | FR-CASE-005 | Record missing eligibility information | Service-Readiness Case File Management | 18.2 | BR-011, BR-012, BR-013 | Proposed | Should Have |
 | FR-CASE-006 | Record required documents and readiness | Service-Readiness Case File Management | 18.2 | BR-013 | Proposed | Should Have |
@@ -8560,7 +8843,8 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CASE-013 | Identify incomplete Case Files | Service-Readiness Case File Management | 18.2, 13.2 (PC) | BR-013 | Proposed | Should Have |
 | FR-CASE-014 | Continue when record retention is declined | Service-Readiness Case File Management | 19.2, 18.1 | BR-011, BR-012 | Proposed | Should Have |
 | FR-CASE-015 | Identify the Case File as a non-government record | Service-Readiness Case File Management | 18.4, 24 | BR-013 | Confirmed Scope | Must Have |
-| FR-RECORD-001 | Create a citizen assistance record | Citizen Assistance Record Management | 19, 13.1 | BR-011, BR-012, BR-024, BR-045 | Confirmed Scope | Must Have |
+| FR-CASE-016 | Generate the Case File as a PDF | Service-Readiness Case File Management | 18.3, 18.4, 26.2 | BR-011, BR-012, BR-013, BR-024 | Confirmed Scope | Should Have |
+| FR-RECORD-001 | Create a citizen assistance record | Citizen Assistance Record Management | 19, 13.1 | BR-011, BR-012, BR-024, BR-045, BR-052 | Confirmed Scope | Must Have |
 | FR-RECORD-002 | Record the assistance outcome | Citizen Assistance Record Management | 19, 25.3, 13.1 | — | Confirmed Scope | Must Have |
 | FR-RECORD-003 | Link a new interaction to an earlier journey | Citizen Assistance Record Management | 19.3, 26.1 | BR-011, BR-018, BR-024, BR-040, BR-043 | Proposed | Could Have |
 | FR-RECORD-004 | Verify the citizen before revealing personal information | Citizen Assistance Record Management | 19.3, 26 | BR-012, BR-018, BR-043 | Unresolved | Should Have |
@@ -8582,7 +8866,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-RECORD-020 | Receive a citizen's request about their information | Citizen Assistance Record Management | 19.1, 19.2, 19.5 (ON) | BR-018, BR-043, BR-046 | Proposed | Should Have |
 | FR-RECORD-021 | Decide and answer a citizen's data request | Citizen Assistance Record Management | 19.1, 19.4, 19.5 (ON) | BR-017, BR-039, BR-046 | Proposed | Should Have |
 | FR-RECORD-022 | Request a further review of a data request | Citizen Assistance Record Management | 19.1, 19.5 (ON) | BR-046 | Proposed | Should Have |
-| FR-RECORD-023 | Make only verified statements about provider data handling | Citizen Assistance Record Management | 19.4, 19.5 (ON) | BR-044 | Proposed | Should Have |
+| FR-RECORD-023 | Make only verified statements about provider data handling | Citizen Assistance Record Management | 19.4, 19.5 (ON) | BR-044, BR-051 | Proposed | Should Have |
 | FR-HUMAN-001 | Recognise when automated assistance is insufficient | Human Assistance and Escalation | 17.2, 20.1 in Version 1.0 | — | Withdrawn | — |
 | FR-HUMAN-002 | Offer human assistance | Human Assistance and Escalation | 17.1, 17.2, 14.1 in Version 1.0 | — | Withdrawn | — |
 | FR-HUMAN-003 | Record a human-assistance request | Human Assistance and Escalation | 17.1, 13.2, 19.2 in Version 1.0 | — | Withdrawn | — |
@@ -8593,22 +8877,25 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-HUMAN-008 | Communicate expected next steps for a request | Human Assistance and Escalation | 17.4, 13.1 in Version 1.0 | — | Withdrawn | — |
 | FR-HUMAN-009 | Record the outcome of human assistance | Human Assistance and Escalation | 17.3, 18.2, 13.2 in Version 1.0 | — | Withdrawn | — |
 | FR-HUMAN-010 | Record contact attempts | Human Assistance and Escalation | 17.3, 13.2, 14.4 (ON) in Version 1.0 | — | Withdrawn | — |
-| FR-WA-001 | Offer an optional assistance summary by WhatsApp | WhatsApp Supporting Communication | 13.3, 18.3, 26.1 | BR-011, BR-013 | Proposed | Could Have |
-| FR-WA-002 | Send the agreed assistance summary | WhatsApp Supporting Communication | 13.3, 18.3 | BR-010, BR-013, BR-024, BR-040 | Proposed | Could Have |
-| FR-WA-003 | Send relevant scheme information | WhatsApp Supporting Communication | 13.3 | BR-004, BR-006, BR-011, BR-040 | Proposed | Could Have |
-| FR-WA-004 | Send official links | WhatsApp Supporting Communication | 13.3, 13.1 | BR-004, BR-011, BR-040 | Proposed | Could Have |
-| FR-WA-005 | Send a document checklist | WhatsApp Supporting Communication | 13.3 | BR-004, BR-006, BR-011, BR-013, BR-040 | Proposed | Could Have |
-| FR-WA-006 | Send application procedure guidance | WhatsApp Supporting Communication | 13.3 | BR-004, BR-008, BR-011, BR-040 | Proposed | Could Have |
-| FR-WA-007 | Obtain consent for WhatsApp messages | WhatsApp Supporting Communication | 13.3, 19.2 | BR-011, BR-040, BR-041 | Proposed | Should Have |
-| FR-WA-008 | Handle WhatsApp delivery failure | WhatsApp Supporting Communication | 13.3 (PC) | — | Proposed | Could Have |
-| FR-WA-009 | Handle messages the channel does not support | WhatsApp Supporting Communication | 13.3 (PC) | BR-016 | Proposed | Could Have |
-| FR-WA-010 | Limit citizen information in WhatsApp messages | WhatsApp Supporting Communication | 13.3, 19.1 | BR-012 | Proposed | Should Have |
+| FR-WA-001 | Offer an optional assistance summary by WhatsApp | WhatsApp Conversations and Communication | 13.3, 18.3, 26.1 | BR-011, BR-013 | Requires Validation | Could Have |
+| FR-WA-002 | Send the agreed assistance summary | WhatsApp Conversations and Communication | 13.3, 18.3 | BR-010, BR-013, BR-024, BR-040 | Requires Validation | Could Have |
+| FR-WA-003 | Send relevant scheme information | WhatsApp Conversations and Communication | 13.3 | BR-004, BR-006, BR-011, BR-040 | Requires Validation | Could Have |
+| FR-WA-004 | Send official links | WhatsApp Conversations and Communication | 13.3, 13.1 | BR-004, BR-011, BR-040 | Requires Validation | Could Have |
+| FR-WA-005 | Send a document checklist | WhatsApp Conversations and Communication | 13.3 | BR-004, BR-006, BR-011, BR-013, BR-040 | Requires Validation | Could Have |
+| FR-WA-006 | Send application procedure guidance | WhatsApp Conversations and Communication | 13.3 | BR-004, BR-008, BR-011, BR-040 | Requires Validation | Could Have |
+| FR-WA-007 | Obtain consent for WhatsApp messages | WhatsApp Conversations and Communication | 13.3, 19.2 | BR-011, BR-040, BR-041 | Requires Validation | Should Have |
+| FR-WA-008 | Handle WhatsApp delivery failure | WhatsApp Conversations and Communication | 13.3 | — | Requires Validation | Could Have |
+| FR-WA-009 | Handle messages the channel does not support | WhatsApp Conversations and Communication | 13.3 | BR-016 | Requires Validation | Could Have |
+| FR-WA-010 | Limit citizen information in WhatsApp messages | WhatsApp Conversations and Communication | 13.3, 19.1 | BR-012 | Requires Validation | Should Have |
+| FR-WA-011 | Hold an AI conversation by WhatsApp | WhatsApp Conversations and Communication | 13.3, 17.1, 26.2 | BR-012, BR-015, BR-018, BR-050, BR-051, BR-052 | Confirmed Scope | Must Have |
+| FR-WA-012 | Apply the same guidance rules on WhatsApp as on calls | WhatsApp Conversations and Communication | 13.3, 17.1, 17.2, 20.1 | BR-004, BR-005, BR-006, BR-008, BR-009, BR-010, BR-016, BR-050 | Confirmed Scope | Must Have |
+| FR-WA-013 | Send the Case File PDF as a WhatsApp attachment | WhatsApp Conversations and Communication | 13.3, 18.3, 26.2 | BR-011, BR-012, BR-013, BR-024, BR-040 | Requires Validation | Should Have |
 | FR-AUTH-001 | Sign in to the admin website | Administrative Authentication and Access | 13.2, 19.1 | BR-019 | Confirmed Scope | Must Have |
 | FR-AUTH-002 | Handle failed sign-in | Administrative Authentication and Access | 13.2, 19.1 (PC) | BR-019 | Proposed | Should Have |
 | FR-AUTH-003 | Sign out | Administrative Authentication and Access | 13.2, 19.1 (PC) | BR-019 | Proposed | Should Have |
 | FR-AUTH-004 | End an inactive session | Administrative Authentication and Access | 19.1 (PC) | BR-019 | Proposed | Should Have |
 | FR-AUTH-005 | Refuse unauthorized access | Administrative Authentication and Access | 13.2, 19.1 | BR-012, BR-019 | Confirmed Scope | Must Have |
-| FR-AUTH-006 | Keep first-release access to one Super Admin | Administrative Authentication and Access | 13.2, 14.1 | BR-019 | Confirmed Scope | Must Have |
+| FR-AUTH-006 | Keep first-release access to one Admin | Administrative Authentication and Access | 13.2, 14.1 | BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-001 | View an operational overview | Administrative Dashboard | 13.2 | BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-002 | View scheme information and verification status | Administrative Dashboard | 13.2, 22.2 | BR-006, BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-003 | View assistance records from the dashboard | Administrative Dashboard | 13.2 | BR-012, BR-019 | Confirmed Scope | Must Have |
@@ -8616,7 +8903,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-ADMIN-005 | View human-assistance requests | Administrative Dashboard | 13.2, 17.1 in Version 1.0 | — | Withdrawn | — |
 | FR-ADMIN-006 | Identify pending actions | Administrative Dashboard | 13.2, 18.2, 22.2 (PC) | — | Proposed | Should Have |
 | FR-ADMIN-007 | Identify records requiring attention | Administrative Dashboard | 13.2, 20.1 (PC) | BR-006, BR-033, BR-034 | Proposed | Should Have |
-| FR-ADMIN-008 | View the history of administrative activity | Administrative Dashboard | 13.2, 19.1 | BR-019 | Confirmed Scope | Should Have |
+| FR-ADMIN-008 | View the history of administrative activity | Administrative Dashboard | 13.2, 19.1, 26.2 | BR-019 | Confirmed Scope | Must Have |
 | FR-ADMIN-009 | View open privacy matters | Administrative Dashboard | 13.2, 19.1 (ON) | BR-019, BR-041, BR-046 | Proposed | Should Have |
 | FR-SCHEME-001 | Add scheme information | Scheme and Source Administration | 13.2, 14.2 | BR-001, BR-002, BR-003 | Confirmed Scope | Must Have |
 | FR-SCHEME-002 | View complete scheme information | Scheme and Source Administration | 13.2 | BR-006, BR-019 | Confirmed Scope | Must Have |
@@ -8627,7 +8914,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-SCHEME-007 | Identify incomplete schemes | Scheme and Source Administration | 14.3, 20.1 | BR-006 | Confirmed Scope | Must Have |
 | FR-SCHEME-008 | Mark information as outdated | Scheme and Source Administration | 20.1, 20.4 | BR-022, BR-048 | Confirmed Scope | Must Have |
 | FR-SCHEME-009 | Manage open conflicts of a scheme | Scheme and Source Administration | 20.1, 20.3 | BR-007, BR-023 | Confirmed Scope | Must Have |
-| FR-SCHEME-010 | Control whether a scheme is available to the assistant | Scheme and Source Administration | 14.3, 20.1 (PC) | BR-001, BR-002, BR-006, BR-047 | Proposed | Should Have |
+| FR-SCHEME-010 | Control whether a scheme is available to the assistant | Scheme and Source Administration | 14.3, 20.1, 26.2 | BR-001, BR-002, BR-006, BR-047 | Confirmed Scope | Must Have |
 | FR-SCHEME-011 | Find a scheme | Scheme and Source Administration | 13.2 (PC) | — | Proposed | Should Have |
 | FR-SCHEME-012 | Suspend a scheme temporarily | Scheme and Source Administration | 11.2, 13.2, 20.4 (ON) | BR-029, BR-039, BR-047 | Proposed | Should Have |
 | FR-SCHEME-013 | Withdraw a scheme permanently | Scheme and Source Administration | 11.2, 13.2, 20.4 (ON) | BR-004, BR-039, BR-047 | Proposed | Should Have |
@@ -8647,12 +8934,12 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CASEADM-004 | Review pending assistance | Assistance and Case File Administration | 13.2, 17.1 in Version 1.0 | — | Withdrawn | — |
 | FR-CASEADM-005 | Update the status of a human-assistance request | Assistance and Case File Administration | 13.2, 17.3 (PC) in Version 1.0 | — | Withdrawn | — |
 | FR-CASEADM-006 | See the information needed to resolve a case | Assistance and Case File Administration | 13.2, 17.3 in Version 1.0 | — | Withdrawn | — |
-| FR-CONSENT-001 | Give the required notice content | Consent and Citizen Privacy Interactions | 19.2, 19.1 | BR-011, BR-044 | Proposed | Should Have |
+| FR-CONSENT-001 | Give the required notice content | Consent and Citizen Privacy Interactions | 19.2, 19.1 | BR-011, BR-044, BR-051 | Proposed | Should Have |
 | FR-CONSENT-002 | Obtain consent before retention | Consent and Citizen Privacy Interactions | 19, 19.1, 19.2 | BR-011, BR-024, BR-040, BR-042 | Confirmed Scope | Must Have |
 | FR-CONSENT-003 | Record the consent outcome | Consent and Citizen Privacy Interactions | 19.2 | BR-011, BR-040 | Proposed | Should Have |
 | FR-CONSENT-004 | Respect refusal of consent | Consent and Citizen Privacy Interactions | 19.2, 19.1 | BR-011, BR-012 | Confirmed Scope | Must Have |
 | FR-CONSENT-005 | Explain that record retention is optional | Consent and Citizen Privacy Interactions | 19.2, 19.3 | BR-011 | Proposed | Should Have |
-| FR-CONSENT-006 | Answer questions about citizen information | Consent and Citizen Privacy Interactions | 19.2 | BR-012, BR-018 | Proposed | Should Have |
+| FR-CONSENT-006 | Answer questions about citizen information | Consent and Citizen Privacy Interactions | 19.2 | BR-012, BR-018, BR-050 | Proposed | Should Have |
 | FR-CONSENT-007 | Handle withdrawal of consent | Consent and Citizen Privacy Interactions | 19.1, 19.5 (PC) | BR-011, BR-040, BR-041 | Unresolved | Should Have |
 | FR-CONSENT-008 | Avoid collecting unnecessary or sensitive information | Consent and Citizen Privacy Interactions | 19.1, 23 | BR-012 | Confirmed Scope | Must Have |
 | FR-CONSENT-009 | Establish the caller's relationship to a minor | Consent and Citizen Privacy Interactions | 16.1, 19.1, 19.5 (ON) | BR-012, BR-042 | Unresolved | Should Have |
@@ -8670,8 +8957,10 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-CONSENT-021 | Tell the citizen the outcome of a withdrawal | Consent and Citizen Privacy Interactions | 19.2, 19.1 (ON) | BR-041, BR-044, BR-046 | Proposed | Should Have |
 | FR-NOTIFY-001 | Acknowledge an assistance request | Notifications and Follow-up | 13.1, 17.3 (PC) in Version 1.0 | — | Withdrawn | — |
 | FR-NOTIFY-002 | Inform the citizen of a callback status change | Notifications and Follow-up | 17.3, 13.3 (PC) in Version 1.0 | — | Withdrawn | — |
-| FR-NOTIFY-003 | Deliver a Case File copy on request | Notifications and Follow-up | 18.3, 26.1 | BR-011, BR-013, BR-024, BR-040 | Proposed | Could Have |
-| FR-NOTIFY-004 | Send follow-up information with consent | Notifications and Follow-up | 13.3, 19.2 | BR-011, BR-012, BR-040, BR-041 | Proposed | Could Have |
+| FR-NOTIFY-003 | Deliver the Case File through the citizen's channel | Notifications and Follow-up | 18.3, 26.2 | BR-011, BR-013, BR-024, BR-040 | Confirmed Scope | Should Have |
+| FR-NOTIFY-004 | Send follow-up information with consent | Notifications and Follow-up | 13.3, 19.2 | BR-011, BR-012, BR-040, BR-041 | Requires Validation | Could Have |
+| FR-NOTIFY-005 | Send a Case File link by SMS | Notifications and Follow-up | 18.3, 26.2 | BR-011, BR-012, BR-013, BR-024, BR-040 | Confirmed Scope | Should Have |
+| FR-NOTIFY-006 | Control access through a Case File link | Notifications and Follow-up | 18.3, 19.1, 26.2 | BR-012, BR-018, BR-043 | Confirmed Scope | Should Have |
 | FR-ERROR-001 | Inform users of an unavailable service | Operational Status and Error Handling | 13.1, 23 (PC) | BR-050 | Proposed | Should Have |
 | FR-ERROR-002 | Handle a communication failure during a call | Operational Status and Error Handling | 13.1 (PC) | — | Proposed | Should Have |
 | FR-ERROR-003 | Handle failure to produce speech | Operational Status and Error Handling | 13.1, 12.2 (PC) | — | Requires Validation | Should Have |
@@ -8680,7 +8969,7 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-ERROR-006 | Tell the citizen about conflicting official information | Operational Status and Error Handling | 20.1, 20.3 | BR-007 | Confirmed Scope | Must Have |
 | FR-ERROR-007 | Handle an incomplete or abandoned journey | Operational Status and Error Handling | 13.1, 14.4 (PC) | BR-011 | Proposed | Should Have |
 | FR-ERROR-008 | Handle failed record creation or retrieval | Operational Status and Error Handling | 19, 18.1 (PC) | BR-011 | Proposed | Should Have |
-| FR-ERROR-009 | Handle failed message delivery | Operational Status and Error Handling | 13.3, 18.3 (PC) | — | Proposed | Could Have |
+| FR-ERROR-009 | Handle failed message delivery | Operational Status and Error Handling | 13.3, 18.3 (PC) | — | Proposed | Should Have |
 | FR-ERROR-010 | Hide internal technical detail from citizens | Operational Status and Error Handling | 23, 20.1 | — | Confirmed Scope | Must Have |
 | FR-PIPE-001 | Register an official source | Scheme Data Pipeline | 20.1, 13.2 (ON) | BR-004, BR-025 | Proposed | Should Have |
 | FR-PIPE-002 | Categorise a registered source | Scheme Data Pipeline | 20.2, 13.2 (ON) | BR-023, BR-025 | Proposed | Should Have |
@@ -8704,9 +8993,9 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-PIPE-020 | Prevent invented or inferred facts | Scheme Data Pipeline | 20.1 (ON) | BR-004, BR-027, BR-032 | Proposed | Should Have |
 | FR-PIPE-021 | Recognise text in scanned documents | Scheme Data Pipeline | 13.2, 14.3 (ON) | BR-027 | Requires Validation | Could Have |
 | FR-PIPE-022 | Report partial or failed extraction | Scheme Data Pipeline | 20.1, 13.2 (ON) | BR-038 | Proposed | Should Have |
-| FR-PIPE-023 | Keep raw, processed, reviewed and approved information distinct | Scheme Data Pipeline | 20.1 (ON) | BR-029 | Proposed | Should Have |
+| FR-PIPE-023 | Keep raw, processed, reviewed and approved information distinct | Scheme Data Pipeline | 20.1 (ON) | BR-029, BR-052 | Proposed | Should Have |
 | FR-PIPE-024 | Prepare a structured scheme draft | Scheme Data Pipeline | 14.2, 13.2 (ON) | BR-027, BR-029 | Proposed | Should Have |
-| FR-PIPE-025 | Distinguish mandatory and optional information | Scheme Data Pipeline | 14.3 (ON) | BR-029 | Proposed | Should Have |
+| FR-PIPE-025 | Distinguish mandatory and optional information | Scheme Data Pipeline | 14.3, 26.2 | BR-029, BR-048 | Confirmed Scope | Must Have |
 | FR-PIPE-026 | Keep year-specific information with its year | Scheme Data Pipeline | 20.1, 20.4 (ON) | BR-022, BR-033, BR-034 | Proposed | Should Have |
 | FR-PIPE-027 | Normalise values without changing their meaning | Scheme Data Pipeline | 12.3, 20.1 (ON) | BR-032 | Proposed | Should Have |
 | FR-PIPE-028 | Check completeness and value validity | Scheme Data Pipeline | 14.3, 20.1 (ON) | BR-028, BR-029 | Proposed | Should Have |
@@ -8723,32 +9012,33 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | FR-PIPE-039 | Record where in the source a fact was found | Scheme Data Pipeline | 20.1 (ON) | BR-032 | Proposed | Should Have |
 | FR-PIPE-040 | Inspect the evidence for a scheme detail | Scheme Data Pipeline | 20.1, 22.2 (ON) | BR-032 | Proposed | Should Have |
 | FR-PIPE-041 | Mark unsupported facts | Scheme Data Pipeline | 20.1 (ON) | BR-004, BR-006, BR-032 | Proposed | Should Have |
-| FR-PIPE-042 | Compare a draft with its source | Scheme Data Pipeline | 13.2, 20.1 (ON) | BR-027, BR-028 | Proposed | Should Have |
+| FR-PIPE-042 | Compare a draft with its source | Scheme Data Pipeline | 13.2, 20.1, 26.2 | BR-027, BR-028 | Confirmed Scope | Must Have |
 | FR-PIPE-043 | Correct or complete a draft | Scheme Data Pipeline | 13.2 (ON) | BR-032, BR-039 | Proposed | Should Have |
 | FR-PIPE-044 | Reject extracted information | Scheme Data Pipeline | 13.2 (ON) | BR-029, BR-039 | Proposed | Should Have |
 | FR-PIPE-045 | Request reprocessing | Scheme Data Pipeline | 13.2 (ON) | BR-038 | Proposed | Should Have |
 | FR-PIPE-046 | Keep unresolved review points open | Scheme Data Pipeline | 20.3, 13.2 (ON) | BR-007, BR-029 | Proposed | Should Have |
-| FR-PIPE-047 | Approve a scheme draft | Scheme Data Pipeline | 13.2, 20.1 (ON) | BR-029, BR-030, BR-039 | Proposed | Should Have |
+| FR-PIPE-047 | Approve a scheme draft | Scheme Data Pipeline | 13.2, 20.1, 26.2 | BR-029, BR-030, BR-039 | Confirmed Scope | Must Have |
 | FR-PIPE-048 | Reject a scheme update | Scheme Data Pipeline | 13.2 (ON) | BR-029, BR-039 | Proposed | Should Have |
-| FR-PIPE-049 | Block approval when conditions are not met | Scheme Data Pipeline | 20.1, 14.3 (ON) | BR-001, BR-002, BR-028, BR-029, BR-032 | Proposed | Should Have |
-| FR-PIPE-050 | Give citizens only approved scheme information | Scheme Data Pipeline | 20.1 (ON) | BR-006, BR-029 | Proposed | Should Have |
+| FR-PIPE-049 | Block approval when conditions are not met | Scheme Data Pipeline | 20.1, 14.3, 26.2 | BR-001, BR-002, BR-028, BR-029, BR-032, BR-048 | Confirmed Scope | Must Have |
+| FR-PIPE-050 | Give citizens only approved scheme information | Scheme Data Pipeline | 20.1, 26.2 | BR-006, BR-029 | Confirmed Scope | Must Have |
 | FR-PIPE-051 | Review changes to a published scheme separately | Scheme Data Pipeline | 13.2, 20.4 (ON) | BR-029, BR-031 | Proposed | Should Have |
-| FR-PIPE-052 | Prevent approval by an automated function | Scheme Data Pipeline | 20.1, 13.2 (ON) | BR-030 | Proposed | Should Have |
-| FR-PIPE-053 | Preserve approved versions | Scheme Data Pipeline | 20.1, 22.2 (ON) | BR-036, BR-039 | Proposed | Should Have |
-| FR-PIPE-054 | Record who changed and approved a detail | Scheme Data Pipeline | 13.2, 19.1 (ON) | BR-039 | Proposed | Should Have |
-| FR-PIPE-055 | Compare two versions | Scheme Data Pipeline | 13.2, 22.2 (ON) | BR-039 | Proposed | Should Have |
-| FR-PIPE-056 | Restore an earlier approved version | Scheme Data Pipeline | 13.2, 20.1 (ON) | BR-029, BR-030, BR-034, BR-036, BR-039 | Proposed | Should Have |
-| FR-PIPE-057 | Protect the change history | Scheme Data Pipeline | 19.1, 13.2 (ON) | BR-039 | Proposed | Should Have |
+| FR-PIPE-052 | Prevent approval by an automated function | Scheme Data Pipeline | 20.1, 13.2, 26.2 | BR-030 | Confirmed Scope | Must Have |
+| FR-PIPE-053 | Preserve approved versions | Scheme Data Pipeline | 20.1, 22.2, 26.2 | BR-036, BR-039 | Confirmed Scope | Must Have |
+| FR-PIPE-054 | Record who changed and approved a detail | Scheme Data Pipeline | 13.2, 19.1, 26.2 | BR-039 | Confirmed Scope | Must Have |
+| FR-PIPE-055 | Compare two versions | Scheme Data Pipeline | 13.2, 22.2, 26.2 | BR-039 | Confirmed Scope | Must Have |
+| FR-PIPE-056 | Restore an earlier approved version | Scheme Data Pipeline | 13.2, 20.1, 26.2 | BR-029, BR-030, BR-034, BR-036, BR-039 | Confirmed Scope | Must Have |
+| FR-PIPE-057 | Protect the change history | Scheme Data Pipeline | 19.1, 13.2, 26.2 | BR-039 | Confirmed Scope | Must Have |
 | FR-PIPE-058 | Record a failed job with its reason | Scheme Data Pipeline | 13.2, 20.1 (ON) | BR-038 | Proposed | Should Have |
 | FR-PIPE-059 | Retry a failed job | Scheme Data Pipeline | 13.2 (ON) | BR-026, BR-038 | Proposed | Should Have |
 | FR-PIPE-060 | Prevent duplicate results from repeated processing | Scheme Data Pipeline | 13.2 (ON) | BR-031, BR-038 | Proposed | Should Have |
 | FR-PIPE-061 | Recover from an interrupted job | Scheme Data Pipeline | 13.2 (ON) | BR-038 | Proposed | Should Have |
-| FR-PIPE-062 | Hand a job over for manual handling | Scheme Data Pipeline | 13.2, 17.2 (ON) | BR-038 | Proposed | Should Have |
+| FR-PIPE-062 | Hand a job over for manual handling | Scheme Data Pipeline | 13.2 (ON) | BR-038 | Proposed | Should Have |
 | FR-PIPE-063 | View the status of pipeline jobs | Scheme Data Pipeline | 13.2, 22.2 (ON) | BR-019 | Proposed | Should Have |
 | FR-PIPE-064 | View collection results and source freshness | Scheme Data Pipeline | 13.2, 20.4, 14.4 (ON) | BR-022, BR-037 | Proposed | Should Have |
 | FR-PIPE-065 | View validation problems | Scheme Data Pipeline | 13.2 (ON) | BR-028 | Proposed | Should Have |
 | FR-PIPE-066 | View pending reviews and approvals | Scheme Data Pipeline | 13.2, 22.2 (ON) | BR-029 | Proposed | Should Have |
 | FR-PIPE-067 | View recently detected source changes | Scheme Data Pipeline | 13.2, 20.4 (ON) | BR-022 | Proposed | Should Have |
+| FR-PIPE-068 | Suggest possible official sources and documents with AI assistance | Scheme Data Pipeline | 20.2, 13.2, 14.3 | BR-004, BR-025, BR-026, BR-030 | Requires Validation | Could Have |
 
 ### 10.2 Vision to requirements
 
@@ -8770,32 +9060,32 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | 12.1 Supported languages — Confirmed | FR-LANG-001 to FR-LANG-003 | — |
 | 12.2 Rajasthani varieties to evaluate — Requires Validation | FR-CALL-008, FR-VOICE-010, FR-LANG-003, FR-LANG-004, FR-LANG-008, FR-LANG-010, FR-LANG-011, FR-ERROR-003 | BR-015 |
 | 12.3 Language principles | FR-VOICE-001, FR-VOICE-009, FR-LANG-005 to FR-LANG-007, FR-LANG-009, FR-LANG-011, FR-DOC-002, FR-PIPE-027 | BR-015 |
-| 13.1 Citizen interface — Voice phone assistant (Confirmed, first release) | FR-CALL-001 to FR-CALL-010, FR-VOICE-001 to FR-VOICE-004, FR-VOICE-007, FR-VOICE-008, FR-LANG-005, FR-NEED-001 to FR-NEED-003, FR-DISC-001, FR-DISC-007, FR-DISC-009, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-CASE-010, FR-RECORD-001, FR-RECORD-002, FR-WA-004, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-007 | — |
-| 13.2 Admin interface — Centralized admin website (Confirmed, first release) | FR-SOURCE-001, FR-SOURCE-008, FR-VERIFY-001, FR-VERIFY-002, FR-CASE-010, FR-CASE-012, FR-CASE-013, FR-RECORD-006, FR-RECORD-007, FR-RECORD-015, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-006 to FR-ADMIN-009, FR-SCHEME-001 to FR-SCHEME-006, FR-SCHEME-011 to FR-SCHEME-016, FR-SCHEME-020, FR-CASEADM-001 to FR-CASEADM-003, FR-ERROR-005, FR-PIPE-001, FR-PIPE-002, FR-PIPE-005, FR-PIPE-006, FR-PIPE-010, FR-PIPE-013, FR-PIPE-018, FR-PIPE-021, FR-PIPE-022, FR-PIPE-024, FR-PIPE-032, FR-PIPE-034, FR-PIPE-042 to FR-PIPE-048, FR-PIPE-051, FR-PIPE-052, FR-PIPE-054 to FR-PIPE-067 | BR-019, BR-028, BR-030, BR-039 |
-| 13.3 WhatsApp — supporting channel | FR-CASE-011, FR-WA-001 to FR-WA-010, FR-NOTIFY-004, FR-ERROR-009 | — |
+| 13.1 Citizen interface — Voice phone assistant (Confirmed, first release) | FR-CALL-001 to FR-CALL-010, FR-CALL-013, FR-VOICE-001 to FR-VOICE-004, FR-VOICE-007, FR-VOICE-008, FR-LANG-005, FR-NEED-001 to FR-NEED-003, FR-DISC-001, FR-DISC-007, FR-DISC-009, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-CASE-010, FR-RECORD-001, FR-RECORD-002, FR-WA-004, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-007 | — |
+| 13.2 Admin interface — Centralized admin website (Confirmed, first release) | FR-SOURCE-001, FR-SOURCE-008, FR-VERIFY-001, FR-VERIFY-002, FR-CASE-010, FR-CASE-012, FR-CASE-013, FR-RECORD-006, FR-RECORD-007, FR-RECORD-015, FR-AUTH-001 to FR-AUTH-003, FR-AUTH-005, FR-AUTH-006, FR-ADMIN-001 to FR-ADMIN-004, FR-ADMIN-006 to FR-ADMIN-009, FR-SCHEME-001 to FR-SCHEME-006, FR-SCHEME-011 to FR-SCHEME-016, FR-SCHEME-020, FR-CASEADM-001 to FR-CASEADM-003, FR-ERROR-005, FR-PIPE-001, FR-PIPE-002, FR-PIPE-005, FR-PIPE-006, FR-PIPE-010, FR-PIPE-013, FR-PIPE-018, FR-PIPE-021, FR-PIPE-022, FR-PIPE-024, FR-PIPE-032, FR-PIPE-034, FR-PIPE-042 to FR-PIPE-048, FR-PIPE-051, FR-PIPE-052, FR-PIPE-054 to FR-PIPE-068 | BR-019, BR-028, BR-030, BR-039 |
+| 13.3 WhatsApp — primary channel (Confirmed, first release) | FR-CASE-011, FR-WA-001 to FR-WA-013, FR-NOTIFY-004, FR-ERROR-009 | — |
 | 13.4 Phone number and accessibility — Proposed | FR-CALL-014 | BR-021 |
 | 14.1 Summary | FR-CALL-001, FR-CALL-011, FR-LANG-001 to FR-LANG-003, FR-NEED-005, FR-APPLY-007, FR-CASE-001, FR-AUTH-006 | BR-008, BR-016 |
 | 14.2 First-release sector — Education and Scholarships (Confirmed) | FR-NEED-002, FR-DISC-001, FR-BENEFIT-001, FR-BENEFIT-003, FR-DOC-001, FR-SCHEME-001, FR-SCHEME-022, FR-PIPE-019, FR-PIPE-024 | BR-002 |
-| 14.3 Scheme selection principles — Proposed process | FR-DISC-008, FR-SOURCE-006, FR-SOURCE-010, FR-SCHEME-007, FR-SCHEME-010, FR-PIPE-005, FR-PIPE-012, FR-PIPE-019, FR-PIPE-021, FR-PIPE-025, FR-PIPE-028, FR-PIPE-033, FR-PIPE-049 | — |
+| 14.3 Scheme selection principles — Proposed process | FR-DISC-008, FR-SOURCE-006, FR-SOURCE-010, FR-SCHEME-007, FR-SCHEME-010, FR-PIPE-005, FR-PIPE-012, FR-PIPE-019, FR-PIPE-021, FR-PIPE-025, FR-PIPE-028, FR-PIPE-033, FR-PIPE-049, FR-PIPE-068 | — |
 | 14.4 Measuring first-release success — Proposed | FR-VERIFY-003, FR-SCHEME-017, FR-SCHEME-023, FR-ERROR-007, FR-PIPE-031, FR-PIPE-064 | — |
 | 15.1 Later-release sectors — Confirmed | FR-CALL-011, FR-NEED-005 | BR-002 |
 | 16.1 Citizens (first release) | FR-NEED-006, FR-CONSENT-009, FR-CONSENT-010, FR-CONSENT-012, FR-CONSENT-014 | BR-042 |
-| 17.1 AI-operated service — Confirmed | FR-CALL-015 | BR-050 |
-| 17.2 When the assistant cannot answer reliably — Confirmed | FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-NEED-004, FR-ELIG-006, FR-PIPE-062 | BR-050 |
+| 17.1 AI-operated service — Confirmed | FR-CALL-015, FR-WA-011, FR-WA-012 | BR-050 |
+| 17.2 When the assistant cannot answer reliably — Confirmed | FR-CALL-009, FR-CALL-012, FR-CALL-015, FR-VOICE-005, FR-VOICE-010, FR-VOICE-011, FR-NEED-004, FR-ELIG-006, FR-WA-012 | BR-050 |
 | 17.3 Callback-based model — Withdrawn | None; the former requirements are withdrawn | — |
 | 17.4 Limitations | FR-CALL-002 | BR-050 |
 | 18.1 Concept — Confirmed | FR-DOC-004, FR-CASE-001, FR-CASE-002, FR-CASE-014, FR-ERROR-008 | — |
 | 18.2 Potential contents — Proposed | FR-ELIG-002, FR-ELIG-005, FR-DOC-004, FR-DOC-005, FR-CASE-002 to FR-CASE-008, FR-CASE-013, FR-RECORD-005, FR-ADMIN-006, FR-CASEADM-003 | — |
-| 18.3 Delivery to the citizen — Proposed | FR-CASE-010, FR-CASE-011, FR-WA-001, FR-WA-002, FR-NOTIFY-003, FR-ERROR-009 | — |
-| 18.4 What the Case File is and is not | FR-DOC-007, FR-CASE-015 | BR-013 |
+| 18.3 Delivery to the citizen — Confirmed | FR-CASE-010, FR-CASE-011, FR-CASE-016, FR-WA-001, FR-WA-002, FR-WA-013, FR-NOTIFY-003, FR-NOTIFY-005, FR-NOTIFY-006, FR-ERROR-009 | — |
+| 18.4 What the Case File is and is not | FR-DOC-007, FR-CASE-015, FR-CASE-016 | BR-013 |
 | 19 Citizen Records and Privacy Principles | FR-CASE-001, FR-RECORD-001, FR-RECORD-002, FR-RECORD-005, FR-RECORD-007, FR-CONSENT-002, FR-ERROR-008 | BR-011 |
-| 19.1 Privacy principles | FR-CASE-012, FR-RECORD-006, FR-RECORD-008, FR-RECORD-009, FR-RECORD-011 to FR-RECORD-015, FR-RECORD-017, FR-RECORD-018, FR-RECORD-020 to FR-RECORD-022, FR-WA-010, FR-AUTH-001 to FR-AUTH-005, FR-ADMIN-008, FR-ADMIN-009, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-007 to FR-CONSENT-013, FR-CONSENT-015 to FR-CONSENT-021, FR-PIPE-054, FR-PIPE-057 | BR-011, BR-012, BR-019, BR-039, BR-040, BR-041, BR-042, BR-043, BR-045, BR-046 |
-| 19.2 Consent — Proposed approach | FR-CALL-005, FR-CALL-013, FR-CASE-014, FR-RECORD-020, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-006, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-CONSENT-021, FR-NOTIFY-004 | BR-011, BR-040 |
+| 19.1 Privacy principles | FR-CASE-012, FR-RECORD-006, FR-RECORD-008, FR-RECORD-009, FR-RECORD-011 to FR-RECORD-015, FR-RECORD-017, FR-RECORD-018, FR-RECORD-020 to FR-RECORD-022, FR-WA-010, FR-AUTH-001 to FR-AUTH-005, FR-ADMIN-008, FR-ADMIN-009, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-004, FR-CONSENT-007 to FR-CONSENT-013, FR-CONSENT-015 to FR-CONSENT-021, FR-NOTIFY-006, FR-PIPE-054, FR-PIPE-057 | BR-011, BR-012, BR-019, BR-039, BR-040, BR-041, BR-042, BR-043, BR-045, BR-046 |
+| 19.2 Disclosure and consent — Disclosure Confirmed; consent approach Proposed | FR-CALL-005, FR-CALL-013, FR-CASE-014, FR-RECORD-020, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-006, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-CONSENT-021, FR-NOTIFY-004 | BR-011, BR-040, BR-051 |
 | 19.3 Caller recognition — Proposed | FR-CALL-010, FR-RECORD-003, FR-RECORD-004, FR-RECORD-011 to FR-RECORD-014, FR-CONSENT-005 | BR-018, BR-043 |
 | 19.4 Retention | FR-RECORD-008, FR-RECORD-010, FR-RECORD-016, FR-RECORD-017, FR-RECORD-021, FR-RECORD-023, FR-CASEADM-002, FR-CONSENT-018, FR-CONSENT-019 | BR-017, BR-044, BR-045 |
 | 19.5 Legal, privacy and governance review — Requires Validation | FR-RECORD-019 to FR-RECORD-023, FR-CONSENT-007, FR-CONSENT-009, FR-CONSENT-011, FR-CONSENT-013 to FR-CONSENT-015, FR-CONSENT-018, FR-CONSENT-020, FR-PIPE-007 | BR-024, BR-041, BR-042, BR-044, BR-046 |
-| 20.1 Principles | FR-CALL-012, FR-CALL-013, FR-VOICE-005, FR-VOICE-006, FR-VOICE-011, FR-NEED-004, FR-DISC-003, FR-DISC-006, FR-DISC-008 to FR-DISC-011, FR-ELIG-006 to FR-ELIG-008, FR-BENEFIT-002 to FR-BENEFIT-005, FR-DOC-006, FR-APPLY-003, FR-APPLY-006 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-010, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-006, FR-VERIFY-007, FR-VERIFY-009, FR-ADMIN-007, FR-SCHEME-004 to FR-SCHEME-010, FR-SCHEME-015 to FR-SCHEME-017, FR-SCHEME-019 to FR-SCHEME-023, FR-ERROR-004 to FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-003, FR-PIPE-004, FR-PIPE-006 to FR-PIPE-009, FR-PIPE-011, FR-PIPE-016 to FR-PIPE-018, FR-PIPE-020, FR-PIPE-022, FR-PIPE-023, FR-PIPE-026 to FR-PIPE-032, FR-PIPE-034 to FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052, FR-PIPE-053, FR-PIPE-056, FR-PIPE-058 | BR-004, BR-005, BR-006, BR-007, BR-010, BR-020, BR-022, BR-025, BR-026, BR-027, BR-028, BR-029, BR-030, BR-031, BR-032, BR-033, BR-034, BR-035, BR-036, BR-037, BR-038, BR-047, BR-048, BR-049 |
-| 20.2 Source hierarchy — Proposed | FR-PIPE-002 | BR-023 |
+| 20.1 Principles | FR-CALL-012, FR-CALL-013, FR-VOICE-005, FR-VOICE-006, FR-VOICE-011, FR-NEED-004, FR-DISC-003, FR-DISC-006, FR-DISC-008 to FR-DISC-011, FR-ELIG-006 to FR-ELIG-008, FR-BENEFIT-002 to FR-BENEFIT-005, FR-DOC-006, FR-APPLY-003, FR-APPLY-006 to FR-APPLY-008, FR-SOURCE-001 to FR-SOURCE-010, FR-VERIFY-001 to FR-VERIFY-003, FR-VERIFY-006, FR-VERIFY-007, FR-VERIFY-009, FR-WA-012, FR-ADMIN-007, FR-SCHEME-004 to FR-SCHEME-010, FR-SCHEME-015 to FR-SCHEME-017, FR-SCHEME-019 to FR-SCHEME-023, FR-ERROR-004 to FR-ERROR-006, FR-ERROR-010, FR-PIPE-001, FR-PIPE-003, FR-PIPE-004, FR-PIPE-006 to FR-PIPE-009, FR-PIPE-011, FR-PIPE-016 to FR-PIPE-018, FR-PIPE-020, FR-PIPE-022, FR-PIPE-023, FR-PIPE-026 to FR-PIPE-032, FR-PIPE-034 to FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052, FR-PIPE-053, FR-PIPE-056, FR-PIPE-058 | BR-004, BR-005, BR-006, BR-007, BR-010, BR-020, BR-022, BR-025, BR-026, BR-027, BR-028, BR-029, BR-030, BR-031, BR-032, BR-033, BR-034, BR-035, BR-036, BR-037, BR-038, BR-047, BR-048, BR-049 |
+| 20.2 Source hierarchy — Proposed | FR-PIPE-002, FR-PIPE-068 | BR-023 |
 | 20.3 Conflicting sources — Proposed procedure | FR-VERIFY-007, FR-VERIFY-008, FR-SCHEME-009, FR-ERROR-006, FR-PIPE-030, FR-PIPE-037, FR-PIPE-046 | BR-007 |
 | 20.4 Reverification — Proposed | FR-DISC-003, FR-BENEFIT-005, FR-APPLY-004, FR-APPLY-006, FR-APPLY-008, FR-SOURCE-007, FR-SOURCE-009, FR-VERIFY-004 to FR-VERIFY-006, FR-SCHEME-008, FR-SCHEME-012, FR-SCHEME-013, FR-SCHEME-018, FR-SCHEME-019, FR-SCHEME-021, FR-PIPE-011 to FR-PIPE-017, FR-PIPE-026, FR-PIPE-035, FR-PIPE-036, FR-PIPE-051, FR-PIPE-064, FR-PIPE-067 | BR-022, BR-033, BR-034, BR-035, BR-037, BR-047, BR-049 |
 | 20.5 Government authority | FR-CALL-004 | BR-009 |
@@ -8805,14 +9095,14 @@ The Must Have list was reviewed. None of these changes has been applied; each ne
 | 24 Product Boundaries | FR-CALL-004, FR-ELIG-008, FR-DOC-007, FR-APPLY-007, FR-CASE-015, FR-PIPE-008 | BR-005, BR-008, BR-009, BR-010, BR-026 |
 | 25.3 Glossary | FR-RECORD-002 | — |
 | 26 Unresolved Decisions | FR-RECORD-004 | — |
-| 26.1 Proposed decisions awaiting approval | FR-VERIFY-004, FR-RECORD-003, FR-WA-001, FR-NOTIFY-003 | — |
-| 26.2 Decision record | — | BR-050 |
+| 26.1 Proposed decisions awaiting approval | FR-VERIFY-004, FR-RECORD-003, FR-WA-001 | — |
+| 26.2 Decision record (DEC-001 to DEC-020) | FR-DISC-010, FR-CASE-016, FR-WA-011, FR-WA-013, FR-ADMIN-008, FR-SCHEME-010, FR-NOTIFY-003, FR-NOTIFY-005, FR-NOTIFY-006, FR-PIPE-025, FR-PIPE-042, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050, FR-PIPE-052 to FR-PIPE-057 | BR-050 |
 
 ### 10.3 Vision content without a functional requirement
 
 | Vision content | Reason |
 |---|---|
-| Sections 1 to 6, 9, 10 and 22.1, 22.3, 22.4 | Identity, background, direction and value statements; they set context and not functions |
+| Sections 1 to 6, 9 (except the two information domains, BR-052), 10 and 22.1, 22.3, 22.4 | Identity, background, direction and value statements; they set context and not functions |
 | 14.4 Success measures | The measures are suggestions and no targets exist. Functions to calculate them or to collect citizen satisfaction are not specified until OQ-013 is decided |
 | 15 Future sectors and 11.3 expansion | Outside the first release |
 | 16.2 and 13.2 future roles | Not first-release accounts |
@@ -8828,7 +9118,7 @@ This check covers functions only. Page layout and navigation belong to a separat
 | Scheme catalogue browsing and searching | FR-ADMIN-002, FR-SCHEME-011 | Covered |
 | Scheme detail inspection | FR-SCHEME-002, FR-SCHEME-020, FR-PIPE-040 | Covered; view by academic year added |
 | Source registry management | FR-PIPE-001 to FR-PIPE-004, FR-PIPE-007, FR-SOURCE-007, FR-SOURCE-008, FR-SOURCE-010 | Covered; source status and moved links added |
-| Data collection and pipeline monitoring | FR-PIPE-005, FR-PIPE-063, FR-PIPE-064, FR-PIPE-067 | Covered |
+| Data collection and pipeline monitoring | FR-PIPE-005, FR-PIPE-063, FR-PIPE-064, FR-PIPE-067, FR-PIPE-068 | Covered |
 | Extraction and validation review | FR-PIPE-022, FR-PIPE-042 to FR-PIPE-045, FR-PIPE-065 | Covered |
 | Pending review queue | FR-PIPE-046, FR-PIPE-066 | Covered |
 | Approval and publishing controls | FR-PIPE-047 to FR-PIPE-049, FR-PIPE-052, FR-SCHEME-010 | Covered |
@@ -8838,8 +9128,30 @@ This check covers functions only. Page layout and navigation belong to a separat
 | Rollback of incorrect updates | FR-PIPE-056, FR-SCHEME-017, FR-SCHEME-023 | Covered; impact review added |
 | Assistance record management | FR-CASEADM-001, FR-CASEADM-002, FR-RECORD-005 to FR-RECORD-008 | Covered |
 | Case File management | FR-CASEADM-001, FR-CASEADM-003, FR-CASE-010, FR-CASE-012, FR-CASE-013 | Covered |
+| Case File delivery monitoring | FR-WA-008, FR-ERROR-009 | Covered: failed and unknown deliveries are visible |
 | Human-support and callback management | — | Withdrawn by DEC-001; not part of the product |
 | Administrative audit history | FR-ADMIN-008, FR-PIPE-054, FR-PIPE-057, FR-RECORD-015 | Covered |
+
+### 10.5 Traceability of the decisions of 17 December 2026
+
+The journeys are in docs/USER_JOURNEYS.md, the NFRs in docs/NON_FUNCTIONAL_REQUIREMENTS.md, and SCI and EXT elements in docs/architecture/SYSTEM_CONTEXT.md.
+
+| Decision | Requirements and rules | Journeys | NFRs | System Context | Still open |
+|---|---|---|---|---|---|
+| DEC-007 Two primary channels | FR-CALL-001, FR-WA-011, FR-WA-012 | CJ-01, CJ-07 | NFR-REL-004, NFR-INTER-002, NFR-LEGAL-003 | SCI-01, SCI-02, SCI-04, SCI-05 | OQ-004, OQ-010, OQ-052 |
+| DEC-008 One name: Admin | FR-AUTH-006, BR-019 | AJ-01 to AJ-07 | NFR-SEC-001 | ACT-02 | OQ-024, OQ-050 |
+| DEC-009 Collection by the Admin and with AI assistance | FR-PIPE-001, FR-PIPE-005, FR-PIPE-006, FR-PIPE-014, FR-PIPE-018, FR-PIPE-019, FR-PIPE-047, FR-PIPE-052, FR-PIPE-068 | AJ-02 to AJ-06 | NFR-DATA-001, NFR-DATA-006, NFR-LEGAL-004 | SCI-03, SCI-06, EXT-03 | OQ-029, OQ-030, OQ-031 |
+| DEC-010 Separate information domains | FR-PIPE-023, FR-NEED-003, FR-CASE-003, FR-RECORD-001, FR-WA-011, BR-052 | CJ-02, CJ-03, CJ-07, AJ-03 | NFR-PRIV-011, NFR-DATA-006 | Section 9.1 | OQ-007, OQ-044, OQ-045 |
+| DEC-011 Link-only applications | FR-APPLY-002, FR-APPLY-007, FR-WA-004, BR-008 | CJ-05, CJ-07 | NFR-INTER-003 | SCI-07, EXT-04 | OQ-022 |
+| DEC-012 Disclosure | FR-CALL-013, FR-CONSENT-001, FR-WA-011, BR-051 | CJ-01, CJ-07 | NFR-PRIV-010, NFR-PRIV-006 | SCI-01, SCI-02 | OQ-006, OQ-019, OQ-045 |
+| DEC-013 No human assistance in the long term | FR-CALL-015, BR-050 | CJ-08 | NFR-AI-004, NFR-AI-011 | ACT-02 | None |
+| DEC-014 Case File by WhatsApp | FR-CASE-016, FR-NOTIFY-003, FR-WA-008, FR-WA-013 | CJ-06, CJ-07 | NFR-REL-008, NFR-PRIV-002 | SCI-02, SCI-04, EXT-01 | OQ-004, OQ-016, OQ-055 |
+| DEC-015 Case File by SMS link | FR-CASE-016, FR-NOTIFY-003, FR-NOTIFY-005, FR-NOTIFY-006, FR-ERROR-009 | CJ-06 | NFR-SEC-013, NFR-REL-008, NFR-PRIV-003 | SCI-08, SCI-09, EXT-07 | OQ-053, OQ-054, OQ-055 |
+| DEC-016 Mandatory Admin approval | FR-PIPE-047, FR-PIPE-049, FR-SCHEME-010, BR-029 | AJ-05 | NFR-DATA-002, NFR-DATA-006, NFR-DATA-007 | SCI-03, ACT-02 | OQ-032, OQ-033, OQ-051 |
+| DEC-017 Approved information only, no automated approval | FR-PIPE-050, FR-PIPE-052, BR-030 | CJ-02, CJ-08, AJ-05 | NFR-DATA-006, NFR-AI-001, NFR-AI-002 | SCI-03, ACT-02 | OQ-032 |
+| DEC-018 Controlled partial publication | FR-DISC-010, FR-PIPE-025, FR-PIPE-046, FR-PIPE-049, FR-SCHEME-016, BR-048 | CJ-02, CJ-08, AJ-05 | NFR-DATA-002, NFR-DATA-006 | SCI-03 | OQ-032 |
+| DEC-019 Safeguards for the single Admin | FR-PIPE-042, FR-PIPE-047, FR-PIPE-053 to FR-PIPE-057, FR-ADMIN-008, BR-036, BR-039 | AJ-04, AJ-05, AJ-07 | NFR-DATA-007 | ACT-02 | OQ-033 |
+| DEC-020 Approval and publication as two steps | FR-PIPE-047, FR-PIPE-050, FR-SCHEME-010, BR-029 | AJ-05 | NFR-DATA-006, NFR-DATA-007 | SCI-03 | OQ-051 |
 
 ---
 
@@ -8851,10 +9163,10 @@ No provider is selected or recommended here.
 
 | Constraint | Effect on requirements | Vision |
 |---|---|---|
-| Individual project with limited time, budget and administrative capacity | The service is operated by the AI assistant, and administration is limited to one Super Admin | 25.2 C1 |
-| No government partnership, authorization or API access | Guidance ends at the official channel; nothing is submitted | 25.2 C2 |
+| Individual project with limited time, budget and administrative capacity | The service is operated by the AI assistant, and administration is limited to one Admin | 25.2 C1 |
+| No government partnership, authorization or API access | Guidance ends at the official link; nothing is submitted (DEC-011) | 25.2 C2 |
 | Rajasthan, and Education and Scholarships only | Other requests are declined | 25.2 C3 |
-| Dependence on outside providers for telephony, speech and messaging | Failure behaviour is needed, and capability must be tested | 25.2 C4 |
+| Dependence on outside providers for telephony, AI, speech, WhatsApp and SMS | Failure behaviour is needed, and capability must be tested | 25.2 C4 |
 | Legal and privacy review before real personal data is handled in a public pilot | Retention requirements cannot go live with real citizens before the review | 25.2 C5 |
 | Government information changes | Verification and reverification are continuing work | 25.2 C6 |
 
@@ -8863,11 +9175,11 @@ No provider is selected or recommended here.
 | Assumption | If it proves false | Vision |
 |---|---|---|
 | Enough official scheme information can be found and verified | The catalogue may be too small to be useful | A1 |
-| Hindi and English phone speech can be handled at usable quality | The primary interface is at risk | A2 |
+| Hindi and English phone speech can be handled at usable quality | The voice channel, one of the two primary channels, is at risk | A2 |
 | Some Rajasthani varieties can be supported | OQ-025 must be decided | A3 |
 | Withdrawn by DEC-001: callback capacity | Not applicable | A4 |
 | A suitable Indian phone number can be obtained | Citizens cannot call | A5 |
-| WhatsApp Business messaging can be obtained | The WhatsApp requirements are dropped or postponed | A6 |
+| WhatsApp Business messaging can be obtained | One of the two primary channels cannot be delivered, and DEC-004, DEC-006, DEC-007 and DEC-014 must be reconsidered. The voice service is not affected | A6 |
 | Citizens will agree to records and summaries | Case Files and follow-up would be used less | A7 |
 
 ### 11.3 Dependencies requiring validation
@@ -8876,8 +9188,9 @@ No provider is selected or recommended here.
 |---|---|---|
 | Telephony provider | Call delivery, interruption support, recording defaults, obligations | OQ-010, OQ-026 |
 | Speech capability | Quality by language and variety on phone audio | OQ-002, OQ-003 |
-| WhatsApp access | Business verification, templates, permission to message, delivery reporting | OQ-004 |
-| Other delivery methods | Feasibility, privacy and consent | OQ-009 |
+| WhatsApp access | Provider or integration method, business verification, templates, message types, document attachments, permission to message, delivery reporting | OQ-004 |
+| SMS provider | Delivery, delivery status, messaging rules, data handling | OQ-053 |
+| Case File link | Secure access, validity period, withdrawal of a link | OQ-054 |
 | Government sources | Continued availability and clarity of published information | OQ-011, OQ-012, OQ-034 |
 | Automated collection and extraction | Permission for each source; quality on real official documents | OQ-030, OQ-031 |
 | Legal and privacy review | Consent, retention, children's information, provider data use, telecommunications | OQ-006, OQ-007, OQ-014, OQ-018, OQ-020, OQ-021, OQ-040 to OQ-046 |
@@ -8896,11 +9209,11 @@ The following are excluded from the first release. The exclusions do not prevent
 | Identity and civil documentation assistance | Later sector. Naming such a document as a scheme requirement is still in scope | 15.1 |
 | Coverage of other states or the whole country | Geography is limited to Rajasthan | 11.3 |
 | Official eligibility decisions or approval of benefits | Only the responsible authority decides | 24 |
-| Application submission, form filling on government portals and tracking of official applications | No authorized access exists | 14.1, 24 |
+| Application submission, form filling or sign-in on government portals, and tracking of official applications | V1 is link-only (DEC-011) | 14.1, 24 |
 | Integration with government systems | No authorization or access exists | 25.2 C2 |
 | Guarantee of eligibility, approval or acceptance | Product boundary | 24 |
-| Human support operators, human call handling, callbacks, escalation or handoff to a person, and live call transfer | Project-owner decision DEC-001 | 17.1, 17.3, 26.2 |
-| Independent WhatsApp AI assistant | Not assumed for the first release | 13.3 |
+| Human support operators, human call handling, callbacks, escalation or handoff to a person, and live call transfer | Project-owner decisions DEC-001 and DEC-013. Also excluded from the long-term vision | 10, 17.1, 17.3, 26.2 |
+| Voice notes, images and documents sent by citizens on WhatsApp | Not confirmed. Needs provider validation and a decision (OQ-052). Sending the Case File PDF to the citizen is in scope | 13.3 |
 | Validation or verification of citizens' documents | Outside an informational service | 18.4, 24 |
 | Data Manager, Scheme Reviewer and Auditor access | Possible future roles | 13.2 |
 | Routine retention of full call audio | Confirmed intention not to retain it | 19.4 |
@@ -8920,38 +9233,38 @@ The following are excluded from the first release. The exclusions do not prevent
 | ID | Topic | Question | Why it matters | Affected requirements | Current status | Evidence or approval needed | Blocks first release |
 |---|---|---|---|---|---|---|---|
 | OQ-001 | Scheme catalogue | Which schemes are in the first-release catalogue? | Discovery and guidance cannot be tested without it. | FR-VOICE-003, FR-NEED-003, FR-DISC-001, FR-DISC-002, FR-DISC-006, FR-ELIG-001, FR-BENEFIT-001, FR-DOC-001, FR-APPLY-001, FR-SCHEME-001, FR-SCHEME-010 | Unresolved | Separate research and verification exercise; project-owner approval | Yes |
-| OQ-002 | Speech capability | Which speech capability gives usable quality in Hindi, English and Rajasthani on phone calls? | The citizen interface is voice. | FR-CALL-008, FR-VOICE-001, FR-VOICE-002, FR-VOICE-006, FR-VOICE-010, FR-LANG-001 to FR-LANG-003, FR-LANG-006 to FR-LANG-008, FR-LANG-011, FR-ERROR-003 | Requires Validation | Tests on phone audio; approved quality levels | Yes |
+| OQ-002 | Speech capability | Which speech capability gives usable quality in Hindi, English and Rajasthani on phone calls? No speech provider is selected | Voice is one of the two primary channels. | FR-CALL-008, FR-VOICE-001, FR-VOICE-002, FR-VOICE-006, FR-VOICE-010, FR-LANG-001 to FR-LANG-003, FR-LANG-006 to FR-LANG-008, FR-LANG-011, FR-ERROR-003 | Requires Validation | Tests on phone audio; approved quality levels | Yes |
 | OQ-003 | Rajasthani varieties | Which varieties reach usable quality, and how is that judged? | No variety may be claimed as supported without evidence. | FR-LANG-003, FR-LANG-004, FR-LANG-008 | Requires Validation | Evaluation with native speakers | Yes, for Rajasthani |
-| OQ-004 | WhatsApp readiness | Is WhatsApp access available, and which supporting features are approved? | Every WhatsApp requirement depends on it. | FR-RECORD-005, FR-WA-001 to FR-WA-010, FR-NOTIFY-004, FR-ERROR-009 | Requires Validation | Provider access, verification, template and permission checks; approval of P3 | No |
+| OQ-004 | WhatsApp provider and capabilities | Which WhatsApp Business provider or integration method is used, and can it support conversations, the features in DEC-004 and the PDF attachment in DEC-014 under the platform rules? | Every WhatsApp requirement depends on it. | FR-RECORD-005, FR-WA-001 to FR-WA-013, FR-NOTIFY-004 | Requires Validation | Provider selection; access, verification, template, document and permission checks. The channel itself is decided (DEC-007) | No |
 | OQ-005 | Support hours and capacity | When is human support available, and how many cases can be handled? | No longer applies: there is no human support for citizens. | None; the affected requirements are withdrawn or revised | Closed by DEC-001, 16 December 2026 | None | No |
-| OQ-006 | Consent wording and mechanism | What exactly is the citizen told and asked, and what counts as valid consent? | Retention depends on it. | FR-CALL-004, FR-CALL-005, FR-CALL-013, FR-CASE-001, FR-CASE-014, FR-RECORD-001, FR-RECORD-023, FR-WA-007, FR-CONSENT-001 to FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-004 | Unresolved | Legal review; approved wording in each language | Yes, for real personal data |
-| OQ-007 | Retention periods | How long is each record category kept, including consent and activity records? | Deletion and withdrawal cannot be completed without it. | FR-SOURCE-005, FR-VERIFY-006, FR-RECORD-001, FR-RECORD-008, FR-RECORD-010, FR-RECORD-015, FR-RECORD-017, FR-RECORD-021, FR-ADMIN-008, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-019 | Unresolved | Legal and privacy review; decision on P5 | Yes, for real personal data |
-| OQ-008 | Caller recognition and verification | Is recognition approved, and how is a citizen verified? | A wrong approach could reveal personal information. | FR-CALL-010, FR-CASE-010, FR-CASE-012, FR-RECORD-003, FR-RECORD-004, FR-RECORD-008, FR-RECORD-011 to FR-RECORD-013, FR-CONSENT-006, FR-CONSENT-007 | Unresolved | Privacy review; decision on P4 | No; needed before any earlier record is disclosed |
-| OQ-009 | Case File delivery | Which delivery method, if any, is approved? | Determines whether a copy may be offered. | FR-DOC-005, FR-CASE-011, FR-WA-001, FR-WA-002, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009 | Unresolved | Feasibility and privacy review; decision on P8 | No |
+| OQ-006 | Consent wording and mechanism | What exactly is the citizen told and asked, and what counts as valid consent? | Retention depends on it. | FR-CALL-004, FR-CALL-005, FR-CALL-013, FR-CASE-001, FR-CASE-014, FR-RECORD-001, FR-RECORD-023, FR-WA-007, FR-WA-011, FR-CONSENT-001 to FR-CONSENT-003, FR-CONSENT-005 to FR-CONSENT-007, FR-CONSENT-011, FR-CONSENT-016, FR-CONSENT-017, FR-NOTIFY-004 | Unresolved | Legal review; approved wording in each language | Yes, for real personal data |
+| OQ-007 | Retention periods | How long is each record category kept, including consent and activity records? | Deletion and withdrawal cannot be completed without it. | FR-SOURCE-005, FR-VERIFY-006, FR-CASE-016, FR-RECORD-001, FR-RECORD-008, FR-RECORD-010, FR-RECORD-015, FR-RECORD-017, FR-RECORD-021, FR-ADMIN-008, FR-CONSENT-003, FR-CONSENT-007, FR-CONSENT-019 | Unresolved | Legal and privacy review; decision on P5 | Yes, for real personal data |
+| OQ-008 | Caller recognition and verification | Is recognition approved, and how is a citizen verified? | A wrong approach could reveal personal information. | FR-CALL-010, FR-CASE-010, FR-CASE-012, FR-RECORD-003, FR-RECORD-004, FR-RECORD-007, FR-RECORD-008, FR-RECORD-011 to FR-RECORD-013, FR-CONSENT-006, FR-CONSENT-007 | Unresolved | Privacy review; decision on P4 | No; needed before any earlier record is disclosed |
+| OQ-009 | Case File delivery | Which delivery method is approved? | Decided: PDF by WhatsApp attachment, or by an SMS link for voice-only citizens. | FR-DOC-005, FR-CASE-011, FR-WA-001, FR-WA-002, FR-NOTIFY-003, FR-NOTIFY-004, FR-ERROR-009 | Resolved for V1 by DEC-014 and DEC-015, 17 December 2026 | None. Details continue in OQ-004, OQ-053, OQ-054 and OQ-055 | No |
 | OQ-010 | Phone number and charges | Which provider and number type are used, and what does a call cost? | Citizens cannot call without a number, and charges must be described accurately. | FR-CALL-001, FR-CALL-002, FR-CALL-014 | Unresolved | Provider confirmation; telecommunications review; decision on P7 | Yes |
 | OQ-011 | Source-conflict procedure | How is a conflict resolved, and are citizens told both versions? | The vision proposes steps but lists the procedure as unresolved. | FR-ELIG-006, FR-SOURCE-006, FR-VERIFY-007, FR-VERIFY-008, FR-ADMIN-006, FR-SCHEME-009, FR-ERROR-006, FR-PIPE-030, FR-PIPE-037, FR-PIPE-046 | Unresolved | Project-owner decision | Yes |
 | OQ-012 | Reverification policy | What review interval applies, and how is overdue information treated? | It decides when guidance must be qualified. | FR-DISC-003, FR-DISC-008, FR-BENEFIT-005, FR-APPLY-004, FR-APPLY-006, FR-APPLY-008, FR-VERIFY-001, FR-VERIFY-003 to FR-VERIFY-005, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-008, FR-SCHEME-010, FR-SCHEME-019, FR-PIPE-064 | Unresolved | Decision on P6; trial of the workload | Yes |
 | OQ-013 | Numerical targets | What targets and baseline method apply to the suggested measures? | Success cannot be judged without them. No targets are assumed here. | FR-ADMIN-001 | Unresolved | Baseline testing | No |
-| OQ-014 | Legal and privacy review | Which legal and privacy obligations apply, and do these requirements meet them? | The vision makes this a prerequisite for a public pilot. | FR-CALL-005, FR-RECORD-004, FR-RECORD-007, FR-RECORD-008, FR-RECORD-010, FR-RECORD-020, FR-RECORD-021, FR-WA-010, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-006 to FR-CONSENT-008, FR-CONSENT-017, FR-CONSENT-018, FR-NOTIFY-003 | Requires Validation | Qualified review of vision Section 19.5 | Yes, before a public pilot |
+| OQ-014 | Legal and privacy review | Which legal and privacy obligations apply, and do these requirements meet them? | The vision makes this a prerequisite for a public pilot. | FR-CALL-005, FR-RECORD-004, FR-RECORD-007, FR-RECORD-008, FR-RECORD-010, FR-RECORD-020, FR-RECORD-021, FR-WA-010, FR-WA-013, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-006 to FR-CONSENT-008, FR-CONSENT-017, FR-CONSENT-018, FR-NOTIFY-003, FR-NOTIFY-005 | Requires Validation | Qualified review of vision Section 19.5 | Yes, before a public pilot |
 | OQ-015 | Human-assistance model | Is the callback model approved, including request statuses and contact attempts? | No longer applies: there is no human support for citizens. | None; the affected requirements are withdrawn or revised | Closed by DEC-001, 16 December 2026 | None | No |
-| OQ-016 | Case File contents | Which contents, lifecycle and reference number are approved? | The vision leaves them to later specification. | FR-CASE-001, FR-CASE-003 to FR-CASE-008, FR-CASE-010 to FR-CASE-013, FR-CASEADM-001, FR-CASEADM-003 | Proposed | Project-owner decision; privacy review | Yes, for contents |
+| OQ-016 | Case File contents | Which contents, lifecycle and reference number are approved? | The vision leaves them to later specification. | FR-CASE-001, FR-CASE-003 to FR-CASE-008, FR-CASE-010 to FR-CASE-013, FR-CASE-016, FR-WA-010, FR-CASEADM-001, FR-CASEADM-003 | Proposed | Project-owner decision; privacy review | Yes, for contents |
 | OQ-017 | Assistance record and Case File | How do the assistance record and the Case File relate, and when is each created? | The vision describes both without a clear boundary, so there is a risk of duplicate data and retention rules. | FR-CASE-001, FR-CASE-002, FR-RECORD-001, FR-RECORD-002, FR-ERROR-007 | Unresolved | Project-owner decision | Yes |
 | OQ-018 | Information about another person or a child | What may a parent or other caller provide about a student, and what consent applies? | Families are target users and students may be children. The vision does not address this. | FR-NEED-003, FR-NEED-006, FR-ELIG-001, FR-CONSENT-001, FR-CONSENT-002, FR-CONSENT-009 to FR-CONSENT-011, FR-CONSENT-014, FR-CONSENT-015 | Unresolved | Legal review | Yes, for real personal data |
-| OQ-019 | Order of notices and language choice | Are notices given before or after language choice, and in which language is the opening? | The vision places notices first, when the language is not yet known. | FR-CALL-003 to FR-CALL-005, FR-LANG-005 | Unresolved | Project-owner decision; testing with callers | Yes |
+| OQ-019 | Order of notices and language choice | Are notices given before or after language choice, and in which language is the opening? | The vision places notices first, when the language is not yet known. | FR-CALL-003 to FR-CALL-005, FR-CALL-013, FR-LANG-005 | Unresolved | Project-owner decision; testing with callers | Yes |
 | OQ-020 | Data without consent | What minimum operational information may be kept when consent is refused or a call drops? | Operation and proof of refusal may need some data, while refusal must be respected. | FR-CALL-005, FR-CALL-010, FR-CASE-014, FR-RECORD-015, FR-RECORD-018, FR-CONSENT-003, FR-CONSENT-004, FR-CONSENT-016, FR-CONSENT-018, FR-ERROR-003 | Unresolved | Legal and privacy review | Yes, for real personal data |
-| OQ-021 | Automated assistant and provider disclosure | Are citizens told that the assistant is automated and that outside providers may process their speech? | The vision names provider data use as a review area but not as part of the notice. | FR-CALL-013, FR-RECORD-010, FR-RECORD-019, FR-RECORD-023, FR-CONSENT-001 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
-| OQ-022 | Sharing links on a voice call | How is an official link given when no written channel is approved? | The vision says links are shared through supported channels, and none is confirmed. | FR-DISC-009, FR-DOC-005, FR-APPLY-002, FR-WA-004 | Unresolved | Project-owner decision; testing with callers | No |
-| OQ-023 | Approval of proposed clarifications | Which proposed clarifications in Section 9.4 are approved? | They go beyond the vision's direct wording. | FR-CALL-002, FR-CALL-004, FR-CALL-007 to FR-CALL-010, FR-CALL-013, FR-VOICE-006 to FR-VOICE-009, FR-NEED-006, FR-DISC-007, FR-DOC-004, FR-SOURCE-006, FR-VERIFY-006, FR-CASE-013, FR-WA-008, FR-WA-009, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-006, FR-SCHEME-010, FR-SCHEME-011, FR-CONSENT-007, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007 to FR-ERROR-009 | Proposed | Project-owner decision on each | Yes, for those wanted in the first release |
-| OQ-024 | Managing authorized user access | What does this vision responsibility mean while there is only one Super Admin? | It could be read as a function for creating users, which the single-user decision excludes. | FR-RECORD-007, FR-AUTH-006, FR-ADMIN-008 | Unresolved | Project-owner decision | No |
+| OQ-021 | Automated assistant and provider disclosure | Are citizens told that the assistant is automated and that outside providers may process their speech? | Decided: they are told both, and that their information is processed to help them. | FR-CALL-013, FR-RECORD-010, FR-RECORD-019, FR-RECORD-023, FR-WA-011, FR-CONSENT-001 | Resolved at product level by DEC-012, 17 December 2026 | Wording and consent continue in OQ-006, verified provider facts in OQ-045 | No; OQ-006 and OQ-045 do |
+| OQ-022 | Sharing links on a voice call | How is an official link given when no written channel is approved? | The vision says links are shared through supported channels. WhatsApp can carry links, and the Case File PDF may contain them, but nothing covers a voice-only citizen who wants only a link. | FR-DISC-009, FR-DOC-005, FR-APPLY-002, FR-WA-004 | Unresolved | Project-owner decision; testing with callers | No |
+| OQ-023 | Approval of proposed clarifications | Which proposed clarifications in Section 9.4 are approved? | They go beyond the vision's direct wording. | FR-CALL-002, FR-CALL-004, FR-CALL-007 to FR-CALL-010, FR-VOICE-006 to FR-VOICE-009, FR-NEED-006, FR-DISC-007, FR-DOC-004, FR-SOURCE-006, FR-VERIFY-006, FR-CASE-013, FR-AUTH-002 to FR-AUTH-004, FR-ADMIN-006, FR-ADMIN-007, FR-SCHEME-006, FR-SCHEME-011, FR-CONSENT-007, FR-ERROR-001 to FR-ERROR-003, FR-ERROR-005, FR-ERROR-007 to FR-ERROR-009 | Proposed | Project-owner decision on each | Yes, for those wanted in the first release |
+| OQ-024 | Managing authorized user access | What does this vision responsibility mean while there is only one Admin? | It could be read as a function for creating users, which the single-user decision excludes. | FR-RECORD-007, FR-AUTH-006, FR-ADMIN-008 | Unresolved | Project-owner decision | No |
 | OQ-025 | Rajasthani without a validated variety | What is released if no variety reaches usable quality? | Rajasthani is confirmed scope, but quality is not assured. | FR-LANG-003, FR-LANG-010 | Unresolved | Project-owner decision after OQ-003 | Yes, for Rajasthani |
 | OQ-026 | Availability of the phone assistant | At what hours does the assistant answer, and what can callers hear when it does not? | The vision gives no operating hours for the assistant. They depend on the AI service and its providers, not on a person's working hours. | FR-CALL-001, FR-CALL-002, FR-ERROR-001 | Unresolved | Project-owner decision; provider confirmation | Yes |
-| OQ-027 | Approval of the Project Vision | Is the Project Vision approved? | It is marked Draft – Pending Approval, and all statuses here depend on it. | All requirements | Unresolved | Project-owner approval | Yes |
+| OQ-027 | Approval of the Project Vision | Is the Project Vision approved? | Decided: Version 1.10 was approved by the project owner on 19 December 2026. | All requirements | Resolved, 19 December 2026 | None | No |
 | OQ-028 | Conversation limits | What waiting periods, retry limits and group sizes apply? | The related requirements cannot be fully tested without them. | FR-CALL-007 to FR-CALL-009, FR-VOICE-010, FR-VOICE-011, FR-DISC-007, FR-RECORD-012, FR-ERROR-002, FR-ERROR-003 | Unresolved | Testing with callers; project-owner decision | Yes |
-| OQ-029 | Approval of the Scheme Data Pipeline | Is the pipeline area approved, and which of its requirements belong to the first release? | It goes beyond the vision's direct wording, although it supports confirmed principles. | FR-PIPE-001 to FR-PIPE-067 | Proposed | Project-owner decision on Section 6.23 | Yes, for the review and approval requirements |
-| OQ-030 | Automated retrieval | Is automated retrieval wanted in the first release, for which sources is it permitted, and who decides that? | Public websites may restrict automated access. | FR-SOURCE-009, FR-PIPE-006 to FR-PIPE-008, FR-PIPE-014, FR-PIPE-029 | Requires Validation | Review of each source's conditions of use; legal review where they are unclear | No; manual collection is possible |
+| OQ-029 | Approval of the Scheme Data Pipeline | Is the detailed pipeline area approved, and which of its requirements belong to the first release? | DEC-009 confirms Admin-led and AI-assisted collection with Admin approval, DEC-016 makes approval before publication mandatory, and DEC-017 confirms FR-PIPE-050 and FR-PIPE-052. The other individual requirements are not approved. | FR-PIPE-001 to FR-PIPE-024, FR-PIPE-026 to FR-PIPE-041, FR-PIPE-043 to FR-PIPE-046, FR-PIPE-048, FR-PIPE-051, FR-PIPE-058 to FR-PIPE-068 | Proposed | Project-owner decision on Section 6.23 | Yes, for the review and approval requirements |
+| OQ-030 | Official sources and automated access | Which official sources are used, for which of them is automated access permitted and by which method, who decides that, and must it be ready for the start of V1? | That AI may assist is decided (DEC-009). Public websites may restrict automated access, and no API or database access is assumed. | FR-SOURCE-009, FR-PIPE-006 to FR-PIPE-008, FR-PIPE-014, FR-PIPE-029, FR-PIPE-068 | Requires Validation | Review of each source's conditions of use; legal review where they are unclear | No; manual collection is possible |
 | OQ-031 | Formats and extraction quality | Which document formats and languages are supported, and what extraction and text-recognition quality is acceptable? | Poor extraction increases review work and the risk of errors. | FR-PIPE-005, FR-PIPE-010, FR-PIPE-015, FR-PIPE-018 to FR-PIPE-021, FR-PIPE-027, FR-PIPE-030, FR-PIPE-031, FR-PIPE-033, FR-PIPE-039, FR-PIPE-045 | Requires Validation | Tests on real official documents in Hindi and English | No; manual entry is possible |
-| OQ-032 | Publication conditions | Which parts are mandatory, which checks may be overridden, and may a scheme be published with some details unconfirmed? | Approval rules cannot be fully tested without them. | FR-DISC-010, FR-SCHEME-016, FR-PIPE-024, FR-PIPE-025, FR-PIPE-028, FR-PIPE-046, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050 | Unresolved | Project-owner decision after the catalogue research | Yes |
-| OQ-033 | One person reviewing and approving | Is a further safeguard needed when the same person collects, reviews and approves information? | The single Super Admin model has no independent second check. | FR-PIPE-047 | Unresolved | Project-owner decision | No; decide before a public pilot |
+| OQ-032 | Publication conditions | Which parts are mandatory, which checks may be overridden, and may a scheme be published with some details unconfirmed? | Decided: controlled partial publication is allowed under eight conditions (DEC-018). This product-level decision stays confirmed and is not reopened. Four detailed rules still need to be defined: (a) which scheme details are essential; (b) which details affect eligibility; (c) whether any check may be overridden, and under which conditions; (d) the exact contents of the Admin review checklist. | FR-DISC-010, FR-SCHEME-016, FR-PIPE-024, FR-PIPE-025, FR-PIPE-028, FR-PIPE-046, FR-PIPE-047, FR-PIPE-049, FR-PIPE-050 | Resolved at product-decision level by DEC-018, 19 December 2026 | Detailed rules to be defined in the requirements after the catalogue research | Yes, for the detailed rules |
+| OQ-033 | One person reviewing and approving | Is a further safeguard needed when the same person collects, reviews and approves information? | Decided: no second human approver in V1; compensating safeguards instead (DEC-019). | FR-ADMIN-008, FR-PIPE-042, FR-PIPE-047, FR-PIPE-053 to FR-PIPE-057 | Resolved for V1 by DEC-019, 19 December 2026 | Further safeguards in the detailed security and requirements design | No |
 | OQ-034 | Change checks and doubtful information | How often are sources checked, and how is a published detail treated between detecting a possible change and reviewing it, or while its source is unreachable? | Citizens could otherwise receive information that is already known to be doubtful. | FR-SOURCE-007, FR-SOURCE-009, FR-PIPE-011, FR-PIPE-013 to FR-PIPE-017, FR-PIPE-051, FR-PIPE-067 | Unresolved | Project-owner decision together with OQ-012 | Yes |
 | OQ-035 | Citizens affected by incorrect guidance | What is done when citizens or Case Files already received information that is later found to be wrong? | A rollback corrects only future guidance. | FR-SCHEME-017, FR-SCHEME-023, FR-PIPE-056 | Unresolved | Project-owner decision; privacy review of any renewed contact | No; decide before a public pilot |
 | OQ-036 | Processing and retry limits | How many attempts are allowed, how long may a job run, and how many source failures lead to manual review? | The related requirements cannot be fully tested without these values. | FR-PIPE-006, FR-PIPE-011, FR-PIPE-014, FR-PIPE-022, FR-PIPE-045, FR-PIPE-059, FR-PIPE-061 | Unresolved | Measurement with real sources; project-owner decision | No |
@@ -8963,11 +9276,17 @@ The following are excluded from the first release. The exclusions do not prevent
 | OQ-042 | Effects of withdrawal | What happens to existing records, Case Files, open data requests and information shared with providers when consent is withdrawn? | Stopping future use is clear, but treatment of past information is not. | FR-CONSENT-007, FR-CONSENT-019 to FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
 | OQ-043 | Representatives and sensitive information | May another person be authorised to access a record, which information is sensitive, and what additional verification does it need? | Verification strength should match the risk. | FR-CASE-012, FR-RECORD-004, FR-RECORD-011, FR-RECORD-013, FR-RECORD-014 | Unresolved | Privacy review; project-owner decision | No; needed before any earlier record is disclosed |
 | OQ-044 | Temporary audio, transcripts and logs | How long are temporary audio and logs kept, and is any transcript retention justified? | The vision covers audio, call details and summaries, but not these items. | FR-RECORD-010, FR-RECORD-016 to FR-RECORD-018, FR-CONSENT-018 | Unresolved | Technical verification; legal and privacy review | Yes, for real personal data |
-| OQ-045 | Provider data handling | What do the telephony, speech, AI and messaging providers record, retain, reuse and delete? | Notices and withdrawal cannot be accurate without verified facts. | FR-RECORD-008, FR-RECORD-010, FR-RECORD-016, FR-RECORD-019, FR-RECORD-023, FR-CONSENT-001, FR-CONSENT-020 | Requires Validation | Contract terms and technical settings of each selected provider | Yes, for real personal data |
-| OQ-046 | Citizen data requests | By which route, with what response time, on what grounds and with what further review are access, correction and deletion requests handled, and how does the outcome reach the citizen without a call from a person? | Citizens need a workable route, and refusals need a proper basis. | FR-RECORD-007, FR-RECORD-008, FR-RECORD-020 to FR-RECORD-022, FR-ADMIN-009, FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
+| OQ-045 | Provider data handling | What do the telephony, speech, AI and messaging providers record, retain, reuse and delete? | Notices and withdrawal cannot be accurate without verified facts. | FR-CALL-013, FR-RECORD-008, FR-RECORD-010, FR-RECORD-016, FR-RECORD-019, FR-RECORD-023, FR-CONSENT-001, FR-CONSENT-020 | Requires Validation | Contract terms and technical settings of each selected provider | Yes, for real personal data |
+| OQ-046 | Citizen data requests | By which route, with what response time, on what grounds and with what further review are access, correction and deletion requests handled, and how does the outcome reach the citizen without a call from a person? | Citizens need a workable route, and refusals need a proper basis. | FR-RECORD-007, FR-RECORD-008, FR-RECORD-020 to FR-RECORD-022, FR-ADMIN-009, FR-CONSENT-006, FR-CONSENT-021 | Unresolved | Legal and privacy review; project-owner decision | Yes, for real personal data |
 | OQ-047 | Approval of added privacy requirements | Are the privacy requirements added in version 1.2 approved? | They go beyond the vision's direct wording, although they support its privacy principles. | FR-RECORD-011 to FR-RECORD-023, FR-ADMIN-009, FR-CONSENT-009 to FR-CONSENT-021 | Proposed | Project-owner decision, together with legal and privacy review | Yes, for real personal data |
 | OQ-048 | Scheme status definitions | Are the proposed meanings of suspended, inactive and withdrawn approved, and what exactly are citizens told in each case? | The vision mentions open, suspended, withdrawn and closed schemes without defining them. | FR-DISC-003, FR-DISC-011, FR-SCHEME-012 to FR-SCHEME-015, FR-SCHEME-022 | Proposed | Project-owner decision | Yes |
-| OQ-049 | Approval of lifecycle additions, priorities and staging | Are the lifecycle requirements added in version 1.3, the proposed priority changes and the proposed stages approved? | They guide later planning but are not part of the vision. | FR-DISC-010, FR-DISC-011, FR-APPLY-008, FR-SOURCE-007 to FR-SOURCE-010, FR-SCHEME-012 to FR-SCHEME-023 | Proposed | Project-owner decision | Yes, for those wanted in the first release |
+| OQ-049 | Approval of lifecycle additions, priorities and staging | Are the lifecycle requirements added in version 1.3, the proposed priority changes and the proposed stages approved? | They guide later planning but are not part of the vision. | FR-DISC-011, FR-APPLY-008, FR-SOURCE-007 to FR-SOURCE-010, FR-SCHEME-012 to FR-SCHEME-023 | Proposed | Project-owner decision | Yes, for those wanted in the first release |
+| OQ-050 | Recovery of the Admin's access | How does the only Admin regain access safely after losing it? | One account gives access to everything. Loss would stop administration, and a weak recovery route could open the system to others. | FR-AUTH-002 | Unresolved | Project-owner decision with security advice, together with ND-04 in the NFR | Yes, before real personal data |
+| OQ-051 | Approval and release | Are approval (FR-PIPE-047) and release to the assistant (FR-SCHEME-010) one action or two? | Decided: two separate Admin steps; approval never publishes automatically (DEC-020). | FR-SCHEME-010, FR-PIPE-047 | Resolved for V1 by DEC-020, 19 December 2026 | None | No |
+| OQ-052 | WhatsApp conversations | How does a WhatsApp conversation work in detail: wording of the notice, consent, languages, sensitive details, received voice notes and files, link with a call, and end of a conversation? | Citizens may write personal details to an outside platform, and some of them are minors. Written messages also remain on the citizen's phone. | FR-WA-007, FR-WA-009, FR-WA-010, FR-WA-011, FR-WA-012 | Partially resolved: conversations, the disclosure and their place as a primary channel are decided (DEC-006, DEC-007, DEC-012); details Unresolved | Project-owner decision; legal and privacy review; provider validation | No, the phone service may start first (DEC-005) |
+| OQ-053 | SMS provider | Which SMS provider is used, and what delivery status, messaging rules and data handling apply? | The Case File link for voice-only citizens depends on it. | FR-NOTIFY-005, FR-ERROR-009 | Unresolved | Provider selection in a later architecture stage; legal review of messaging rules | No; needed before Case File delivery by SMS |
+| OQ-054 | Case File link security | How is the link protected: validity period, access check, document authorization, withdrawal, renewal and behaviour after a failed delivery? | The PDF contains personal information, and a phone may be shared or an SMS forwarded. | FR-CASE-012, FR-AUTH-005, FR-NOTIFY-005, FR-NOTIFY-006, FR-ERROR-009 | Unresolved | Security architecture; privacy review; project-owner decision | Yes, for real personal data |
+| OQ-055 | Case File delivery in special cases | Which route applies to a caller who also uses WhatsApp, what is offered to a citizen who cannot open a link or a PDF, and is a WhatsApp summary still needed beside the PDF? | DEC-014 and DEC-015 cover WhatsApp users and voice-only citizens. Citizens with a basic phone may receive an SMS but not be able to open the link. | FR-WA-001, FR-WA-013, FR-NOTIFY-003, FR-NOTIFY-005 | Unresolved | Project-owner decision; testing with users | No |
 
 ### 13.2 Privacy decisions register
 
@@ -8983,7 +9302,7 @@ This register adds risk, ownership and gating to the privacy-related questions a
 | OQ-014 | Which legal and privacy obligations apply, and do these requirements meet them? | The vision makes this a prerequisite for a public pilot. | The service could handle personal data unlawfully | Project owner | Yes | Public pilot |
 | OQ-018 | What may a parent or other caller provide about a student, and what consent applies? | Families are target users and students may be children. The vision does not address this. | Excessive or unauthorised information about another person is kept | Project owner | Yes | Public pilot |
 | OQ-020 | What minimum operational information may be kept when consent is refused or a call drops? | Operation and proof of refusal may need some data, while refusal must be respected. | A hidden record is created despite refusal, or a refusal cannot be shown | Project owner | Yes | Public pilot |
-| OQ-021 | Are citizens told that the assistant is automated and that outside providers may process their speech? | The vision names provider data use as a review area but not as part of the notice. | Citizens are not properly informed who processes their speech | Project owner | Yes | Public pilot |
+| OQ-021 | Are citizens told that the assistant is automated and that outside providers may process their speech? | Decided by DEC-012: they are told both. | None at product level. The wording and provider facts stay open (OQ-006, OQ-045) | Project owner | Yes, for the wording | See OQ-006 and OQ-045 |
 | OQ-035 | What is done when citizens or Case Files already received information that is later found to be wrong? | A rollback corrects only future guidance. | Citizens act on wrong guidance, or are contacted without a basis | Project owner | Yes | Public pilot |
 | OQ-037 | May copies of official documents be kept, and how long are copies, versions and history entries retained? | Traceability needs evidence, but copying and retention may be subject to conditions. | Source copies or histories are kept without a basis | Project owner | Partly; conditions of use and any personal information | Public pilot |
 | OQ-039 | How are official documents handled when they contain personal information, such as merit or beneficiary lists? | Collecting them could bring citizens' information into the catalogue without need or consent. | Information about students named in official lists is collected without need | Project owner | Yes | Collecting documents that contain such lists |
@@ -8995,14 +9314,54 @@ This register adds risk, ownership and gating to the privacy-related questions a
 | OQ-045 | What do the telephony, speech, AI and messaging providers record, retain, reuse and delete? | Notices and withdrawal cannot be accurate without verified facts. | Citizens receive false assurance about deletion or recording | Project owner | Yes | Public pilot |
 | OQ-046 | By which route, with what response time, on what grounds and with what further review are access, correction and deletion requests handled, and how does the outcome reach the citizen without a call from a person? | Citizens need a workable route, and refusals need a proper basis. | Citizens cannot exercise choices over their information | Project owner | Yes | Public pilot |
 | OQ-047 | Are the privacy requirements added in version 1.2 approved? | They go beyond the vision's direct wording, although they support its privacy principles. | Privacy behaviour is built without an approved basis | Project owner | Yes | Public pilot |
+| OQ-052 | Which sensitive details may be asked for in a WhatsApp conversation, and how are received files treated? | Messages pass through an outside platform and stay on the citizen's phone. | Sensitive details are exposed or collected without need | Project owner | Yes | Public pilot of WhatsApp |
+| OQ-053 | What does the SMS provider receive, record and keep? | It receives the phone number and the link. | The link or the number is kept or seen by others | Project owner | Yes | Case File delivery by SMS |
+| OQ-054 | How is a Case File link protected? | The PDF contains personal information. | Someone else opens a citizen's Case File | Project owner | Yes | Case File delivery by SMS |
 
 ### 13.3 Decision record
 
 | ID | Decision | Status | Decided by | Date | Effect on this document |
 |---|---|---|---|---|---|
 | DEC-001 | No human operator or human handoff is included in JANSAHAAYAK's citizen assistance workflow. Citizen queries are handled directly by the AI voice assistant. The Super Admin is responsible only for administration and system/data management. | Confirmed | Project Owner | 16 December 2026 | 17 requirements, BR-014, WF-11 and the Human Support Provider actor withdrawn; FR-CALL-015, BR-050 and WF-34 added; OQ-005 and OQ-015 closed; OQ-026, OQ-040, OQ-042 and OQ-046 revised |
+| DEC-002 | JANSAHAAYAK has exactly two human actors: the Citizen and the Admin (the Super Admin). The Admin researches, collects, reviews, verifies and approves scheme information; researcher and reviewer are not separate actors. The Admin does not answer or join citizen calls. The AI assistant is an internal system capability and not an actor. | Confirmed | Project Owner | 16 December 2026 | Section 4 clarified. No requirement, priority or status changed |
+| DEC-003 | WhatsApp is part of V1 as a supporting channel for written information. The phone helpline remains the primary channel, and there is no conversational WhatsApp assistant. This does not decide which supporting features are included or that provider access is available. | Superseded in part by DEC-006 (conversations) and DEC-007 (primary channel). WhatsApp in V1 stays confirmed | Project Owner | 16 December 2026 | Sections 3, 4.6, 5, 6.15, 9.5, 11 and 13 updated. OQ-004 stays open for features and readiness. No requirement, priority or status changed |
+| DEC-004 | All supporting WhatsApp features listed in Vision Section 13.3 belong to V1: assistance summaries, scheme information, official links, document checklists, application procedure guidance, the assistance reference number, and follow-up information with consent. Consent, message limits and failure handling apply to each. Delivery still depends on provider access and on the open consent, retention and Case File decisions. | Confirmed | Project Owner | 16 December 2026 | FR-WA-001 to FR-WA-010 and FR-NOTIFY-004 changed from Proposed to Requires Validation and moved to stage 3. Priorities kept. FR-WA-008 and FR-WA-009 no longer need approval as clarifications |
+| DEC-005 | The phone service may start before WhatsApp is ready. WhatsApp stays part of V1 and is added once provider access is validated. This does not set a launch date or remove any other condition for launch. | Confirmed; reaffirmed on 17 December 2026 after DEC-007 | Project Owner | 16 December 2026 | Section 9.5 and OQ-004 updated. No requirement, priority or status changed |
+| DEC-006 | Citizens can also hold an AI conversation with JANSAHAAYAK by WhatsApp text message in V1. The same rules apply as on the phone: verified information only, guidance and not decisions, honest limits and no human operator. The phone helpline remains the primary channel. This does not include voice notes, file uploads or application submission, and does not settle the details in OQ-052. | Confirmed; the sentence on the primary channel is replaced by DEC-007 | Project Owner | 17 December 2026 | FR-WA-011, FR-WA-012 and OQ-052 added; FR-WA-007, FR-WA-009, FR-WA-010, BR-050 and WF-16 revised; the exclusion of a WhatsApp assistant removed from Section 12; counts, stages and traceability updated |
+| DEC-007 | JANSAHAAYAK V1 has two primary citizen channels: voice calling and WhatsApp. Both are confirmed V1 features, and WhatsApp carries two-way conversations with the AI assistant. The exact WhatsApp capabilities, such as message types, still need provider and platform validation. | Confirmed | Project Owner | 17 December 2026 | FR-WA-011 and FR-WA-012 raised to Confirmed Scope and Must Have; Sections 3, 4, 5, 6.15 and 9.5 updated |
+| DEC-008 | The one administrative person and role is called "Admin" in all documents. "Super Admin" was another name for the same person and is no longer used. | Confirmed | Project Owner | 17 December 2026 | "Super Admin" replaced by "Admin", except in withdrawn entries, DEC-001, DEC-002, Section 14.6 and the change history. No permission changed |
+| DEC-009 | Scheme information is collected in two ways: by the Admin and with AI assistance. AI may help to discover, collect, extract and organise information from official sources. Nothing collected this way is approved automatically; Admin review and approval still apply. The official sources, the permitted access methods and the collection permissions are not decided. | Confirmed | Project Owner | 17 December 2026 | FR-PIPE-068 added; FR-PIPE-006 and FR-PIPE-014 revised. Statuses of all pipeline requirements kept |
+| DEC-010 | Citizen information and scheme information are separate domains with separate workflows. Information that citizens provide is never part of the scheme data pipeline. Storage, retention, encryption, access control and data location are decided later. | Confirmed | Project Owner | 17 December 2026 | Section 3.6 and BR-052 added |
+| DEC-011 | In V1 application channels are link-only. JANSAHAAYAK explains eligibility, documents and steps and gives links to official portals, where citizens apply themselves. It does not submit applications, sign in to portals for citizens or retrieve an application status. Any later integration is outside the V1 commitment. | Confirmed | Project Owner | 17 December 2026 | BR-008 and FR-APPLY-007 revised |
+| DEC-012 | Citizens are told that they are interacting with an automated AI assistant and not a human, that their speech may be processed by external technology providers, and that their information may be processed to provide the assistance they ask for. This applies to calls and, where relevant, to WhatsApp conversations. The wording, consent mechanism and provider details are decided later. Disclosure alone does not settle privacy or consent duties. | Confirmed | Project Owner | 17 December 2026 | FR-CALL-013 raised from Proposed to Confirmed Scope and Must Have; FR-CONSENT-001 revised; BR-051 added; OQ-021 resolved |
+| DEC-013 | Human assistance is excluded from the long-term product vision: no human support operators, call transfers, human assistance workflows or future human-assisted service. The Admin manages the platform and scheme information and is not a citizen support operator. | Confirmed | Project Owner | 17 December 2026 | Sections 3.5 and 12 updated |
+| DEC-014 | For citizens who use WhatsApp, the Case File is generated as a PDF and sent as a WhatsApp document attachment, subject to the provider's capabilities and platform rules. A link alone does not replace the attachment. | Confirmed | Project Owner | 17 December 2026 | FR-CASE-016 and FR-WA-013 added; FR-NOTIFY-003 revised and confirmed; OQ-009 resolved |
+| DEC-015 | For citizens who use voice calling and not WhatsApp, the Case File is generated as a PDF, and an SMS with a secure, time-limited link to it is sent. The SMS provider, link design, access check, expiry and failure handling are decided later. Delivery is never claimed unless the delivery status confirms it. | Confirmed | Project Owner | 17 December 2026 | FR-NOTIFY-005 and FR-NOTIFY-006 added; FR-ERROR-009, FR-AUTH-005 and FR-CASE-012 revised; OQ-053 to OQ-055 added |
+| DEC-016 | Admin approval is mandatory before any scheme information is published. Only a draft approved by the Admin may be published, approval is refused while a required condition is not met, and only a scheme released by the Admin is available to the assistant. Whether a scheme may be published with some details unconfirmed (OQ-032), and whether approval and release are one action or two (OQ-051), stay open. | Confirmed | Project Owner | 17 December 2026 | FR-PIPE-047, FR-PIPE-049 and FR-SCHEME-010 raised to Confirmed Scope and Must Have; BR-029 confirmed |
+| DEC-017 | Citizens receive only the current approved version of scheme information (FR-PIPE-050), and no automated function, including an AI-based one, may verify, approve, publish or restore scheme information (FR-PIPE-052). Both are Must Have for V1. | Confirmed | Project Owner | 17 December 2026 | FR-PIPE-050 and FR-PIPE-052 raised to Confirmed Scope and Must Have; BR-030 confirmed |
+| DEC-018 | Controlled partial publication is permitted in V1. A scheme may be published with some details unconfirmed only if: (1) the source is identifiable and traceable; (2) the Admin has manually reviewed and verified all information presented as confirmed; (3) essential scheme information is verified; (4) unverified eligibility-critical information is not presented as confirmed; (5) missing, unavailable or unconfirmed details are clearly identified; (6) no definitive eligibility claim is made from unverified information; (7) scheme version and source provenance are kept; (8) the Admin explicitly approves and publishes. AI may identify missing information and flag inconsistencies, but cannot verify or authorize publication. Detailed validation rules may be elaborated in the requirements. | Confirmed | Project Owner | 19 December 2026 | OQ-032 decided at product level. FR-DISC-010 and FR-PIPE-025 confirmed as Must Have; FR-PIPE-049 conditions extended; BR-048 confirmed |
+| DEC-019 | A second human approver is not mandatory in V1. The single Admin researches, collects, reviews, verifies, approves and publishes. V1 includes compensating safeguards instead: immutable audit records, scheme version history, before-and-after comparisons, a review checklist, a publication preview, explicit confirmation before publication, traceability of Admin actions and controlled restoration of earlier versions by the Admin. Automated validation may flag errors or inconsistencies but must not verify, approve, publish or restore scheme information. Further safeguards remain subject to the detailed security and requirements design. | Confirmed | Project Owner | 19 December 2026 | OQ-033 decided. FR-PIPE-042, FR-PIPE-053 to FR-PIPE-057 and FR-ADMIN-008 confirmed as Must Have; review checklist added to FR-PIPE-047 and FR-PIPE-049, publication preview to FR-SCHEME-010; BR-036 and BR-039 confirmed |
+| DEC-020 | Approval and publication are two separate Admin-controlled steps in V1. Step 1: the Admin reviews and approves a specific scheme version. Step 2: the Admin explicitly publishes that approved version, which makes it the current citizen-facing version. The same Admin may do both, but approval never triggers publication automatically. An approved but unpublished version does not replace the current published version. The assistant uses only the current approved and published version (FR-PIPE-050). | Confirmed | Project Owner | 19 December 2026 | OQ-051 decided. FR-SCHEME-010, FR-PIPE-047, FR-PIPE-050 and BR-029 updated |
 
-Confirming DEC-001 does not approve this document or any other Proposed item.
+Confirming DEC-001 to DEC-020 does not approve this document or any other Proposed item. The numbers used in the project owner's instructions of 17 December 2026 are mapped to these records in Vision Section 26.3.
+
+**Important decisions that are still open.** None of them is approved. The list is a guide; the full register is in Section 13.1.
+
+| Decision needed | Recorded in |
+|---|---|
+| In which order do the greeting, disclosure, notices and language choice come? | OQ-019 |
+| How does the Admin regain access? | OQ-050 |
+| What is the consent mechanism and wording? | OQ-006 |
+| Which rules apply to minor callers, to callers acting for a minor and to their retained information? | OQ-018, OQ-040, OQ-041, OQ-007 |
+| What are the minimum conditions for approving and publishing a scheme? | OQ-029, OQ-032, OQ-051 |
+| Is a safeguard needed when one person reviews and approves? A second person would change DEC-002 | OQ-033 |
+| How are earlier callers recognised and verified? | OQ-008, OQ-043 |
+| How does a citizen make a data request and learn its outcome, and must a contact for such questions be published? | OQ-046, OQ-014 |
+| How are conflicting official sources resolved, and what are citizens told? | OQ-011 |
+| How does a WhatsApp conversation work in detail, and which sensitive details may be discussed there? | OQ-052 |
+| Which providers are used for telephony, WhatsApp, AI, speech and SMS, and where may citizen information be processed? | OQ-002, OQ-004, OQ-010, OQ-045, OQ-053, ND-13 in the NFR |
+| How is the Case File link protected, and what happens in special cases? | OQ-054, OQ-055 |
+| Which official sources are used, and where is automated access permitted? | OQ-030 |
 
 ---
 
@@ -9032,9 +9391,9 @@ Confirming DEC-001 does not approve this document or any other Proposed item.
 
 | Item | Value |
 |---|---|
-| Approval status | DRAFT — Pending Review and Approval |
+| Approval status | APPROVED (Version 1.13) |
 | Approver | Project Owner |
-| Approval date | — |
+| Approval date | 19 December 2026 |
 
 ### 14.5 Change history
 
@@ -9045,3 +9404,30 @@ Confirming DEC-001 does not approve this document or any other Proposed item.
 | 1.2 – Draft | 15 December 2026 | Expanded privacy and consent: minors, refusal, withdrawal, caller verification, temporary data, provider data handling and citizen data requests; strengthened 14 related requirements and linked six others to the new rules; added the privacy decisions register | Project Owner / Individual Project |
 | 1.3 – Draft | 16 December 2026 | Added scheme lifecycle, source status, application-period and academic-year requirements; added the administrative capability check, proposed priority changes and proposed implementation stages; corrected the findings of two audit rounds | Project Owner / Individual Project |
 | 1.4 – Draft | 16 December 2026 | Applied DEC-001: withdrew human assistance, callbacks and escalation (17 requirements, BR-014, WF-11 and one actor); added FR-CALL-015, BR-050 and WF-34; revised related requirements; closed OQ-005 and OQ-015; recalculated priorities, stages and traceability | Project Owner / Individual Project |
+| 1.5 – Draft | 16 December 2026 | Recorded DEC-002 (exactly two human actors); corrected FR-CONSENT-006, which still referred a citizen's question to the project owner; recorded the review of the 17 withdrawn requirements; added OQ-050 and OQ-051. No requirement ID, priority or status changed. Details are in Section 14.6 | Project Owner / Individual Project |
+| 1.6 – Draft | 16 December 2026 | Recorded DEC-003: WhatsApp confirmed as a V1 supporting channel. FR-WA-001 to FR-WA-010 remain Proposed, and OQ-004 stays open for the features and provider readiness | Project Owner / Individual Project |
+| 1.7 – Draft | 16 December 2026 | Recorded DEC-004: all supporting WhatsApp features belong to V1. 11 requirements changed from Proposed to Requires Validation; counts, stages and the list of clarifications recalculated | Project Owner / Individual Project |
+| 1.8 – Draft | 16 December 2026 | Recorded DEC-005: the phone service may start before WhatsApp is ready. OQ-004 now covers provider access only | Project Owner / Individual Project |
+| 1.9 – Draft | 17 December 2026 | Recorded DEC-006: AI conversations by WhatsApp text message belong to V1. Added FR-WA-011, FR-WA-012 and OQ-052; revised FR-WA-007, FR-WA-009 and FR-WA-010, which assumed no conversation. No other requirement, priority or status changed | Project Owner / Individual Project |
+| 1.10 – Draft | 17 December 2026 | Recorded DEC-007 to DEC-015. Added FR-CASE-016, FR-WA-013, FR-NOTIFY-005, FR-NOTIFY-006, FR-PIPE-068, BR-051, BR-052, WF-35, OQ-053 to OQ-055 and Sections 3.6 and 10.5. FR-CALL-013, FR-WA-011, FR-WA-012 and FR-NOTIFY-003 changed to Confirmed Scope. Revised FR-CONSENT-001, FR-AUTH-005, FR-CASE-012, FR-CASE-015, FR-APPLY-007, FR-ERROR-009 and BR-008. OQ-009 and OQ-021 resolved. Super Admin renamed to Admin. DEC-005 reaffirmed: the phone service may start first | Project Owner / Individual Project |
+| 1.11 – Draft | 17 December 2026 | Recorded DEC-016. FR-PIPE-047, FR-PIPE-049 and FR-SCHEME-010 changed from Proposed to Confirmed Scope and Must Have, and BR-029 confirmed. OQ-032, OQ-033 and OQ-051 stay open | Project Owner / Individual Project |
+| 1.12 – Draft | 17 December 2026 | Recorded DEC-017. FR-PIPE-050 and FR-PIPE-052 changed from Proposed to Confirmed Scope and Must Have, and BR-030 confirmed | Project Owner / Individual Project |
+| 1.13 – Draft | 19 December 2026 | Recorded DEC-018 to DEC-020. Confirmed as Must Have: FR-DISC-010, FR-PIPE-025, FR-PIPE-042, FR-PIPE-053 to FR-PIPE-057, FR-ADMIN-008. Extended FR-PIPE-047, FR-PIPE-049, FR-PIPE-050 and FR-SCHEME-010 (review checklist, preview, two steps). Confirmed BR-036, BR-039, BR-048. OQ-032, OQ-033 and OQ-051 decided. The project owner confirmed that the nine requirements stay Must Have. OQ-032 lists four detailed rules still to be defined. BR-048 linked to FR-PIPE-025 and FR-PIPE-049 | Project Owner / Individual Project |
+| 1.13 – Approved | 19 December 2026 | Version 1.13 approved by the project owner. OQ-027 resolved. Status and approval records updated. No requirement, priority, decision, diagram or ID changed | Project Owner / Individual Project |
+
+### 14.6 Changes in version 1.5
+
+| Item | Change | Reason |
+|---|---|---|
+| FR-CONSENT-006 | Failure behaviour, outcome, rule, dependencies and two acceptance criteria revised. ID, purpose, priority and status kept | An unanswered question was passed to the project owner, against DEC-001. The requirement was not split, because requests about a citizen's own data already have FR-RECORD-020 and FR-RECORD-021 |
+| FR-CONSENT-005 | Acceptance criterion 4 no longer says "referred" | Follows FR-CONSENT-006 |
+| FR-CONSENT-021, FR-RECORD-023 | "Contact route" replaced by "information route" | The old term could be read as contact with a person |
+| FR-AUTH-002 | Recovery linked to OQ-050 | The open decision had no entry here |
+| FR-SCHEME-010, FR-PIPE-047 | Resolved by DEC-020 | Approval and publication are two separate Admin steps |
+| FR-PIPE-062 | Reference to Vision 17.2 removed | It is administrative work and not citizen assistance |
+| BR-050 | FR-CONSENT-006 added to the related requirements | Follows the correction |
+| BR-014 | No change; remains withdrawn and replaced by BR-050 | Checked again |
+| FR-HUMAN-001 to FR-HUMAN-010, FR-CASE-009, FR-ADMIN-005, FR-CASEADM-004 to FR-CASEADM-006, FR-NOTIFY-001, FR-NOTIFY-002 | No change; remain withdrawn. Review table added in Section 6.14 | Records the reason for each entry |
+| OQ-008, OQ-046 | FR-RECORD-007 and FR-CONSENT-006 added to the affected requirements | Cross-references were incomplete |
+| OQ-050, OQ-051 | New open questions | Decisions were missing from the register |
+| Sections 2.6, 4 and 13.3 | Terms, actor types, DEC-002 and a list of important open decisions added | Two-actor model |
